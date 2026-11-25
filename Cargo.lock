@@ -7,6 +7,13 @@ name = "byte-sweep"
 version = "0.1.0"
 
 [[package]]
+name = "hash-calls"
+version = "0.1.0"
+dependencies = [
+ "recorded-calls",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -37,9 +44,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "recorded-calls"
+version = "0.1.0"
+
+[[package]]
 name = "refusal-sites"
 version = "0.1.0"
 dependencies = [
+ "recorded-calls",
  "serde",
  "serde_json",
 ]

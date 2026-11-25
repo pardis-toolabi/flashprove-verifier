@@ -19,6 +19,10 @@ on:
         description: "Optional: one plan variable, as NAME=VALUE (for example a suite option)"
         default: ""
         required: false
+      tools:
+        description: "Build this repository's Rust tools first (phase4-hash-calls needs them)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,6 +37,10 @@ jobs:
       SET: ${{ inputs.set }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build and test the Rust tools
+        if: inputs.tools
+        run: machine/build-tools.sh
 
       - name: Run the phases
         run: |

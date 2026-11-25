@@ -83,9 +83,9 @@ fn run(arguments: &Arguments) -> io::Result<()> {
     eprintln!("{} refusal sites in the sources", sites.len());
 
     let mut jobs = Vec::new();
-    for (test, test_folder) in latest_of_each_test(&arguments.call_folders) {
+    for (test, test_folder) in recorded_calls::latest_of_each_test(&arguments.call_folders) {
         jobs.extend(
-            calls::folders(test_folder)?
+            recorded_calls::folders(test_folder)?
                 .into_iter()
                 .map(|folder| (test.clone(), folder)),
         );
@@ -95,21 +95,6 @@ fn run(arguments: &Arguments) -> io::Result<()> {
     let calls = read_all(&jobs, &arguments.binary, &checkout, &sites)?;
     fs::create_dir_all(&arguments.out)?;
     report::write(&arguments.out, &sites, &calls)
-}
-
-/// One folder for each test, in the order given. A test that was run twice has
-/// two folders; their names start with the time of the run, and the later one counts.
-fn latest_of_each_test(folders: &[PathBuf]) -> Vec<(String, &PathBuf)> {
-    let mut latest: Vec<(String, &PathBuf)> = Vec::new();
-    for folder in folders {
-        let test = calls::test_name(folder);
-        match latest.iter_mut().find(|(name, _)| *name == test) {
-            Some((_, kept)) if folder.file_name() > kept.file_name() => *kept = folder,
-            Some(_) => {}
-            None => latest.push((test, folder)),
-        }
-    }
-    latest
 }
 
 /// Every refusal site in the checkout, in file and line order.
@@ -173,21 +158,4 @@ fn read_all(jobs: &[(String, PathBuf)], binary: &Path, checkout: &Path, sites: &
     let mut done = done.into_inner().expect("no worker panicked");
     done.sort_by_key(|(index, _)| *index);
     done.into_iter().map(|(_, call)| call).collect()
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn of_two_runs_of_a_test_the_later_counts() {
-        let folders = [
-            "/c/20261125T170454Z-phase4-a",
-            "/c/20261125T180000Z-phase4-b",
-            "/c/20261126T090000Z-phase4-a",
-        ]
-        .map(PathBuf::from);
-        let latest = latest_of_each_test(&folders);
-        assert_eq!(latest, [("a".to_owned(), &folders[2]), ("b".to_owned(), &folders[1])]);
-    }
 }

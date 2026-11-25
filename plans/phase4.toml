@@ -21,7 +21,7 @@ title = "Which check refuses each altered file"
 # LLVM_PROFILE_FILE: a coverage copy called directly, without the wrapper,
 # would otherwise write "default.profraw" into the checkout.
 [environment]
-FPAUDIT_COVERAGE_BINARY = "~/coverage/cp_verify"
+FPAUDIT_VERIFIER_COPY = "~/coverage/cp_verify"
 FPAUDIT_CALLS = "~/coverage/calls/{run}"
 LLVM_PROFILE_FILE = "~/coverage/direct/{run}.%m.profraw"
 

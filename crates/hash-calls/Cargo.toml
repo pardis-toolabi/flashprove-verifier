@@ -1,0 +1,14 @@
+[package]
+name = "hash-calls"
+version = "0.1.0"
+description = "How many hash calls FlashProve's verifier made in each recorded call, next to what it planned."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+recorded-calls = { path = "../recorded-calls" }
+
+[lints]
+workspace = true

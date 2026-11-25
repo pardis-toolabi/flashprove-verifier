@@ -1,14 +1,15 @@
 [package]
 name = "refusal-sites"
 version = "0.1.0"
-description = "Which check of FlashProve's verifier refused which test input, read from gcov."
+description = "Which check of FlashProve's verifier refused which test input, read from clang's coverage data."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
-# Two dependencies, both for reading the JSON that llvm-cov prints.
+# serde and serde_json read the JSON that llvm-cov prints.
 [dependencies]
+recorded-calls = { path = "../recorded-calls" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
