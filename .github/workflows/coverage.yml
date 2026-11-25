@@ -16,7 +16,9 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # The tests take 40 minutes on two cores. The sweep of 2,048 altered
+    # copies takes about two hours more.
+    timeout-minutes: 350
     env:
       FPAUDIT_MACHINE: github-hosted-runner
       WITH_CLANG: "1"

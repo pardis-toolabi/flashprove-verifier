@@ -1,0 +1,23 @@
+0 - 1 = 0xffffffff00000000 in the verifier's field, 0xffffffff00000000 in blocks/
+# the world: tau 24; 2 matrices, 136 rows in all; 5 reads; 778 slots; 68 claims, 1696 equations behind them; the messages' rows 2, 2, 19
+as expected: the honest prover: all claims hold
+as expected: a cell of 200: LAWFUL: all claims hold
+as expected: a cell of 2^18, digits of 0 where the window is left: 3 false: [smallness test: tie of matrix 0] [smallness test: read read0, segment 0] [smallness test: read read1, segment 0]
+as expected: a cell of 100,000: LAWFUL (no combination of its row can leave the window): all claims hold
+as expected: good packing, one table entry + 1: 1 false: [smallness test: read read0, segment 0]
+as expected: a combination not made: all ties and reads false: 7 false: [smallness test: tie of matrix 0] [smallness test: tie of matrix 1] [smallness test: read read0, segment 0] [smallness test: read read0, segment 1] ..
+as expected: two symbol rows exchanged: 1 false: [smallness test: tie of matrix 0]
+as expected: digits outside their tables, the look-up run on other keys: the join alone is false: 1 false: [smallness test, look-up: join]
+as expected: two reads' errors that would cancel under one power: the equation fails: 2 false: [smallness test: read read0, segment 0] [smallness test: read read1, segment 0]
+as expected: reads late, a false read: refused: toy:internal-f-matrix-order
+as expected: reads late, honest: refused: toy:internal-f-matrix-order
+honest: 9 of 12: ACCEPTED (every combination stayed in the window)
+honest: 3 of 12: refused: toy:internal-f-table-read (every combination stayed in the window)
+honest: accepted at the seeds: 2 3 4 6 7 8 9 10 11
+wide: 11 of 12: claims false
+wide: 1 of 12: refused: toy:internal-f-table-read
+wide: accepted at the seeds: none
+halves: 11 of 12: claims false
+halves: 1 of 12: refused: toy:internal-f-table-read
+halves: accepted at the seeds: none
+tail_twin_test: ok (9 provers at tau 24, each judged claim by claim; 2 with the reads sent behind the matrix; 36 tries at tau 8)
