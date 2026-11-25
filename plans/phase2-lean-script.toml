@@ -1,0 +1,44 @@
+# Phase 2, a closer look at one suite row that failed.
+#
+# On GitHub's runners the row tools.lean_verify.script fails every time: of
+# its 344 calls one, "floods", is not as expected. The test lets a stand-in for
+# Lean write three million bytes into lean.err, where lean_verify.sh allows one
+# file 1,048,576 bytes, and then finds lean.err larger than that bound.
+#
+# This plan runs the row's own command by hand (SUITE.md, row
+# tools.lean_verify.script) and then shows what the suite's output does not:
+# how large lean.err became, what its last bytes are, and how this machine's
+# kernel is set to handle core dumps.
+
+phase = "2"
+title = "One failed suite row, looked at by hand"
+checkout = "FlashProve-suite"
+
+[[step]]
+id = "lean-script-clone"
+title = "A second checkout at the pinned commit"
+cwd = ".."
+command = """
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+"""
+expect.exit_code = 0
+expect.last_line = '^9e2bdd8ff5bf9c62f18263d7dac189b0400b260c$'
+
+[[step]]
+id = "lean-script-by-hand"
+title = "The row's command by hand, then the size and end of lean.err"
+command = """
+W=$(mktemp -d)/w
+if ! command -v prlimit > /dev/null; then echo "not run: tools.lean_verify.script: prlimit (util-linux) is not on the PATH"; exit 77; fi; mkdir -p ${W:?} && tools/lean-verify/lean_verify_test.sh ${W:?}/play; status=$?
+echo "--- kernel.core_pattern: $(cat /proc/sys/kernel/core_pattern)"
+echo "--- core file limit of this shell: $(ulimit -c)"
+d=$(sed -n 's/^work directory: //p' "$W/play/calls/floods.err")
+echo "--- lean.err of the call floods: $(stat -c %s "$d/lean.err") bytes; the bound is 1048576"
+echo "--- its last 200 bytes:"; tail -c 200 "$d/lean.err"
+echo "--- the test's last line again:"; echo "exit code $status"
+exit $status
+"""
+expect.exit_code = 0
+expect.some_line = ['^lean_verify_test\.sh: 344 calls: all as expected$']
