@@ -1,0 +1,157 @@
+# Phase 4: which check refuses each altered file?
+#
+# Every failed proof check ends in the same line, "NO: proof-refused". To see
+# which check fired, the verifier is built a second time with coverage counters
+# and FlashProve's own test scripts are run against that copy.
+#
+# Nothing in the checkout is edited, and the copy goes to ~/coverage, outside
+# bin/. Each test script is given tools/recording-cp-verify as its cp_verify:
+# it runs the coverage copy and keeps every call's coverage data apart.
+# Commands come from verifier/build.sh and from the rows of SUITE.md named
+# beside each step.
+
+phase = "4"
+title = "Which check refuses each altered file"
+
+[environment]
+FPAUDIT_COVERAGE_BINARY = "~/coverage/cp_verify"
+FPAUDIT_CALLS = "~/coverage/calls/{run}"
+
+# The compile line of verifier/build.sh, with --coverage added and the output
+# in ~/coverage. The last line counts changed files in the checkout: it must be 0.
+[[step]]
+id = "coverage-build"
+title = "Build a coverage copy of cp_verify, outside bin/"
+command = """
+mkdir -p ~/coverage && cd verifier/src && export LC_ALL=C
+build_word=$({ sha256sum * ../../prover/*/plan_rounds.h ../../prover/hiding/token_plan.h; cd ../../blocks && find . -type f -name '*.h' ! -path '*/tests/*' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
+echo "build=$build_word"
+g++ -O2 -fno-ipa-modref --coverage \\
+  -D_GLIBCXX_ASSERTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection \\
+  -ftrivial-auto-var-init=zero -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full \\
+  -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread \\
+  -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 \\
+  -DVF_SOURCE_DIGEST="\\"$build_word\\"" -o ~/coverage/cp_verify cp_verify.cpp || exit 1
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'
+expect.some_line = ['^build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595$']
+capture = ["build="]
+
+[[step]]
+id = "coverage-small-proof"
+title = "The coverage copy accepts the small stored proof"
+command = """
+E=examples/accepted-proof
+~/coverage/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+"""
+commitment_id = "examples/accepted-proof/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^YES$'
+capture = ["covered:", "result-v1"]
+
+[[step]]
+id = "coverage-full-size-proof"
+title = "The coverage copy accepts the full-size stored proof"
+command = """
+E=examples/full-size
+~/coverage/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+"""
+commitment_id = "examples/full-size/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^YES$'
+capture = ["covered:", "result-v1"]
+
+# SUITE.md, row build.verifier.unit: two of the test scripts need the verifier
+# compiled as an object file.
+[[step]]
+id = "unit-object"
+title = "Build the verifier as a unit, as the row build.verifier.unit does"
+command = """
+S=~/coverage
+mkdir -p ${S:?}/verifier-unit-f2 && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST='"0000000000000000000000000000000000000000000000000000000000000000"' -DCP_VERIFY_AS_A_UNIT -c cp_verify.cpp -o ${S:?}/verifier-unit-f2/unit.o && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 ../tests/cp_configured_test.cpp ${S:?}/verifier-unit-f2/unit.o -o ${S:?}/verifier-unit-f2/cp_configured_test
+"""
+expect.exit_code = 0
+
+[[step]]
+id = "altered-copies-10"
+title = "Ten altered copies, against the coverage copy"
+command = """
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}"
+"""
+expect.exit_code = 0
+expect.last_line = '^10 altered sets: all rejected$'
+
+[[step]]
+id = "altered-copies-79"
+title = "79 altered copies, against the coverage copy"
+command = """
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}" examples/rejected-proofs/every_kind_of_item.tsv
+"""
+expect.exit_code = 0
+expect.last_line = '^79 altered sets: all rejected$'
+
+# SUITE.md, row verifier.hostile_leaf_files.
+[[step]]
+id = "hostile-leaf-files"
+title = "186 hostile leaf files, against the coverage copy"
+command = """
+T=$PWD && S=~/coverage && W=$(mktemp -d)
+python3 -B verifier/tests/hostile_leaf_files_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+"""
+expect.exit_code = 0
+expect.last_line = '^hostile_leaf_files_test\.py: 186 changed sets, 372 calls: 186 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes$'
+
+# SUITE.md, row verifier.openings_left_out.
+[[step]]
+id = "openings-left-out"
+title = "117 proofs with openings left out, against the coverage copy"
+command = """
+T=$PWD && S=~/coverage && W=$(mktemp -d)
+python3 -B verifier/tests/openings_left_out_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+"""
+expect.exit_code = 0
+expect.last_line = '^openings_left_out_test\.py: 117 changed sets, 117 calls: 117 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes$'
+
+# SUITE.md, row verifier.record_altered_sets.example.
+[[step]]
+id = "record-altered-sets"
+title = "23 sets with altered records, against the coverage copy"
+command = """
+W=$(mktemp -d)
+D=examples/accepted-proof && python3 -B verifier/tests/record_altered_sets_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" $D/config $D/ivk $D/example.req $D/example.y $D/example.proof $(cat $D/ID.txt) ${W:?}/play
+"""
+expect.exit_code = 0
+expect.last_line = '^record_altered_sets_test\.py: 7 calls on the honest set and its unaltered copy, 23 altered sets: all as expected$'
+
+# SUITE.md, row verifier.extreme_files.
+[[step]]
+id = "extreme-files"
+title = "Extreme parameter files, against the coverage copy"
+command = """
+W=$(mktemp -d)/work
+python3 -B verifier/tests/extreme_files_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" ${W:?} prover/tests/configurations/pinned_no_proof_of_work --jobs 8
+"""
+expect.exit_code = 0
+expect.last_line = '^extreme_files_test\.py: [1-9]\d* calls on [1-9]\d* files: planned [1-9]\d*, refused [1-9]\d*, usage \d+; fault 0, not-checked 0, slow 0, honest calls not as expected 0$'
+
+# A test no suite row runs. Its head comment gives the g++ line; the
+# -fno-ipa-modref is there already. Exit code 0 means all as expected.
+[[step]]
+id = "tail-twin-build"
+title = "Build the range check's own test by hand"
+command = """
+cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD=2 -DBLK_HASH=1 -I . -I ../../blocks -I ../../prover ../tests/tail_twin_test.cpp -o ~/coverage/tail_twin_test || exit 1
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'
+
+[[step]]
+id = "tail-twin-run"
+title = "Run the range check's own test"
+command = "~/coverage/tail_twin_test"
+expect.exit_code = 0

@@ -829,3 +829,245 @@ python3 examples/rejected-proofs/try_altered_copies.py bin/cp_verify "${COPIES:?
 | wall time | 0.1 s |
 | full output | [results/transcripts/github-hosted-runner/20261125T165720Z-phase2-suite-list.txt](results/transcripts/github-hosted-runner/20261125T165720Z-phase2-suite-list.txt) |
 
+
+### Phase 4 · Build a coverage copy of cp_verify, outside bin/ — as expected
+
+```sh
+mkdir -p ~/coverage && cd verifier/src && export LC_ALL=C
+build_word=$({ sha256sum * ../../prover/*/plan_rounds.h ../../prover/hiding/token_plan.h; cd ../../blocks && find . -type f -name '*.h' ! -path '*/tests/*' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
+echo "build=$build_word"
+g++ -O2 -fno-ipa-modref --coverage \
+  -D_GLIBCXX_ASSERTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection \
+  -ftrivial-auto-var-init=zero -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full \
+  -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread \
+  -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 \
+  -DVF_SOURCE_DIGEST="\"$build_word\"" -o ~/coverage/cp_verify cp_verify.cpp || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:02:24+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 50.4 s |
+| printed | `build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261125T170224Z-phase4-coverage-build.txt](results/transcripts/container-on-arm64/20261125T170224Z-phase4-coverage-build.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T170224Z-phase4-coverage-build` |
+
+
+### Phase 4 · The coverage copy accepts the small stored proof — as expected
+
+```sh
+E=examples/accepted-proof
+~/coverage/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:03:14+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 2.4 s |
+| commitment ID passed | `79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183` |
+| printed | `covered: r=60 e=64 T=64 C=256 theta=256 cap=0 s=16 sh=8 positions=60..63 tokens=61..63 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261125T170314Z-phase4-coverage-small-proof.txt](results/transcripts/container-on-arm64/20261125T170314Z-phase4-coverage-small-proof.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T170314Z-phase4-coverage-small-proof` |
+
+
+### Phase 4 · The coverage copy accepts the full-size stored proof — as expected
+
+```sh
+E=examples/full-size
+~/coverage/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:03:17+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 31.5 s |
+| commitment ID passed | `7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe` |
+| printed | `covered: r=23 e=1024 T=1024 C=256 theta=256 cap=0 s=15 sh=8 positions=23..1023 tokens=24..1023 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `result-v1 status=0 claim=exact-match id=7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe bits=128 work=32 work-rounds=71 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=86 record=1 r=23 e=1024 T=1024 tokens=24..1023 y=yes policy=exact-match C=256 theta=256 cap=0 s=15 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261125T170317Z-phase4-coverage-full-size-proof.txt](results/transcripts/container-on-arm64/20261125T170317Z-phase4-coverage-full-size-proof.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T170317Z-phase4-coverage-full-size-proof` |
+
+
+### Phase 4 · Build the verifier as a unit, as the row build.verifier.unit does — as expected
+
+```sh
+S=~/coverage
+mkdir -p ${S:?}/verifier-unit-f2 && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST='"0000000000000000000000000000000000000000000000000000000000000000"' -DCP_VERIFY_AS_A_UNIT -c cp_verify.cpp -o ${S:?}/verifier-unit-f2/unit.o && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 ../tests/cp_configured_test.cpp ${S:?}/verifier-unit-f2/unit.o -o ${S:?}/verifier-unit-f2/cp_configured_test
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:03:48+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | (empty) |
+| wall time | 43.8 s |
+| full output | [results/transcripts/container-on-arm64/20261125T170348Z-phase4-unit-object.txt](results/transcripts/container-on-arm64/20261125T170348Z-phase4-unit-object.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T170348Z-phase4-unit-object` |
+
+
+### Phase 4 · Ten altered copies, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:04:32+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `10 altered sets: all rejected` |
+| wall time | 22.1 s |
+| full output | [results/transcripts/container-on-arm64/20261125T170432Z-phase4-altered-copies-10.txt](results/transcripts/container-on-arm64/20261125T170432Z-phase4-altered-copies-10.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T170432Z-phase4-altered-copies-10` |
+
+
+### Phase 4 · 79 altered copies, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}" examples/rejected-proofs/every_kind_of_item.tsv
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:04:54+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `79 altered sets: all rejected` |
+| wall time | 162.1 s |
+| full output | [results/transcripts/container-on-arm64/20261125T170454Z-phase4-altered-copies-79.txt](results/transcripts/container-on-arm64/20261125T170454Z-phase4-altered-copies-79.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T170454Z-phase4-altered-copies-79` |
+
+
+### Phase 4 · 186 hostile leaf files, against the coverage copy — as expected
+
+```sh
+T=$PWD && S=~/coverage && W=$(mktemp -d)
+python3 -B verifier/tests/hostile_leaf_files_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:07:36+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `hostile_leaf_files_test.py: 186 changed sets, 372 calls: 186 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes` |
+| wall time | 174.4 s |
+| full output | [results/transcripts/container-on-arm64/20261125T170736Z-phase4-hostile-leaf-files.txt](results/transcripts/container-on-arm64/20261125T170736Z-phase4-hostile-leaf-files.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T170736Z-phase4-hostile-leaf-files` |
+
+
+### Phase 4 · 117 proofs with openings left out, against the coverage copy — as expected
+
+```sh
+T=$PWD && S=~/coverage && W=$(mktemp -d)
+python3 -B verifier/tests/openings_left_out_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:10:31+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `openings_left_out_test.py: 117 changed sets, 117 calls: 117 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes` |
+| wall time | 143.2 s |
+| full output | [results/transcripts/container-on-arm64/20261125T171031Z-phase4-openings-left-out.txt](results/transcripts/container-on-arm64/20261125T171031Z-phase4-openings-left-out.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T171031Z-phase4-openings-left-out` |
+
+
+### Phase 4 · 23 sets with altered records, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d)
+D=examples/accepted-proof && python3 -B verifier/tests/record_altered_sets_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" $D/config $D/ivk $D/example.req $D/example.y $D/example.proof $(cat $D/ID.txt) ${W:?}/play
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:12:54+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `record_altered_sets_test.py: 7 calls on the honest set and its unaltered copy, 23 altered sets: all as expected` |
+| wall time | 53.9 s |
+| full output | [results/transcripts/container-on-arm64/20261125T171254Z-phase4-record-altered-sets.txt](results/transcripts/container-on-arm64/20261125T171254Z-phase4-record-altered-sets.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T171254Z-phase4-record-altered-sets` |
+
+
+### Phase 4 · Extreme parameter files, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d)/work
+python3 -B verifier/tests/extreme_files_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" ${W:?} prover/tests/configurations/pinned_no_proof_of_work --jobs 8
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:13:48+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `extreme_files_test.py: 2141 calls on 2073 files: planned 116, refused 2025, usage 0; fault 0, not-checked 0, slow 0, honest calls not as expected 0` |
+| wall time | 190.4 s |
+| full output | [results/transcripts/container-on-arm64/20261125T171348Z-phase4-extreme-files.txt](results/transcripts/container-on-arm64/20261125T171348Z-phase4-extreme-files.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T171348Z-phase4-extreme-files` |
+
+
+### Phase 4 · Build the range check's own test by hand — as expected
+
+```sh
+cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD=2 -DBLK_HASH=1 -I . -I ../../blocks -I ../../prover ../tests/tail_twin_test.cpp -o ~/coverage/tail_twin_test || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:16:58+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 21.2 s |
+| full output | [results/transcripts/container-on-arm64/20261125T171658Z-phase4-tail-twin-build.txt](results/transcripts/container-on-arm64/20261125T171658Z-phase4-tail-twin-build.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T171658Z-phase4-tail-twin-build` |
+
+
+### Phase 4 · Run the range check's own test — as expected
+
+```sh
+~/coverage/tail_twin_test
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T17:17:19+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `tail_twin_test: ok (9 provers at tau 24, each judged claim by claim; 2 with the reads sent behind the matrix; 36 tries at tau 8)` |
+| wall time | 10.0 s |
+| full output | [results/transcripts/container-on-arm64/20261125T171719Z-phase4-tail-twin-run.txt](results/transcripts/container-on-arm64/20261125T171719Z-phase4-tail-twin-run.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T171719Z-phase4-tail-twin-run` |
+
