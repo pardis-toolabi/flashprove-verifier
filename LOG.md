@@ -520,3 +520,38 @@ bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id 
 | wall time | 0.2 s |
 | full output | [results/transcripts/container-on-arm64/20261125T164817Z-phase2-suite-list.txt](results/transcripts/container-on-arm64/20261125T164817Z-phase2-suite-list.txt) |
 
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T16:49:40+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 7.8 s |
+| full output | [results/transcripts/container-on-arm64/20261125T164940Z-phase2-suite-clone.txt](results/transcripts/container-on-arm64/20261125T164940Z-phase2-suite-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · The CPU suite — DIFFERS FROM THE DOCS
+
+```sh
+D=$(mktemp -d) && echo "work folder: $D/work" && ./run_suite.py cpu "$D/work"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T16:49:48+00:00 |
+| machine | container-on-arm64 |
+| exit code | 2 |
+| last line | `run_suite.py: NOT CONFINED, nothing is run: this kernel gives no Landlock (Linux 5.13 or later, with Landlock among its security modules). To run the rows unconfined all the same, give --unconfined: each row may then write and remove wherever this account can, and signal this account's other processes` |
+| wall time | 0.2 s |
+| expected | exit code 77 |
+| full output | [results/transcripts/container-on-arm64/20261125T164948Z-phase2-suite-cpu.txt](results/transcripts/container-on-arm64/20261125T164948Z-phase2-suite-cpu.txt) |
+

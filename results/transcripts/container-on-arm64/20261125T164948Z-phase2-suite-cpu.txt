@@ -1,0 +1,2 @@
+work folder: /tmp/tmp.Y2xT6e2cUV/work
+run_suite.py: NOT CONFINED, nothing is run: this kernel gives no Landlock (Linux 5.13 or later, with Landlock among its security modules). To run the rows unconfined all the same, give --unconfined: each row may then write and remove wherever this account can, and signal this account's other processes

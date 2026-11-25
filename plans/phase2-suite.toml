@@ -1,0 +1,43 @@
+# Phase 2, the test suite: FlashProve's own CPU tests, run by its own runner.
+#
+# The suite overwrites bin/cp_verify and bin/weight_sums, and AGENTS.md says to
+# run it in another checkout. So this plan clones a second one.
+#
+# Expected exit code: SUITE.md says that on a system with nothing beyond the
+# documented package list, a "cpu" run "ends at best with status 77, not 0":
+# some rows need pytest, numpy, clang++ or Lean, and count as not run.
+# Exit code 3 means a test saw something false accepted: the run stops there.
+
+phase = "2"
+title = "The CPU test suite"
+checkout = "FlashProve-suite"
+
+# The suite can be dealt out over several machines: " --share 1/4" runs the
+# first of four shares. Empty runs all of it on one machine.
+[variables]
+suite_options = ""
+
+[[step]]
+id = "suite-clone"
+title = "A second checkout at the pinned commit, for the suite alone"
+cwd = ".."
+command = """
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+"""
+expect.exit_code = 0
+expect.last_line = '^9e2bdd8ff5bf9c62f18263d7dac189b0400b260c$'
+
+[[step]]
+id = "suite-cpu"
+title = "The CPU suite"
+# The first line is the docs' command. The other two keep each test's own output
+# (the suite's "screens"), which is the only place a failed row says why.
+command = """
+D=$(mktemp -d) && ./run_suite.py cpu "$D/work"{{suite_options}}; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+"""
+expect.exit_code = 77
+stop_if_exit = [3]
