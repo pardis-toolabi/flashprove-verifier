@@ -140,10 +140,7 @@ pub fn read(call_folder: &Path, binary: &Path, checkout: &Path) -> io::Result<Op
 }
 
 fn run(command: &mut Command) -> io::Result<Vec<u8>> {
-    let output = command
-        .stdin(Stdio::null())
-        .stderr(Stdio::piped())
-        .output()?;
+    let output = command.stdin(Stdio::null()).stderr(Stdio::piped()).output()?;
     if output.status.success() {
         return Ok(output.stdout);
     }
@@ -219,10 +216,7 @@ mod tests {
     #[test]
     fn system_headers_are_left_out_and_paths_are_tidied() {
         let coverage = accepted();
-        assert_eq!(
-            coverage.files.keys().collect::<Vec<_>>(),
-            ["blocks/frame/check.h"]
-        );
+        assert_eq!(coverage.files.keys().collect::<Vec<_>>(), ["blocks/frame/check.h"]);
         assert_eq!(tidy(Path::new("/a/b/../../c/./d.h")), Path::new("/c/d.h"));
     }
 }

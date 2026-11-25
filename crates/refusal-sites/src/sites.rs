@@ -158,10 +158,7 @@ impl Site {
 
 /// The sites of one source file.
 pub fn scan(file: &str, text: &str) -> Vec<Site> {
-    let markers: Vec<&Marker> = MARKERS
-        .iter()
-        .filter(|m| file.starts_with(m.folder))
-        .collect();
+    let markers: Vec<&Marker> = MARKERS.iter().filter(|m| file.starts_with(m.folder)).collect();
     let mut sites = Vec::new();
     let mut in_block_comment = false;
     for (index, raw) in text.lines().enumerate() {
@@ -200,15 +197,13 @@ fn is_definition(before: &str) -> bool {
 /// Every place where `word` stands as a whole word: not inside a longer name.
 fn starts_of<'a>(code: &'a str, word: &'a str) -> impl Iterator<Item = usize> + 'a {
     let is_name = |c: char| c.is_alphanumeric() || c == '_';
-    code.match_indices(word)
-        .map(|(at, _)| at)
-        .filter(move |&at| {
-            let before = code[..at].chars().next_back().is_some_and(is_name);
-            let ends_in_name = word.chars().next_back().is_some_and(is_name);
-            let after = code[at + word.len()..].chars().next().is_some_and(is_name);
-            let inside_a_longer_name = before || (ends_in_name && after);
-            !inside_a_longer_name
-        })
+    code.match_indices(word).map(|(at, _)| at).filter(move |&at| {
+        let before = code[..at].chars().next_back().is_some_and(is_name);
+        let ends_in_name = word.chars().next_back().is_some_and(is_name);
+        let after = code[at + word.len()..].chars().next().is_some_and(is_name);
+        let inside_a_longer_name = before || (ends_in_name && after);
+        !inside_a_longer_name
+    })
 }
 
 /// The text up to the parenthesis that closes the call, or to the end of the
@@ -323,10 +318,7 @@ mod tests {
 
     #[test]
     fn a_refusal_behind_a_condition_with_a_built_name() {
-        let site = one(
-            V,
-            r#"if (k.n < 10 || k.n > 44) refuse("af-shape-call-" + k.name);"#,
-        );
+        let site = one(V, r#"if (k.n < 10 || k.n > 44) refuse("af-shape-call-" + k.name);"#);
         assert_eq!(site.reason, r#""af-shape-call-" + k.name"#);
         assert_eq!((site.column, site.literals()), (27, vec!["af-shape-call-"]));
     }
@@ -364,19 +356,10 @@ mod tests {
 
     #[test]
     fn a_bare_return_false_carries_its_whole_line() {
-        let site = one(
-            B,
-            "    if (opened.size() != positions.size()) return false; // too few",
-        );
+        let site = one(B, "    if (opened.size() != positions.size()) return false; // too few");
         assert_eq!(site.kind, Kind::ReturnsFalse);
-        assert_eq!(
-            site.reason,
-            "if (opened.size() != positions.size()) return false;"
-        );
-        assert_eq!(
-            scan(B, "return falsely(x); bool no_return_false;"),
-            Vec::<Site>::new()
-        );
+        assert_eq!(site.reason, "if (opened.size() != positions.size()) return false;");
+        assert_eq!(scan(B, "return falsely(x); bool no_return_false;"), Vec::<Site>::new());
     }
 
     #[test]

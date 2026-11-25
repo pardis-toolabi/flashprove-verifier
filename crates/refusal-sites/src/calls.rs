@@ -62,13 +62,7 @@ pub fn test_name(test_folder: &Path) -> String {
 }
 
 /// Reads one call folder: the wrapper's notes and the coverage of the call.
-pub fn read(
-    folder: &Path,
-    test: &str,
-    binary: &Path,
-    checkout: &Path,
-    sites: &[Site],
-) -> io::Result<Call> {
+pub fn read(folder: &Path, test: &str, binary: &Path, checkout: &Path, sites: &[Site]) -> io::Result<Call> {
     let counts = coverage::read(folder, binary, checkout)?.map(|coverage| {
         sites
             .iter()

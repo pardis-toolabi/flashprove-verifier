@@ -122,9 +122,7 @@ fn find_sites(checkout: &Path) -> io::Result<Vec<Site>> {
 
     let mut sites = Vec::new();
     for path in files {
-        let relative = path
-            .strip_prefix(checkout)
-            .expect("found below the checkout");
+        let relative = path.strip_prefix(checkout).expect("found below the checkout");
         let text = String::from_utf8_lossy(&fs::read(&path)?).into_owned();
         sites.extend(sites::scan(&relative.to_string_lossy(), &text));
     }
@@ -150,12 +148,7 @@ fn collect_sources(folder: &Path, files: &mut Vec<PathBuf>) -> io::Result<()> {
 }
 
 /// Reads every call, several at a time: each one is two runs of LLVM's tools.
-fn read_all(
-    jobs: &[(String, PathBuf)],
-    binary: &Path,
-    checkout: &Path,
-    sites: &[Site],
-) -> io::Result<Vec<Call>> {
+fn read_all(jobs: &[(String, PathBuf)], binary: &Path, checkout: &Path, sites: &[Site]) -> io::Result<Vec<Call>> {
     let next = AtomicUsize::new(0);
     let done: Mutex<Vec<(usize, io::Result<Call>)>> = Mutex::new(Vec::with_capacity(jobs.len()));
     let workers = thread::available_parallelism().map_or(1, usize::from);
@@ -195,9 +188,6 @@ mod tests {
         ]
         .map(PathBuf::from);
         let latest = latest_of_each_test(&folders);
-        assert_eq!(
-            latest,
-            [("a".to_owned(), &folders[2]), ("b".to_owned(), &folders[1])]
-        );
+        assert_eq!(latest, [("a".to_owned(), &folders[2]), ("b".to_owned(), &folders[1])]);
     }
 }

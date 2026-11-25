@@ -17,11 +17,48 @@ struct Seen<'a> {
     has_code: bool,
     /// Calls in which the site fired, by test.
     fired_by_test: BTreeMap<&'a str, usize>,
+    /// Accepted calls in which the site fired. A site that runs while an honest
+    /// proof is accepted is part of the verifier's ordinary work: the reader of
+    /// the parameter file tries and drops many settings, and a helper that
+    /// compares two values returns false as a matter of course.
+    fired_when_accepted: usize,
+}
+
+/// What the calls showed of a site.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Reach {
+    /// The compiled verifier has no code for the site.
+    NoCode,
+    Never,
+    /// It fired, and never in a call that was accepted: it refused something.
+    Refused,
+    /// It also fired in an accepted call, so its firing does not show a refusal.
+    AlsoWhenAccepted,
+}
+
+impl Reach {
+    fn word(self) -> &'static str {
+        match self {
+            Reach::NoCode => "no code",
+            Reach::Never => "never",
+            Reach::Refused => "refused",
+            Reach::AlsoWhenAccepted => "also when accepted",
+        }
+    }
 }
 
 impl Seen<'_> {
     fn fired(&self) -> usize {
         self.fired_by_test.values().sum()
+    }
+
+    fn reach(&self) -> Reach {
+        match (self.has_code, self.fired(), self.fired_when_accepted) {
+            (false, ..) => Reach::NoCode,
+            (true, 0, _) => Reach::Never,
+            (true, _, 0) => Reach::Refused,
+            (true, ..) => Reach::AlsoWhenAccepted,
+        }
     }
 }
 
@@ -44,14 +81,13 @@ fn look<'a>(index: usize, site: &'a Site, calls: &'a [Call]) -> Seen<'a> {
         site,
         has_code: false,
         fired_by_test: BTreeMap::new(),
+        fired_when_accepted: 0,
     };
     for call in calls {
-        seen.has_code |= call
-            .counts
-            .as_ref()
-            .is_some_and(|counts| counts[index].is_some());
+        seen.has_code |= call.counts.as_ref().is_some_and(|counts| counts[index].is_some());
         if call.fired(index) {
             *seen.fired_by_test.entry(&call.test).or_default() += 1;
+            seen.fired_when_accepted += usize::from(call.exit_code == Some(0));
         }
     }
     seen
@@ -78,12 +114,9 @@ fn markdown_cell(text: &str) -> String {
     cell(text).replace('|', "\\|")
 }
 
-fn yes_no(yes: bool) -> &'static str {
-    if yes { "yes" } else { "no" }
-}
-
 fn sites_table(seen: &[Seen], tests: &[&str]) -> String {
-    let mut table = String::from("file\tline\tcolumn\tkind\treason\thas code\tcalls that fired it");
+    let mut table =
+        String::from("file\tline\tcolumn\tkind\treason\treach\tcalls that fired it\taccepted calls among them");
     for test in tests {
         let _ = write!(table, "\t{test}");
     }
@@ -92,35 +125,22 @@ fn sites_table(seen: &[Seen], tests: &[&str]) -> String {
         let site = entry.site;
         let _ = write!(
             table,
-            "{}\t{}\t{}\t{}\t{}\t{}\t{}",
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             site.file,
             site.line,
             site.column,
             site.kind,
             cell(&site.reason),
-            yes_no(entry.has_code),
-            entry.fired()
+            entry.reach().word(),
+            entry.fired(),
+            entry.fired_when_accepted,
         );
         for test in tests {
-            let _ = write!(
-                table,
-                "\t{}",
-                entry.fired_by_test.get(test).copied().unwrap_or(0)
-            );
+            let _ = write!(table, "\t{}", entry.fired_by_test.get(test).copied().unwrap_or(0));
         }
         table.push('\n');
     }
     table
-}
-
-/// The sites that fired in a call and say why: every kind but a bare `return false`.
-fn named_sites_fired<'a>(sites: &'a [Site], call: &Call) -> Vec<&'a Site> {
-    sites
-        .iter()
-        .enumerate()
-        .filter(|(index, site)| site.kind != Kind::ReturnsFalse && call.fired(*index))
-        .map(|(_, site)| site)
-        .collect()
 }
 
 fn calls_table(sites: &[Site], calls: &[Call]) -> String {
@@ -133,15 +153,18 @@ fn calls_table(sites: &[Site], calls: &[Call]) -> String {
             .map_or_else(|| "unknown".to_owned(), |code| code.to_string());
         let (named, bare) = match &call.counts {
             Some(_) => {
-                let named: Vec<String> = named_sites_fired(sites, call)
-                    .iter()
-                    .map(|site| site.place())
+                let fired = || {
+                    sites
+                        .iter()
+                        .enumerate()
+                        .filter(|(index, _)| call.fired(*index))
+                        .map(|(_, site)| site)
+                };
+                let named: Vec<String> = fired()
+                    .filter(|site| site.kind != Kind::ReturnsFalse)
+                    .map(Site::place)
                     .collect();
-                let bare = sites
-                    .iter()
-                    .enumerate()
-                    .filter(|(index, site)| site.kind == Kind::ReturnsFalse && call.fired(*index))
-                    .count();
+                let bare = fired().filter(|site| site.kind == Kind::ReturnsFalse).count();
                 (named.join(" "), bare.to_string())
             }
             None => ("no coverage data".to_owned(), String::new()),
@@ -162,14 +185,14 @@ fn calls_table(sites: &[Site], calls: &[Call]) -> String {
 /// literal of the site, or one with something added in front or behind:
 /// `"af-shape-call-" + k.name`, `G_ + "internal-slot-count"`.
 fn explains(site: &Site, name: &str) -> bool {
-    site.literals().iter().any(|literal| {
-        !literal.is_empty() && (name.starts_with(literal) || name.ends_with(literal))
-    })
+    site.literals()
+        .iter()
+        .any(|literal| !literal.is_empty() && (name.starts_with(literal) || name.ends_with(literal)))
 }
 
 fn summary(seen: &[Seen], sites: &[Site], calls: &[Call], tests: &[&str]) -> String {
     let mut text = String::from(
-        "# Refusal sites: what the released CPU tests reach\n\n\
+        "# Refusal sites: what the tests reach\n\n\
          Generated by `refusal-sites` from the calls that `tools/recording-cp-verify` kept. Do not edit by hand.\n\
          The full tables are `sites.tsv` (one row per site) and `calls.tsv` (one row per call).\n\n",
     );
@@ -191,7 +214,7 @@ fn summary(seen: &[Seen], sites: &[Site], calls: &[Call], tests: &[&str]) -> Str
         (
             Kind::PlanCheck,
             "The plan checks",
-            "Where the library notes that parameters or a plan are refused.",
+            "Where the library notes that parameters, a plan or a step are refused.",
         ),
     ] {
         sites_of_kind(&mut text, seen, tests, kind, title, lead);
@@ -202,31 +225,32 @@ fn summary(seen: &[Seen], sites: &[Site], calls: &[Call], tests: &[&str]) -> Str
 
 fn sites_by_kind(text: &mut String, seen: &[Seen]) {
     text.push_str(
-        "## Sites\n\n| Kind | In the sources | With code in `cp_verify` | Fired in some call | Never fired |\n|---|---:|---:|---:|---:|\n",
+        "## Sites\n\n\
+         A site *refused* if it fired in some call and in no accepted one. A site that also fires while an honest proof\n\
+         is accepted is part of the verifier's ordinary work, and its firing shows no refusal.\n\n\
+         | Kind | In the sources | With code in `cp_verify` | Refused in some call | Fires also when accepted | Never fired |\n\
+         |---|---:|---:|---:|---:|---:|\n",
     );
-    let (mut all, mut all_code, mut all_fired) = (0, 0, 0);
-    for kind in Kind::ALL {
-        let of_kind: Vec<&Seen> = seen
-            .iter()
-            .filter(|entry| entry.site.kind == kind)
-            .collect();
-        let with_code = of_kind.iter().filter(|entry| entry.has_code).count();
-        let fired = of_kind.iter().filter(|entry| entry.fired() > 0).count();
-        let _ = writeln!(
-            text,
-            "| {kind} | {} | {with_code} | {fired} | {} |",
-            of_kind.len(),
-            with_code - fired
+    let count = |kind: Option<Kind>, reach: Reach| {
+        seen.iter()
+            .filter(|entry| kind.is_none_or(|kind| entry.site.kind == kind) && entry.reach() == reach)
+            .count()
+    };
+    let mut row = |label: &str, kind: Option<Kind>| {
+        let (refused, also, never) = (
+            count(kind, Reach::Refused),
+            count(kind, Reach::AlsoWhenAccepted),
+            count(kind, Reach::Never),
         );
-        all += of_kind.len();
-        all_code += with_code;
-        all_fired += fired;
+        let with_code = refused + also + never;
+        let all = with_code + count(kind, Reach::NoCode);
+        let _ = writeln!(text, "| {label} | {all} | {with_code} | {refused} | {also} | {never} |");
+    };
+    for kind in Kind::ALL {
+        row(&kind.to_string(), Some(kind));
     }
-    let _ = writeln!(
-        text,
-        "| **all** | {all} | {all_code} | {all_fired} | {} |\n",
-        all_code - all_fired
-    );
+    row("**all**", None);
+    text.push('\n');
 }
 
 fn calls_by_test(text: &mut String, calls: &[Call], tests: &[&str]) {
@@ -235,14 +259,8 @@ fn calls_by_test(text: &mut String, calls: &[Call], tests: &[&str]) {
     );
     for test in tests {
         let of_test: Vec<&Call> = calls.iter().filter(|call| call.test == *test).collect();
-        let accepted = of_test
-            .iter()
-            .filter(|call| call.exit_code == Some(0))
-            .count();
-        let refused = of_test
-            .iter()
-            .filter(|call| call.rejection_name().is_some())
-            .count();
+        let accepted = of_test.iter().filter(|call| call.exit_code == Some(0)).count();
+        let refused = of_test.iter().filter(|call| call.rejection_name().is_some()).count();
         let no_data = of_test.iter().filter(|call| call.counts.is_none()).count();
         let _ = writeln!(
             text,
@@ -256,12 +274,7 @@ fn calls_by_test(text: &mut String, calls: &[Call], tests: &[&str]) {
 
 /// Two checks of the method against things the verifier says itself.
 fn trust(text: &mut String, sites: &[Site], calls: &[Call]) {
-    let of_kind = |kind: Kind| {
-        sites
-            .iter()
-            .enumerate()
-            .filter(move |(_, site)| site.kind == kind)
-    };
+    let of_kind = |kind: Kind| sites.iter().enumerate().filter(move |(_, site)| site.kind == kind);
     let named: Vec<&Call> = calls
         .iter()
         .filter(|call| call.counts.is_some() && call.rejection_name().is_some())
@@ -283,7 +296,7 @@ fn trust(text: &mut String, sites: &[Site], calls: &[Call]) {
         .filter(|call| call.rejection_name() == Some("proof-refused"))
     {
         let count = of_kind(Kind::ProofCheck)
-            .filter(|(index, _)| call.fired(*index))
+            .filter(|(index, site)| call.fired(*index) && site.file.starts_with("blocks/frame/"))
             .count();
         *checks_fired.entry(count).or_default() += 1;
     }
@@ -309,7 +322,7 @@ fn trust(text: &mut String, sites: &[Site], calls: &[Call]) {
         .collect();
     let _ = writeln!(
         text,
-        "2. **Proof checks.** Of the calls that ended in `NO: proof-refused`, counted by how many proof-check sites fired: {}.\n",
+        "2. **Proof checks.** Of the calls that ended in `NO: proof-refused`, counted by how many of the top-level proof checks in `blocks/frame/` fired: {}.\n",
         if breakdown.is_empty() {
             "none ended so".to_owned()
         } else {
@@ -338,18 +351,12 @@ fn names_printed(text: &mut String, calls: &[Call]) {
     text.push('\n');
 }
 
-/// One table of every site of a kind. The numbers are calls in which the site fired.
-fn sites_of_kind(
-    text: &mut String,
-    seen: &[Seen],
-    tests: &[&str],
-    kind: Kind,
-    title: &str,
-    lead: &str,
-) {
+/// One table of every site of a kind that the verifier has code for. The numbers
+/// are calls in which the site fired.
+fn sites_of_kind(text: &mut String, seen: &[Seen], tests: &[&str], kind: Kind, title: &str, lead: &str) {
     let _ = write!(
         text,
-        "## {title}\n\n{lead} The numbers are calls in which the site fired.\n\n| Site | Reason | Has code |"
+        "## {title}\n\n{lead} The numbers are calls in which the site fired.\n\n| Site | Reason | Reach |"
     );
     for test in tests {
         let _ = write!(text, " {test} |");
@@ -357,21 +364,17 @@ fn sites_of_kind(
     text.push_str("\n|---|---|---|");
     text.push_str(&"---:|".repeat(tests.len()));
     text.push('\n');
-    for entry in seen.iter().filter(|entry| entry.site.kind == kind) {
+    for entry in seen.iter().filter(|entry| entry.site.kind == kind && entry.has_code) {
         let site = entry.site;
         let _ = write!(
             text,
             "| `{}` | {} | {} |",
             site.place(),
             markdown_cell(&site.reason),
-            yes_no(entry.has_code)
+            entry.reach().word()
         );
         for test in tests {
-            let _ = write!(
-                text,
-                " {} |",
-                entry.fired_by_test.get(test).copied().unwrap_or(0)
-            );
+            let _ = write!(text, " {} |", entry.fired_by_test.get(test).copied().unwrap_or(0));
         }
         text.push('\n');
     }
@@ -379,16 +382,25 @@ fn sites_of_kind(
 }
 
 fn by_file(text: &mut String, seen: &[Seen]) {
-    let mut files: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
-    for entry in seen.iter().filter(|entry| entry.has_code) {
-        let counts = files.entry(&entry.site.file).or_default();
-        counts.0 += 1;
-        counts.1 += usize::from(entry.fired() == 0);
+    let mut files: BTreeMap<&str, [usize; 3]> = BTreeMap::new();
+    for entry in seen {
+        let column = match entry.reach() {
+            Reach::NoCode => continue,
+            Reach::Refused => 0,
+            Reach::AlsoWhenAccepted => 1,
+            Reach::Never => 2,
+        };
+        files.entry(&entry.site.file).or_default()[column] += 1;
     }
     text.push_str(
-        "## Sites that no call fired, by file\n\nOnly sites with code in `cp_verify`, of every kind. The rows are in `sites.tsv`.\n\n| File | Sites | Never fired |\n|---|---:|---:|\n",
+        "## Every file's sites\n\nOnly sites with code in `cp_verify`, of every kind. The rows are in `sites.tsv`.\n\n\
+         | File | Sites | Refused in some call | Fires also when accepted | Never fired |\n|---|---:|---:|---:|---:|\n",
     );
-    for (file, (all, never)) in files {
-        let _ = writeln!(text, "| `{file}` | {all} | {never} |");
+    for (file, [refused, also, never]) in files {
+        let _ = writeln!(
+            text,
+            "| `{file}` | {} | {refused} | {also} | {never} |",
+            refused + also + never
+        );
     }
 }
