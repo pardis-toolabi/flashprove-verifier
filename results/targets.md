@@ -42,7 +42,9 @@ and a rough size. Sources are files of FlashProve 0.16.0 with line numbers.
   and the released parser on each copy. A copy the parser lets through and `cp_verify` refuses
   would be the first single input on which the two roads part.
 - **Needs:** CPU for the first stage. A Lean box only if the parser lets one through.
-  **Size:** days.
+  **Size:** days. **Status:** first stage done: one bit turned in each of the 276 and in their
+  87 first copies, and both `cp_verify` and the parser refused all 363:
+  [two-readers.md](two-readers.md). The parser let none through, so no Lean box was needed.
 
 ## 4. Do the two verifiers agree?
 
