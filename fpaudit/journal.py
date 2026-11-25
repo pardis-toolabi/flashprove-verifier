@@ -78,8 +78,13 @@ def import_results(repo: Path, downloaded: Path) -> int:
 
     Journal lines that are already here are skipped, so importing twice is harmless.
     Returns how many records were new.
+
+    The download also holds the tables some plans write, one folder per machine
+    (``coverage/<machine>/`` and the like). Only the tables of machines that brought new
+    journal lines are taken: the others are that machine's old copies of tables from here.
     """
     added = 0
+    machines_with_news = []
     for source in sorted((downloaded / "journal").glob("*.jsonl")):
         target = repo / JOURNAL_DIR / source.name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -88,9 +93,20 @@ def import_results(repo: Path, downloaded: Path) -> int:
         with target.open("a", encoding="utf-8") as file:
             file.writelines(line + "\n" for line in new)
         added += len(new)
+        if new:
+            machines_with_news.append(source.stem)
+
+    logs = (JOURNAL_DIR, TRANSCRIPT_DIR, KEPT_DIR)
     for folder in (TRANSCRIPT_DIR, KEPT_DIR):
         if (downloaded / folder.name).is_dir():
             shutil.copytree(downloaded / folder.name, repo / folder, dirs_exist_ok=True)
+    for tables in sorted(path for path in downloaded.iterdir() if path.is_dir()):
+        if tables.name in {folder.name for folder in logs}:
+            continue
+        for machine in machines_with_news:
+            if (tables / machine).is_dir():
+                target = repo / JOURNAL_DIR.parent / tables.name / machine
+                shutil.copytree(tables / machine, target, dirs_exist_ok=True)
     return added
 
 
