@@ -1,0 +1,3 @@
+run_suite.py: the rows run confined: files and signals; rows that build may also write in /tmp/tmp.cPY1rOaOtk/work/build
+passed   prover.coins_known_host_test                     9.3 s  status 0; coins_known_host_test: passes
+run_suite.py: 1 rows passed, 0 passed in part (status 77: their last lines say what was not run), 0 failed, 0 not run, 0 left out under version word H821, 0 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 9 s; the screens are in /tmp/tmp.cPY1rOaOtk/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.cPY1rOaOtk/work/build; the call chose 1 of the table's 173 rows

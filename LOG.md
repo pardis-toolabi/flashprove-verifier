@@ -39,6 +39,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### github-hosted-runner-share-2of4, from 2026-11-25T16:53:01+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1017-azure, x86_64 |
+| CPU | AMD EPYC 9V45 96-Core Processor, 2 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ### github-hosted-runner-share-1of4, from 2026-11-25T16:53:02+00:00
 
 | | |
@@ -149,6 +162,45 @@ so a command ran on the latest machine of its name recorded before it.
 |---|---|
 | system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1017-azure, x86_64 |
 | CPU | AMD EPYC 9V74 80-Core Processor, 2 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
+### github-hosted-runner, from 2026-11-25T18:38:29+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1014-aws, x86_64 |
+| CPU | Intel(R) Xeon(R) 6975P-C, 2 cores |
+| memory | 7.6 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
+### github-hosted-runner, from 2026-11-25T18:38:49+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1017-azure, x86_64 |
+| CPU | AMD EPYC 7763 64-Core Processor, 2 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
+### github-hosted-runner, from 2026-11-25T18:40:36+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64 |
+| CPU | AMD EPYC 9V45 96-Core Processor, 2 cores |
 | memory | 7.7 GiB |
 | `sha_ni` in /proc/cpuinfo | yes |
 | translated | no |
@@ -685,6 +737,24 @@ git rev-parse HEAD
 
 | | |
 |---|---|
+| when | 2026-11-25T16:53:01+00:00 |
+| machine | github-hosted-runner-share-2of4 |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 8.0 s |
+| full output | [results/transcripts/github-hosted-runner-share-2of4/20261125T165301Z-phase2-suite-clone.txt](results/transcripts/github-hosted-runner-share-2of4/20261125T165301Z-phase2-suite-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+```
+
+| | |
+|---|---|
 | when | 2026-11-25T16:53:02+00:00 |
 | machine | github-hosted-runner-share-1of4 |
 | exit code | 0 |
@@ -710,6 +780,26 @@ git rev-parse HEAD
 | wall time | 7.4 s |
 | full output | [results/transcripts/github-hosted-runner-share-4of4/20261125T165307Z-phase2-suite-clone.txt](results/transcripts/github-hosted-runner-share-4of4/20261125T165307Z-phase2-suite-clone.txt) |
  (run in `..`)
+
+### Phase 2 · The CPU suite — DIFFERS FROM THE DOCS
+
+```sh
+D=$(mktemp -d) && ./run_suite.py cpu "$D/work" --share 2/4; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T16:53:09+00:00 |
+| machine | github-hosted-runner-share-2of4 |
+| exit code | 1 |
+| last line | `run_suite.py: 25 rows passed, 0 passed in part (status 77: their last lines say what was not run), 4 failed, 1 not run (1 of them only because a test said it could not run here), 0 left out under version word H821, 13 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 5796 s; the screens are in /tmp/tmp.jK0rfnJDYe/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.jK0rfnJDYe/work/build; the call chose 30 of the table's 173 rows` |
+| wall time | 5796.1 s |
+| expected | exit code 77 |
+| full output | [results/transcripts/github-hosted-runner-share-2of4/20261125T165309Z-phase2-suite-cpu.txt](results/transcripts/github-hosted-runner-share-2of4/20261125T165309Z-phase2-suite-cpu.txt) |
+| kept files | [results/kept/github-hosted-runner-share-2of4/20261125T165309Z-phase2-suite-cpu](results/kept/github-hosted-runner-share-2of4/20261125T165309Z-phase2-suite-cpu) |
+
 
 ### Phase 2 · The CPU suite — DIFFERS FROM THE DOCS
 
@@ -2105,4 +2195,153 @@ git status --porcelain | wc -l
 | set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
 | set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T183329Z-phase4-refusal-sites` |
 | set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T183329Z-phase4-refusal-sites.%m.profraw` |
+
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:38:29+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 5.5 s |
+| full output | [results/transcripts/github-hosted-runner/20261125T183829Z-phase2-suite-clone.txt](results/transcripts/github-hosted-runner/20261125T183829Z-phase2-suite-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · The CPU suite — as expected
+
+```sh
+D=$(mktemp -d) && ./run_suite.py cpu "$D/work" --only ^verifier\.psc_twin_test$; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:38:34+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `run_suite.py: 1 rows passed, 0 passed in part (status 77: their last lines say what was not run), 0 failed, 0 not run, 0 left out under version word H821, 0 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 6 s; the screens are in /tmp/tmp.iYYzRopZDC/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.iYYzRopZDC/work/build; the call chose 1 of the table's 173 rows` |
+| wall time | 6.2 s |
+| full output | [results/transcripts/github-hosted-runner/20261125T183834Z-phase2-suite-cpu.txt](results/transcripts/github-hosted-runner/20261125T183834Z-phase2-suite-cpu.txt) |
+| kept files | [results/kept/github-hosted-runner/20261125T183834Z-phase2-suite-cpu](results/kept/github-hosted-runner/20261125T183834Z-phase2-suite-cpu) |
+
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:38:49+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 8.8 s |
+| full output | [results/transcripts/github-hosted-runner/20261125T183849Z-phase2-suite-clone.txt](results/transcripts/github-hosted-runner/20261125T183849Z-phase2-suite-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · The CPU suite — as expected
+
+```sh
+D=$(mktemp -d) && ./run_suite.py cpu "$D/work" --only ^tools\.pack_layout\.refusals$; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:38:57+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `run_suite.py: 1 rows passed, 0 passed in part (status 77: their last lines say what was not run), 0 failed, 0 not run, 0 left out under version word H821, 0 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 1 s; the screens are in /tmp/tmp.3xSa7jEZCz/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.3xSa7jEZCz/work/build; the call chose 1 of the table's 173 rows` |
+| wall time | 1.0 s |
+| full output | [results/transcripts/github-hosted-runner/20261125T183857Z-phase2-suite-cpu.txt](results/transcripts/github-hosted-runner/20261125T183857Z-phase2-suite-cpu.txt) |
+| kept files | [results/kept/github-hosted-runner/20261125T183857Z-phase2-suite-cpu](results/kept/github-hosted-runner/20261125T183857Z-phase2-suite-cpu) |
+
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:40:36+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 8.9 s |
+| full output | [results/transcripts/github-hosted-runner/20261125T184036Z-phase2-suite-clone.txt](results/transcripts/github-hosted-runner/20261125T184036Z-phase2-suite-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · The CPU suite — DIFFERS FROM THE DOCS
+
+```sh
+D=$(mktemp -d) && ./run_suite.py cpu "$D/work" --only ^blocks\.tests$; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:40:45+00:00 |
+| machine | github-hosted-runner |
+| exit code | 1 |
+| last line | `run_suite.py: 0 rows passed, 0 passed in part (status 77: their last lines say what was not run), 1 failed, 0 not run, 0 left out under version word H821, 0 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 3923 s; the screens are in /tmp/tmp.F5JOJ6pE3t/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.F5JOJ6pE3t/work/build; the call chose 1 of the table's 173 rows` |
+| wall time | 3937.8 s |
+| expected | exit code 0 or 77 |
+| full output | [results/transcripts/github-hosted-runner/20261125T184045Z-phase2-suite-cpu.txt](results/transcripts/github-hosted-runner/20261125T184045Z-phase2-suite-cpu.txt) |
+| kept files | [results/kept/github-hosted-runner/20261125T184045Z-phase2-suite-cpu](results/kept/github-hosted-runner/20261125T184045Z-phase2-suite-cpu) |
+
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:44:54+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 8.9 s |
+| full output | [results/transcripts/github-hosted-runner/20261125T184454Z-phase2-suite-clone.txt](results/transcripts/github-hosted-runner/20261125T184454Z-phase2-suite-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · The CPU suite — as expected
+
+```sh
+D=$(mktemp -d) && ./run_suite.py cpu "$D/work" --only ^prover\.coins_known_host_test$; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T18:45:02+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `run_suite.py: 1 rows passed, 0 passed in part (status 77: their last lines say what was not run), 0 failed, 0 not run, 0 left out under version word H821, 0 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 9 s; the screens are in /tmp/tmp.cPY1rOaOtk/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.cPY1rOaOtk/work/build; the call chose 1 of the table's 173 rows` |
+| wall time | 9.4 s |
+| full output | [results/transcripts/github-hosted-runner/20261125T184502Z-phase2-suite-cpu.txt](results/transcripts/github-hosted-runner/20261125T184502Z-phase2-suite-cpu.txt) |
+| kept files | [results/kept/github-hosted-runner/20261125T184502Z-phase2-suite-cpu](results/kept/github-hosted-runner/20261125T184502Z-phase2-suite-cpu) |
 
