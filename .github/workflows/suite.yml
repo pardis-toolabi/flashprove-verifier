@@ -1,0 +1,40 @@
+name: CPU test suite on real hardware
+
+# FlashProve's own CPU tests, dealt out over four fresh GitHub runners with the
+# suite's "--share i/n" option. The suite needs Landlock in the kernel, which
+# Docker Desktop's kernel does not have, so it cannot run in a container on a
+# Mac at all. GitHub's runners can run it.
+#
+# Each share keeps its journal, its full output and every test's own output as
+# a download.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  share:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3, 4]
+    env:
+      FPAUDIT_MACHINE: github-hosted-runner-share-${{ matrix.share }}of4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run share ${{ matrix.share }} of 4
+        run: |
+          machine/container.sh python3 -m fpaudit run plans/phase2-suite.toml \
+            --set "suite_options= --share ${{ matrix.share }}/4"
+
+      - name: Keep the journal and the outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: suite-share-${{ matrix.share }}of4
+          path: results/
