@@ -50,7 +50,7 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
     screen = _lines(journal.repo / transcripts[0])
     every_line = [line for path in transcripts for line in _lines(journal.repo / path)]
     failed_rules = [rule for rule in step.expect.lines if not rule.holds(screen)]
-    as_expected = exit_code == step.expect.exit_code and not failed_rules
+    as_expected = exit_code in step.expect.exit_codes and not failed_rules
 
     record = {
         "kind": "run",
@@ -68,7 +68,7 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
         "exit_code": exit_code,
         "last_line": screen[-1] if screen else "",
         "wall_seconds": wall_seconds,
-        "expected_exit_code": step.expect.exit_code,
+        "expected_exit_codes": list(step.expect.exit_codes),
         "expected_lines": [
             {"from_end": rule.from_end, "match": rule.pattern} for rule in step.expect.lines
         ],

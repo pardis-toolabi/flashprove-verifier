@@ -88,7 +88,9 @@ def _run(record: dict) -> str:
 
 
 def _expected(record: dict) -> str:
-    parts = [f"exit code {record['expected_exit_code']}"]
+    # Older journal lines hold one expected code, newer ones a list.
+    codes = record.get("expected_exit_codes") or [record["expected_exit_code"]]
+    parts = ["exit code " + " or ".join(str(code) for code in codes)]
     for rule in record["expected_lines"]:
         place = {0: "some line", 1: "last line"}.get(
             rule["from_end"], f"line {rule['from_end']} from the end"

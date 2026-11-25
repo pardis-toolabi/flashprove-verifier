@@ -6,6 +6,7 @@
 # Expected exit code: SUITE.md says that on a system with nothing beyond the
 # documented package list, a "cpu" run "ends at best with status 77, not 0":
 # some rows need pytest, numpy, clang++ or Lean, and count as not run.
+# A share of the suite can also end with 0, when every row dealt to it can run.
 # Exit code 3 means a test saw something false accepted: the run stops there.
 
 phase = "2"
@@ -39,5 +40,5 @@ D=$(mktemp -d) && ./run_suite.py cpu "$D/work"{{suite_options}}; status=$?
 [ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
 exit $status
 """
-expect.exit_code = 77
+expect.exit_code = [0, 77]
 stop_if_exit = [3]

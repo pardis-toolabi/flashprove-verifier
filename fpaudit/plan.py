@@ -30,7 +30,8 @@ class LineRule:
 
 @dataclass(frozen=True)
 class Expectation:
-    exit_code: int
+    # The exit codes that count as expected: one, or a few where the docs allow several.
+    exit_codes: tuple[int, ...]
     lines: tuple[LineRule, ...] = ()
 
 
@@ -89,6 +90,11 @@ def load(path: Path, overrides: dict[str, str] | None = None) -> Plan:
     )
 
 
+def _exit_codes(written: int | list[int]) -> tuple[int, ...]:
+    """A plan writes ``exit_code = 0``, or ``exit_code = [0, 77]`` where either is expected."""
+    return (written,) if isinstance(written, int) else tuple(written)
+
+
 def _fill(command: str, variables: dict[str, str]) -> str:
     """Puts each variable's value where the command says ``{{name}}``.
 
@@ -111,7 +117,7 @@ def _step(raw: dict, variables: dict[str, str]) -> Step:
         id=raw["id"],
         title=raw["title"],
         command=_fill(raw["command"].strip(), variables),
-        expect=Expectation(exit_code=expect["exit_code"], lines=tuple(rules)),
+        expect=Expectation(exit_codes=_exit_codes(expect["exit_code"]), lines=tuple(rules)),
         cwd=raw.get("cwd", "."),
         capture=tuple(raw.get("capture", ())),
         commitment_id=raw.get("commitment_id"),
