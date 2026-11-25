@@ -1,32 +1,43 @@
 # Phase 4: which check refuses each altered file?
 #
 # Every failed proof check ends in the same line, "NO: proof-refused". To see
-# which check fired, the verifier is built a second time with coverage counters
-# and FlashProve's own test scripts are run against that copy.
+# which check fired, the verifier is built a second time with counters on every
+# statement, and FlashProve's own test scripts are run against that copy.
+#
+# The copy is built with clang's source-based coverage. The to-do asked for
+# g++ --coverage, and that was tried first (see results/coverage.md): gcov
+# counts lines and blocks, and cannot tell the condition from the refusal in
+# "if (x) refuse(...)". Clang counts each statement by itself.
 #
 # Nothing in the checkout is edited, and the copy goes to ~/coverage, outside
 # bin/. Each test script is given tools/recording-cp-verify as its cp_verify:
 # it runs the coverage copy and keeps every call's coverage data apart.
 # Commands come from verifier/build.sh and from the rows of SUITE.md named
-# beside each step.
+# beside each step. Run it with WITH_CLANG=1 machine/container.sh ...
 
 phase = "4"
 title = "Which check refuses each altered file"
 
+# LLVM_PROFILE_FILE: a coverage copy called directly, without the wrapper,
+# would otherwise write "default.profraw" into the checkout.
 [environment]
 FPAUDIT_COVERAGE_BINARY = "~/coverage/cp_verify"
 FPAUDIT_CALLS = "~/coverage/calls/{run}"
+LLVM_PROFILE_FILE = "~/coverage/direct/{run}.%m.profraw"
 
-# The compile line of verifier/build.sh, with --coverage added and the output
-# in ~/coverage. The last line counts changed files in the checkout: it must be 0.
+# The compile line of verifier/build.sh for clang (its --clang route: -O2, no
+# -fno-ipa-modref, which clang does not have), with the two coverage options
+# added and the output in ~/coverage. The last line counts changed files in the
+# checkout: it must be 0.
 [[step]]
 id = "coverage-build"
-title = "Build a coverage copy of cp_verify, outside bin/"
+title = "Build a coverage copy of cp_verify with clang, outside bin/"
 command = """
 mkdir -p ~/coverage && cd verifier/src && export LC_ALL=C
 build_word=$({ sha256sum * ../../prover/*/plan_rounds.h ../../prover/hiding/token_plan.h; cd ../../blocks && find . -type f -name '*.h' ! -path '*/tests/*' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
 echo "build=$build_word"
-g++ -O2 -fno-ipa-modref --coverage \\
+clang++ --version | head -1
+clang++ -O2 -fprofile-instr-generate -fcoverage-mapping \\
   -D_GLIBCXX_ASSERTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection \\
   -ftrivial-auto-var-init=zero -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full \\
   -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread \\
@@ -36,8 +47,8 @@ git status --porcelain | wc -l
 """
 expect.exit_code = 0
 expect.last_line = '^0$'
-expect.some_line = ['^build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595$']
-capture = ["build="]
+expect.some_line = ['^build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595$', 'clang version 18\.1\.3']
+capture = ["build=", "Ubuntu clang version"]
 
 [[step]]
 id = "coverage-small-proof"
@@ -155,3 +166,16 @@ id = "tail-twin-run"
 title = "Run the range check's own test"
 command = "~/coverage/tail_twin_test"
 expect.exit_code = 0
+
+# Our own tool, built by machine/build-tools.sh. It reads every call that the
+# steps above recorded and writes which refusal site fired in which call.
+[[step]]
+id = "refusal-sites"
+title = "Work out which refusal site fired in which call"
+command = """
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage/cp_verify \\
+  --out "$FPAUDIT_REPO/results/coverage/$FPAUDIT_MACHINE" ~/coverage/calls/*
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'

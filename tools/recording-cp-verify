@@ -5,10 +5,10 @@
 # It runs the coverage copy of cp_verify with the same arguments and passes its
 # output and exit code through unchanged. For every call it keeps, in a folder
 # of its own: the arguments, the output, the exit code, and the coverage data
-# of that one call. `python3 -m fpaudit sites` reads these folders.
+# of that one call. The tool refusal-sites (crates/refusal-sites) reads these folders.
 #
 # Two settings, both set by plans/phase4.toml:
-#   FPAUDIT_COVERAGE_BINARY   the cp_verify built with --coverage
+#   FPAUDIT_COVERAGE_BINARY   the cp_verify built with clang's source-based coverage
 #   FPAUDIT_CALLS             the folder that collects the calls
 set -u
 
@@ -19,9 +19,10 @@ mkdir -p "$calls"
 call=$(mktemp -d "$calls/call.XXXXXXXX")
 printf '%s\0' "$@" > "$call/argv"
 
-# GCOV_PREFIX sends this call's coverage data to its own folder. Without it
-# every call would add to one shared file and the calls could not be told apart.
-GCOV_PREFIX="$call" GCOV_PREFIX_STRIP=99 "$real" "$@" \
+# LLVM_PROFILE_FILE sends this call's coverage data to its own folder. A call
+# is several processes, one per stage; "%m" makes each add its counts to the
+# same file as it ends, so the file holds the whole call and nothing else.
+LLVM_PROFILE_FILE="$call/%m.profraw" "$real" "$@" \
   > >(tee "$call/stdout") 2> >(tee "$call/stderr" >&2)
 status=$?
 wait # for both copies of the output to be complete
