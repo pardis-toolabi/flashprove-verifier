@@ -167,6 +167,20 @@ title = "Run the range check's own test"
 command = "~/coverage/tail_twin_test"
 expect.exit_code = 0
 
+# Our own test, built by machine/build-tools.sh: 2,048 copies of the small
+# stored proof, each with one bit turned, at places spread evenly over the
+# file. FlashProve's tables alter about 90 chosen places; this asks the same
+# question of the whole file. The rows go to the step's kept files.
+[[step]]
+id = "byte-sweep"
+title = "One bit turned at 2,048 places of the small stored proof"
+command = """
+"$FPAUDIT_REPO/target/linux/release/byte-sweep" --verifier "$FPAUDIT_REPO/tools/recording-cp-verify" \\
+  --set examples/accepted-proof --count 2048 --out "$FPAUDIT_KEEP/sweep.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^2048 altered copies: 2048 refused, 0 accepted, 0 otherwise$'
+
 # Our own tool, built by machine/build-tools.sh. It reads every call that the
 # steps above recorded and writes which refusal site fired in which call.
 [[step]]
