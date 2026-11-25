@@ -1,0 +1,37 @@
+name: Phase 4 on real hardware
+
+# Which check of the verifier refuses each altered file? Builds the analysis
+# tool, then runs Phase 4 on a fresh GitHub runner, in Machine A plus clang:
+# a coverage copy of cp_verify, FlashProve's own CPU test scripts against it,
+# and the table of refusal sites.
+#
+# The results are kept as a download and committed by hand.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      FPAUDIT_MACHINE: github-hosted-runner
+      WITH_CLANG: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build and test the analysis tool
+        run: machine/build-tools.sh
+
+      - name: Run Phase 0 and Phase 4
+        run: machine/container.sh python3 -m fpaudit run plans/phase0.toml plans/phase4.toml
+
+      - name: Keep the journal, the outputs and the tables
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phase4-results
+          path: results/
