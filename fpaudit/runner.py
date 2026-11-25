@@ -57,6 +57,7 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
         "step": step.id,
         "title": step.title,
         "command": step.command,
+        "checkout": plan.checkout,
         "cwd": step.cwd,
         "exit_code": exit_code,
         "last_line": screen[-1] if screen else "",

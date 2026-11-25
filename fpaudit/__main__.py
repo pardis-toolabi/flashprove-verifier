@@ -26,10 +26,10 @@ def main() -> int:
     run.add_argument("plans", type=Path, nargs="+", metavar="plan", help="files in plans/")
     run.add_argument("--only", nargs="+", metavar="STEP", help="run just these steps")
     run.add_argument(
-        "--upstream",
+        "--workspace",
         type=Path,
-        default=Path.home() / "FlashProve",
-        help="the FlashProve checkout (default: ~/FlashProve)",
+        default=Path.home(),
+        help="the folder that holds the FlashProve checkouts (default: the home folder)",
     )
     run.add_argument(
         "--machine",
@@ -55,7 +55,7 @@ def _run(args: argparse.Namespace) -> int:
         steps = [chosen.step(name) for name in args.only] if args.only else chosen.steps
         for step in steps:
             try:
-                outcome = run_step(chosen, step, args.upstream, journal)
+                outcome = run_step(chosen, step, args.workspace / chosen.checkout, journal)
             except FalseAccept as alarm:
                 print(f"\nSTOPPED: {alarm}", file=sys.stderr)
                 return EXIT_FALSE_ACCEPT

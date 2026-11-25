@@ -57,6 +57,9 @@ class Plan:
     phase: str
     title: str
     steps: tuple[Step, ...]
+    # Name of the FlashProve checkout the steps run in. FlashProve's test suite overwrites
+    # the built verifier, so its docs say to run it in a second checkout.
+    checkout: str = "FlashProve"
 
     def step(self, step_id: str) -> Step:
         for step in self.steps:
@@ -73,6 +76,7 @@ def load(path: Path) -> Plan:
         phase=str(raw["phase"]),
         title=raw["title"],
         steps=tuple(_step(entry) for entry in raw["step"]),
+        checkout=raw.get("checkout", "FlashProve"),
     )
 
 
