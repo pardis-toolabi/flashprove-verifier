@@ -1,0 +1,172 @@
+build.attention_sumchecks_test               nvcc          4.0 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 attention_sumchecks_test
+build.base_kernels_test                      nvcc         10.0 min  prover/tests/unit.sh --field 2 build tests/base_kernels_test.cu ${S:?}/units.field2
+build.blake2b_f_test                         nvcc          0.1 min  prover/tests/unit.sh --field 2 build tests/blake2b_f_test.cu ${S:?}
+build.coins_field_rule_test                  nvcc          0.3 min  prover/tests/unit.sh --field 2 build tests/coins_field_rule_test.cu ${S:?}/coins_field_rule_f2
+build.coins_own_gpu_test                     nvcc          1.0 min  prover/tests/unit.sh --field 2 build tests/coins_own_gpu_test.cu ${S:?}/coins_own_f2
+build.compiler_sample                        nvcc          0.1 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 compiler_sample
+build.cp_commit                              nvcc         10.0 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 cp_commit
+build.cp_prove                               nvcc         10.0 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 cp_prove
+build.engine_gpu_test                        nvcc          4.0 min  prover/tests/unit.sh --field 2 build engine/tests/engine_gpu_test.cu ${S:?}/engine.f2
+build.engine_twins                           nvcc          4.0 min  prover/tests/engine_twins.sh build 2 ${S:?}/engine_twins.f2
+build.forest_lookup_test                     nvcc          5.0 min  mkdir -p ${S:?}/npsc.f2 && cd prover && OUT=${S:?}/npsc.f2 ./build.sh --field 2 forest_lookup_test
+build.frame_as_the_verifier_reads            nvcc          7.3 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 frame_as_the_verifier_reads
+build.hf_code_test                           nvcc          1.5 min  prover/tests/unit.sh --field 2 build hash_commitment/tests/hf_code_test.cu ${S:?}/hf_code_test.field2
+build.hf_commit_table_test                   nvcc          1.0 min  prover/tests/unit.sh --field 2 build hash_commitment/tests/hf_commit_table_test.cu ${S:?}/hf_commit_table_test
+build.hf_lin_side_test                       nvcc          3.5 min  mkdir -p ${S:?}/f2 && cd prover && OUT=${S:?}/f2 ./build.sh --field 2 hc_unit_test tests/hf_lin_side_test
+build.hf_link_side_test                      nvcc          5.0 min  prover/tests/unit.sh --field 2 build hash_commitment/tests/hf_link_side_test.cu ${S:?}/hf_link_side_field2
+build.kept_sums.forest_edges_test            nvcc          5.0 min  prover/tests/unit.sh --field 2 build tests/kept_sums/forest_edges_test.cu ${S:?}/kept_sums_f2
+build.last_run_test                          nvcc          4.0 min  prover/tests/unit.sh --field 2 build engine/tests/last_run_test.cu ${S:?}/engine.f2
+build.make_model                             cpu           0.1 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 make_model
+build.npsc_checks                            cpu           2.0 min  prover/tests/psc_rows.sh checks ${S:?}/npsc_checks
+build.psc_bytes_layer_test                   nvcc          6.0 min  prover/tests/unit.sh build tests/psc_bytes_layer_test.cu ${S:?}/psc_bytes_layer
+build.psc_layer_test                         nvcc          6.0 min  prover/tests/unit.sh build tests/psc_layer_test.cu ${S:?}/psc_layer
+build.psc_layer_test.count                   nvcc          6.0 min  prover/tests/unit.sh --slot-count build tests/psc_layer_test.cu ${S:?}/psc_layer.count
+build.serving                                nvcc         45.0 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 serving
+build.stream_coins_test                      nvcc          2.0 min  prover/tests/unit.sh --field 2 build engine/tests/stream_coins_test.cu ${S:?}/engine.f2
+build.token_sumcheck_psc_test                nvcc          3.0 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 token_sumcheck_psc_test
+build.tree_arrays_cleared_test               nvcc          1.0 min  prover/tests/unit.sh --field 2 build engine/tests/tree_arrays_cleared_test.cu ${S:?}/engine.f2
+build.tree_hash_test                         nvcc          8.0 min  mkdir -p ${B:?} && cd prover && OUT=${B:?} ./build.sh --field 2 tree_hash_test
+build.verifier                               cpu           2.0 min  verifier/build.sh --field 2 && test -x bin/cp_verify
+build.verifier.target                        cpu           1.0 min  verifier/build.sh --field 2 - ${S:?}/bin-target-f2 && test -x ${S:?}/bin-target-f2/cp_verify
+build.verifier.unit                          cpu           1.2 min  mkdir -p ${S:?}/verifier-unit-f2 && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I..
+build.wf_heavy_test                          nvcc          3.0 min  prover/tests/unit.sh --field 2 build engine/tests/wf_heavy_test.cu ${S:?}/wf_heavy_f2
+kit.small_model                              cpu           0.2 min  ( ${B:?}/make_model ${S:?}/small_model $(cat prover/examples/target_small_file_f2/model.txt); s=$?; if [ $s = 
+setup.target.full_kit                        cpu           0.1 min  mkdir -p ${S:?}/target.full_kit.f2 && cp prover/examples/target_full_f2/policy.txt prover/examples/target_full
+setup.target.other_parameters_worlds         gpu          19.0 min  verifier/tests/other_parameters_worlds.sh ${B:?}/hc/test_build prover/tests/configurations/pinned_no_proof_of_
+setup.target.other_parameters_worlds.work    gpu          19.0 min  verifier/tests/other_parameters_worlds.sh ${B:?}/hc/test_build prover/tests/configurations/pinned ${S:?}/other
+setup.target.small_kit                       cpu           0.1 min  mkdir -p ${S:?}/target.small_kit.f2 && cp prover/tests/configurations/pinned_no_proof_of_work/policy.txt prove
+gpu.quick_start                              gpu-by-run   55.0 min  mkdir -m 700 ${W:?} && python3 -B toy/quick_start_test.py --gpu ${W:?}/play
+gpu.run_target_example                       gpu-by-run    2.0 min  mkdir -p ${W:?} && ( BUILD=${B:?}/hc prover/examples/run_target_example.sh target_small_f2_roomy ${W:?}/play >
+new.first_look                               cpu           2.0 min  mkdir -p ${W:?} && blocks/first_look.sh ${W:?}/look
+sources.quickstart_gpu                       cpu           0.1 min  python3 -B examples/quickstart_gpu_test.py
+commit.left_working_names                    cpu           0.2 min  prover/tests/unit.sh both hash_commitment/tests/left_working_names_test.cpp ${W:?} "${W:?}/made"
+gpu.blake2b_f_test                           gpu           0.2 min  mkdir -p ${W:?} && python3 -B verifier/tests/known_answers/blake2b_f.py 2000 1 > ${W:?}/f.calls.txt && prover/
+gpu.coins                                    gpu           1.7 min  prover/tests/coin_gpu_tests.sh ${S:?}/coins
+gpu.coins_own_gpu_test                       gpu           0.2 min  cd prover && ${S:?}/coins_own_f2/coins_own_gpu_test
+gpu.hf_commit_table_test                     gpu           1.0 min  prover/tests/unit.sh --field 2 run hash_commitment/tests/hf_commit_table_test.cu ${S:?}/hf_commit_table_test.f
+gpu.kept_sums.forest_edges                   gpu           0.3 min  cd prover && ${S:?}/kept_sums_f2/forest_edges_test
+gpu.tree_hash_test                           gpu           0.3 min  cd prover && ${B:?}/tree_hash_test
+prover.code_test_values                      cpu           0.1 min  python3 -B prover/hash_commitment/tests/code_test_values.py --hold prover/hash_commitment/tests/hf_code_test.c
+prover.coin_keys                             cpu           0.2 min  mkdir -p ${W:?} && cd prover && g++ -std=c++17 -O2 -Wall -Wextra -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HASH=1 -D
+prover.coin_keys.values                      cpu           0.1 min  mkdir -p ${W:?} && cd prover && python3 -B tests/coin_keys_values.py > ${W:?}/values.txt && cmp ${W:?}/values.
+prover.coins_known_host_test                 cpu           0.3 min  ${T:?}/prover/tests/unit.sh --field 2 both tests/coins_known_host_test.cpp ${W:?}
+prover.coins_known_test                      cpu           0.2 min  bash ${T:?}/prover/tests/coins_known_test.sh ${W:?} 2
+prover.coins_rfc8439_test                    cpu           0.2 min  ${T:?}/prover/tests/unit.sh --field 2 both tests/coins_rfc8439_test.cpp ${W:?}
+prover.hash_test                             cpu           0.1 min  ${T:?}/prover/tests/unit.sh --field 2 both tests/hash_test.cpp ${W:?}
+prover.hc_chacha_test                        cpu           0.1 min  mkdir -p ${W:?} && cd prover && OUT=${W:?} ./build.sh --field 2 hc_host_test tests/hc_chacha_test && ${W:?}/hc
+prover.hf_code_test.first_part               cpu           0.5 min  mkdir -p ${W:?} && cd prover && g++ -O2 -fno-ipa-modref -std=c++17 -DBLK_FIELD=2 -I. -I../blocks -x c++ hash_c
+prover.hf_params_test                        cpu           0.1 min  mkdir -p ${W:?} && cd prover && OUT=${W:?} ./build.sh --field 2 hc_host_test tests/hf_params_test && ${W:?}/hc
+prover.hf_record_test                        cpu           0.1 min  mkdir -p ${W:?} && cd prover && OUT=${W:?} ./build.sh --field 2 hc_host_test tests/hf_record_test && ${W:?}/hc
+prover.hmac_sha256_test                      cpu           0.1 min  prover/tests/unit.sh --field 2 both tests/hmac_sha256_test.cpp ${W:?}
+prover.masking_cells_test                    cpu           0.1 min  prover/tests/unit.sh --field 2 both tests/masking_cells_test.cpp ${W:?}
+prover.parameter_file_one_bits_test          cpu           0.1 min  prover/tests/unit.sh --field 2 both tests/parameter_file_one_bits_test.cpp ${W:?} examples/target_small_f2/pol
+prover.parameter_file_one_place_test         cpu           0.1 min  prover/tests/unit.sh --field 2 both tests/parameter_file_one_place_test.cpp ${W:?} examples/target_small_f2/po
+prover.public_weights_test                   cpu           0.2 min  prover/tests/unit.sh --field 2 both tests/public_weights_test.cpp ${W:?} "${W:?}/written"
+scales.policy_tables                         cpu           1.2 min  python3 -B scales/tests/test_policy_tables.py
+scales.table_ties                            cpu           0.8 min  python3 -B scales/tests/table_ties.py
+sources.format_vectors                       cpu           0.1 min  mkdir -p ${W:?} && python3 -B docs/format/format_rules.py > ${W:?}/print && cmp ${W:?}/print docs/format/forma
+t-s8_model                                   cpu           0.4 min  mkdir -p ${W:?} && cd tests && python3 -B s8_model.py -write ${W:?}/model.tsv && cmp ${W:?}/model.tsv s8_known
+tools.audit.coins                            cpu           0.1 min  python3 -B tools/audit/coins_known.py ${T:?}
+tools.lean_verify.claim                      cpu           0.1 min  python3 -B tools/lean-verify/read_claim_test.py ${T:?}
+tools.lean_verify.script                     cpu           3.0 min  if ! command -v prlimit > /dev/null; then echo "not run: tools.lean_verify.script: prlimit (util-linux) is not
+tools.parser.small                           cpu           1.0 min  python3 -B tools/parser/parser_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o ${T:?}/examples/accepted-proof ${
+toy.mask_rules                               cpu           0.1 min  python3 -B toy/mask_rules.py
+verifier.field_setting_test                  cpu           0.3 min  mkdir -p ${W:?} && cd verifier && g++ -std=c++17 -O2 -pthread -fno-ipa-modref -I src -I ../blocks -I ../prover
+verifier.forest_attention                    cpu           0.9 min  verifier/tests/hc_parts_test.sh --field 2 hc_forest_attention_test ${W:?}/play ${T:?}/verifier/tests/forest_we
+verifier.forest_values                       cpu           0.1 min  python3 -B verifier/tests/known_answers/forest_values.py --hold verifier/tests/forest_values.txt && python3 -B
+verifier.format_hash                         cpu           0.1 min  python3 -B verifier/tests/known_answers/format_hash.py
+verifier.hiding_coins                        cpu           0.1 min  python3 -B verifier/tests/known_answers/hiding_coins.py
+verifier.kit_rounds                          cpu           0.2 min  python3 -B verifier/tests/kit_rounds_test.py ${S:?}/bin-target-f2/cp_verify ${W:?} 2
+verifier.kit_rounds_second                   cpu           0.2 min  python3 -B verifier/tests/kit_rounds_second.py ${S:?}/bin-target-f2/cp_verify ${W:?}/play
+verifier.walker_on_a_world                   cpu           1.0 min  python3 -B verifier/tests/walker_on_a_world_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o ${S:?}/other-paramet
+verifier.walker_on_a_world.work              cpu           1.0 min  python3 -B verifier/tests/walker_on_a_world_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o ${S:?}/other-paramet
+verifier.weights_twin_test                   cpu           2.0 min  mkdir -p ${W:?} && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD
+weight_sums                                  cpu           3.5 min  weight_sums/tests/run_tests.sh
+examples.protocol_toy_false_files            cpu           5.0 min  mkdir -p ${W:?} && env -u SETTINGS make -s -C blocks OUT=${W:?}/build ${W:?}/build/f2h1/frame/handover_files.b
+gpu.one_changed_weight                       gpu-by-run    4.0 min  prover/tests/one_changed_weight.sh ${B:?}/hc ${W:?}/play prover/examples/target_small_file_f2 ${S:?}/small_mod
+gpu.record_altered_sets                      gpu-by-run    1.0 min  mkdir -p ${W:?} && BUILD=${B:?}/hc prover/examples/run_target_example.sh target_small_f2_roomy ${W:?}/play && 
+gpu.refused_at_the_start.serving             gpu-by-run    2.5 min  prover/tests/refused_at_the_start.sh ${B:?}/hc prover/examples/target_small_f2_roomy ${W:?}/play prover/exampl
+gpu.serving_links                            gpu-by-run    3.0 min  prover/tests/serving_links.sh ${B:?}/hc ${W:?}/play prover/examples/target_small_file_f2 ${S:?}/small_model
+prover.batch_opening_test                    cpu           1.5 min  mkdir -p ${W:?} && cd prover && g++ -std=c++17 -O2 -Wall -Wextra -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HASH=1 -D
+tools.pack_layout.refusals                   cpu           0.5 min  python3 -B prover/tests/pack_layout_refusals_test.py ${W:?}
+verifier.call_accounting.examples            cpu           0.5 min  ( absent= && mkdir -p ${W:?} && for x in accepted-proof full-size; do D=examples/$x && if [ $x = full-size ]; 
+verifier.clang_build                         cpu           6.0 min  verifier/tests/clang_build_test.sh --field 2 ${S:?}/bin-target-f2/cp_verify ${W:?}
+verifier.commitment_id.examples              cpu           0.1 min  python3 -B verifier/tests/commitment_id_test.py ${S:?}/bin-target-f2/cp_verify examples/accepted-proof example
+verifier.entries_and_parts                   cpu           0.3 min  python3 -B verifier/tests/entries_and_parts_test.py ${B:?}/hc/test_build/cp_verify ${S:?}/other-parameters-f2/
+verifier.entries_and_parts.work              cpu           0.3 min  python3 -B verifier/tests/entries_and_parts_test.py ${B:?}/hc/test_build/cp_verify ${S:?}/other-parameters-f2-
+verifier.example_kits                        cpu           1.0 min  python3 -B verifier/tests/example_kits_test.py ${S:?}/bin-target-f2/cp_verify ${W:?} 2
+verifier.extreme_files                       cpu           0.4 min  python3 -B verifier/tests/extreme_files_test.py ${S:?}/bin-target-f2/cp_verify ${W:?} prover/tests/configurati
+verifier.extreme_files.full                  cpu           1.6 min  python3 -B verifier/tests/extreme_files_test.py ${S:?}/bin-target-f2/cp_verify ${W:?} prover/examples/target_f
+verifier.extreme_proof_files                 cpu           7.0 min  python3 -B verifier/tests/extreme_proof_files_test.py ${B:?}/hc/test_build/cp_verify ${W:?} ${S:?}/other-param
+verifier.forest_twin_test                    cpu           2.0 min  mkdir -p ${W:?} && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD
+verifier.hostile_leaf_files                  cpu           3.0 min  python3 -B verifier/tests/hostile_leaf_files_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o ${S:?}/bin-target-f
+verifier.la_equals_lt                        cpu           0.1 min  mkdir -p ${W:?} && K=prover/tests/configurations/pinned_no_proof_of_work && sed 's/^la 8$/la 6/' $K/policy.txt
+verifier.link_door                           cpu           1.0 min  mkdir -p ${W:?} && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD
+verifier.made_up_files.full                  cpu           0.2 min  python3 -B verifier/tests/made_up_files_test.py ${S:?}/bin-target-f2/cp_verify ${S:?}/target.full_kit.f2 ${W:?
+verifier.made_up_files.small                 cpu           0.1 min  python3 -B verifier/tests/made_up_files_test.py ${S:?}/bin-target-f2/cp_verify ${S:?}/target.small_kit.f2 ${W:
+verifier.made_up_files.work                  cpu           0.1 min  python3 -B verifier/tests/made_up_files_test.py ${S:?}/bin-target-f2/cp_verify prover/examples/target_small_f2
+verifier.one_chain_shell                     cpu           0.5 min  mkdir -p ${W:?} && cd verifier/tests && g++ -std=c++17 -O2 -fno-ipa-modref -DDIGEST_WORDS=8 -DBLK_FIELD=2 -DBL
+verifier.openings_left_out                   cpu           1.5 min  python3 -B verifier/tests/openings_left_out_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o ${S:?}/bin-target-f2
+verifier.other_parameters                    cpu           3.0 min  python3 -B verifier/tests/other_parameters_test.py ${B:?}/hc/test_build/cp_verify ${W:?} 4 14 15 ${S:?}/other-
+verifier.pending_row                         cpu           0.4 min  mkdir -p ${W:?} && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD
+verifier.plan_record                         cpu           0.2 min  mkdir -p ${W:?} && g++ -O1 -fno-ipa-modref -std=c++17 -Wall -Wextra -DBLK_FIELD=2 -I verifier/src -I blocks -o
+verifier.plan_tau                            cpu           0.1 min  python3 -B verifier/tests/plan_tau_test.py ${S:?}/bin-target-f2/cp_verify prover/tests/configurations/pinned_n
+verifier.proof_fields_sweep                  cpu           3.0 min  D=${S:?}/other-parameters-f2/worlds/true && python3 -B verifier/tests/proof_fields_sweep_test.py ${B:?}/hc/tes
+verifier.proof_fields_sweep.work             cpu           3.0 min  D=${S:?}/other-parameters-f2-work/worlds/true && python3 -B verifier/tests/proof_fields_sweep_test.py ${B:?}/h
+verifier.psc_twin_test                       cpu           1.0 min  mkdir -p ${W:?} && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD
+verifier.record_altered_sets.example         cpu           0.5 min  D=examples/accepted-proof && python3 -B verifier/tests/record_altered_sets_test.py ${S:?}/bin-target-f2/cp_ver
+verifier.record_altered_sets.full            cpu           5.0 min  ( D=examples/full-size && n=0 && for f in example.proof ivk/key.bin ivk/leaf/0.bin; do if [ -e $D/$f ]; then n
+verifier.record_altered_sets.world           cpu           0.5 min  D=${S:?}/other-parameters-f2-work/worlds/true && python3 -B verifier/tests/record_altered_sets_test.py ${B:?}/
+verifier.rejected_proofs                     cpu           0.5 min  ( mkdir -p ${W:?}; r=0; for x in accepted-proof accepted-proof-clipped-gap; do python3 -B -u examples/rejected
+verifier.req_chain_test                      cpu           1.5 min  mkdir -p ${W:?} && cd verifier/src && g++ -std=c++17 -O2 -Wall -Wextra -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HAS
+verifier.sanitized_files                     cpu          60.0 min  verifier/tests/sanitized_walk_test.sh --field 2 --jobs 8 --world ${S:?}/other-parameters-f2/worlds/true ${W:?}
+verifier.sanitized_walk                      cpu          60.0 min  verifier/tests/sanitized_walk_test.sh --field 2 --jobs 8 --steps 20 ${W:?} prover/tests/configurations/pinned_
+verifier.served.form                         cpu           0.4 min  python3 -B verifier/tests/served_form_test.py ${S:?}/bin-target-f2/cp_verify prover/tests/configurations/pinne
+verifier.served.form.world.kit               cpu           0.5 min  D=${S:?}/other-parameters-f2/worlds/true && python3 -B verifier/tests/served_form_test.py --world kit ${B:?}/h
+verifier.what_a_yes_covers                   cpu           0.7 min  python3 -B verifier/tests/what_a_yes_covers_test.py ${B:?}/hc/test_build/cp_verify ${S:?}/other-parameters-f2/
+verifier.what_a_yes_covers.work              cpu           0.7 min  python3 -B verifier/tests/what_a_yes_covers_test.py ${B:?}/hc/test_build/cp_verify ${S:?}/other-parameters-f2-
+verifier.ws_build_fuzz                       cpu           1.0 min  mkdir -p ${W:?} && cd verifier/src && g++ -O1 -g -fno-ipa-modref -D_GLIBCXX_ASSERTIONS -fsanitize=address,unde
+gpu.attention_sumchecks_test                 gpu           0.5 min  cd prover && ${B:?}/attention_sumchecks_test
+gpu.base_kernels_test                        gpu           0.5 min  prover/tests/unit.sh --field 2 run tests/base_kernels_test.cu ${S:?}/units.field2 && tail -n 1 ${S:?}/units.fi
+gpu.coin_contexts.services.not_full          gpu           1.0 min  python3 -B prover/tests/coin_contexts_listed.py services ${B:?}/hc/test_build prover/tests/configurations/pinn
+gpu.coins_field_rule_test                    gpu           0.3 min  cd prover && ${S:?}/coins_field_rule_f2/coins_field_rule_test
+gpu.compiler_sample                          gpu           0.1 min  ${B:?}/compiler_sample
+gpu.cp_commit.small                          gpu-by-run   10.0 min  GL="$GPU_RUN" prover/hash_commitment/tests/cp_commit_small.sh ${B:?}/hc/test_build ${W:?}/run 2
+gpu.engine_gpu_test                          gpu           3.0 min  prover/tests/unit.sh --field 2 run engine/tests/engine_gpu_test.cu ${S:?}/engine.f2 && tail -n 1 ${S:?}/engine
+gpu.engine_twins                             gpu           2.0 min  prover/tests/engine_twins.sh run 2 ${S:?}/engine_twins.f2
+gpu.forest_lookup_test                       gpu           1.5 min  mkdir -p ${W:?} && cd prover && ${S:?}/npsc.f2/forest_lookup_test ${W:?} && ${S:?}/npsc_checks/forest_lookup_c
+gpu.frame_readings                           gpu-by-run   25.0 min  prover/tests/frame_readings.sh ${B:?}/hc/test_build ${B:?}/hc/test_build ${W:?}/play examples/accepted-proof-c
+gpu.hf_code_test                             gpu           2.0 min  prover/tests/unit.sh --field 2 run hash_commitment/tests/hf_code_test.cu ${S:?}/hf_code_test.field2 && tail -n
+gpu.hf_lin_side_test                         gpu           6.0 min  cd prover && ${S:?}/f2/hc/test_build/tests/hf_lin_side_test 1 5 7 9
+gpu.hf_link_side_test                        gpu           1.0 min  prover/tests/unit.sh --field 2 run hash_commitment/tests/hf_link_side_test.cu ${S:?}/hf_link_side_field2 '1 5 
+gpu.last_run_test                            gpu           2.0 min  prover/tests/unit.sh --field 2 run engine/tests/last_run_test.cu ${S:?}/engine.f2
+gpu.other_weights_nothing_leaves             gpu           3.0 min  prover/tests/other_weights_nothing_leaves.sh ${B:?}/hc/test_build kit:prover/tests/configurations/pinned_no_pr
+gpu.psc_bytes_layer_test                     gpu           0.1 min  cd prover && ${S:?}/psc_bytes_layer/psc_bytes_layer_test
+gpu.psc_layer_test                           gpu           0.1 min  mkdir -p ${W:?} && cd prover && ${S:?}/psc_layer/psc_layer_test ${W:?} && ${S:?}/npsc_checks/psc_layer_check.f
+gpu.psc_layer_test.count                     gpu           0.1 min  cd prover && ${S:?}/psc_layer.count/psc_layer_test
+gpu.public_weights                           gpu-by-run   25.0 min  python3 -B prover/tests/public_weights.py ${B:?}/hc ${B:?}/hc/test_build ${W:?}/play prover/examples/target_sm
+gpu.record_on_public_weights                 gpu-by-run    5.0 min  prover/tests/record_on_public_weights.sh ${B:?}/hc ${W:?}/play prover/examples/target_small_file_f2 ${S:?}/sma
+gpu.serving_first_run                        gpu           5.0 min  prover/tests/serving_first_run.sh ${B:?}/hc ${B:?}/hc/test_build ${W:?}/play prover/examples/target_small_f2_r
+gpu.stream_coins_test                        gpu           1.0 min  prover/tests/unit.sh --field 2 run engine/tests/stream_coins_test.cu ${S:?}/engine.f2
+gpu.token_sumcheck_psc_test                  gpu           0.5 min  cd prover && ${B:?}/token_sumcheck_psc_test
+gpu.tree_arrays_cleared_test                 gpu           0.5 min  prover/tests/unit.sh --field 2 run engine/tests/tree_arrays_cleared_test.cu ${S:?}/engine.f2 && tail -n 1 ${S:
+gpu.wf_heavy_test                            gpu           1.0 min  prover/tests/unit.sh --field 2 run engine/tests/wf_heavy_test.cu ${S:?}/wf_heavy_f2
+blocks.tests                                 cpu          13.0 min  python3 -B tests/new/run_new.py ${T:?} ${W:?} --jobs 8 --settings f2h1 --only tests --tests blocks/tests/TESTS
+new.cp_plan_files                            cpu           0.5 min  python3 -B blocks/numbers/tests/cp_plan_files.py ${W:?}/play
+second_writings.honest                       cpu           5.0 min  bash tests/new/second/run_honest.sh ${W:?} 4
+commit.exchanged_directories                 cpu           0.2 min  prover/tests/unit.sh --field 2 both hash_commitment/tests/exchanged_directories_test.cpp ${W:?} "${W:?}/made"
+commit.walked_parents                        cpu           0.2 min  prover/tests/unit.sh --field 2 both hash_commitment/tests/walked_parents_test.cpp ${W:?} "${W:?}/made"
+prover.gate_children                         cpu           1.0 min  prover/tests/unit.sh --field 2 build tests/gate_children_parent.cpp ${W:?} && python3 -B prover/tests/gate_chi
+prover.guards_stand                          cpu           0.3 min  cd prover && python3 -B tests/guards_stand.py
+prover.numa_pin_test                         cpu           0.1 min  mkdir -p ${W:?} && g++ -O2 -fno-ipa-modref -std=c++17 -Wall -Wextra -ftrivial-auto-var-init=pattern -I prover/
+prover.make_model_failures_test              cpu           0.1 min  mkdir -p ${W:?} && g++ -O2 -fno-ipa-modref -std=c++17 -Wall -Wextra -pthread -I prover -o ${W:?}/make_model_fa
+prover.spool_clear_test                      cpu           0.3 min  prover/tests/unit.sh --field 2 both tests/spool_clear_test.cpp ${W:?}
+sources.dangerous_calls                      cpu           0.3 min  python3 -B tests/dangerous_calls_test.py
+sources.folder_look_copies                   cpu           0.1 min  python3 -B tests/folder_look_copies_test.py
+sources.run_suite                            cpu           3.0 min  python3 -B run_suite_test.py ${W:?}
+tools.confine                                cpu           0.1 min  python3 -B tools/confine_test.py ${W:?}
+verifier.not_checked_names                   cpu           0.1 min  python3 -B verifier/tests/not_checked_names.py
+driver.measure_rate                          cpu           1.2 min  python3 -B driver/tests/test_measure_rate.py
+integrations.cp_verify                       cpu           6.0 min  ( if python3 -c 'import pytest' 2>/dev/null; then mkdir -p ${W:?} && P=$(mktemp -d "${W:?}/pytest.XXXXXX") && 
+integrations.unit                            cpu           8.0 min  ( if python3 -c 'import pytest' 2>/dev/null; then mkdir -p ${W:?} && P=$(mktemp -d "${W:?}/pytest.XXXXXX") && 
+171 rows, 0 of them taken (--taken), 603 minutes one after the other; 0 rows that only taken rows need are not listed; version word H821 leaves out 0 rows
