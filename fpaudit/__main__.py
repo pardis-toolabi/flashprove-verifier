@@ -22,8 +22,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="fpaudit", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    run = commands.add_parser("run", help="run the steps of a plan and log each one")
-    run.add_argument("plan", type=Path, help="a file in plans/")
+    run = commands.add_parser("run", help="run the steps of one or more plans and log each one")
+    run.add_argument("plans", type=Path, nargs="+", metavar="plan", help="files in plans/")
     run.add_argument("--only", nargs="+", metavar="STEP", help="run just these steps")
     run.add_argument(
         "--upstream",
@@ -46,24 +46,26 @@ def main() -> int:
 
 
 def _run(args: argparse.Namespace) -> int:
-    chosen = plan.load(args.plan)
-    steps = [chosen.step(name) for name in args.only] if args.only else list(chosen.steps)
     journal = Journal(REPO, args.machine)
     _record_machine(journal)
 
-    differing = []
-    for step in steps:
-        try:
-            outcome = run_step(chosen, step, args.upstream, journal)
-        except FalseAccept as alarm:
-            print(f"\nSTOPPED: {alarm}", file=sys.stderr)
-            return EXIT_FALSE_ACCEPT
-        if not outcome.as_expected:
-            differing.append(step.id)
+    ran, differing = 0, []
+    for path in args.plans:
+        chosen = plan.load(path)
+        steps = [chosen.step(name) for name in args.only] if args.only else chosen.steps
+        for step in steps:
+            try:
+                outcome = run_step(chosen, step, args.upstream, journal)
+            except FalseAccept as alarm:
+                print(f"\nSTOPPED: {alarm}", file=sys.stderr)
+                return EXIT_FALSE_ACCEPT
+            ran += 1
+            if not outcome.as_expected:
+                differing.append(f"phase {chosen.phase}, {step.id}")
 
-    print(f"\nphase {chosen.phase}: {len(steps)} steps run, {len(differing)} differ from the docs")
-    for step_id in differing:
-        print(f"  differs: {step_id}")
+    print(f"\n{ran} steps run, {len(differing)} differ from the docs")
+    for name in differing:
+        print(f"  differs: {name}")
     return EXIT_DIFFERS if differing else EXIT_AS_EXPECTED
 
 
