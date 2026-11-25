@@ -16,7 +16,8 @@ and a rough size. Sources are files of FlashProve 0.16.0 with line numbers.
   false-reply proofs were refused at one and the same place. `lean/GAPS.md:403`
 - **Plan:** build a coverage copy of `cp_verify`, run the released CPU tests against it, and make
   the table: refusal site, how often it fired, which test fired it, and the sites nothing reaches.
-- **Needs:** CPU only. **Size:** about a week. **Status:** Phase 4, under way.
+- **Needs:** CPU only. **Size:** about a week. **Status:** done for the CPU tests that hand
+  `cp_verify` a file: [coverage.md](coverage.md).
 
 ## 2. Can an altered proof make the verifier hash more than it planned?
 
@@ -25,7 +26,9 @@ and a rough size. Sources are files of FlashProve 0.16.0 with line numbers.
   tries it." `SUITE.md:190`
 - **Plan:** for each altered copy, log the hash calls the verifier counted next to the plan's
   number from `cp_verify -plan accounting`.
-- **Needs:** CPU only. **Size:** days.
+- **Needs:** CPU only. **Size:** days. **Status:** done for 2,137 altered copies of the small
+  stored proof, none above the plan: [hash-calls.md](hash-calls.md). The verifier prints no count
+  for a refused proof, so this needed a counting copy of it. Forged proofs are still open.
 
 ## 3. The digests only one verifier reads
 

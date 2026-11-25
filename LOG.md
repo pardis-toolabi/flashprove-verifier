@@ -2713,3 +2713,193 @@ python3 -B tests/new/run_new.py "$PWD" "$W" --jobs 8 --settings f2h1 --only test
 | wall time | 630.8 s |
 | full output | [results/transcripts/container-on-arm64/20261125T203859Z-phase2-blocks-tests-by-hand.txt](results/transcripts/container-on-arm64/20261125T203859Z-phase2-blocks-tests-by-hand.txt) |
 
+
+### Phase 4 · Build the counting copy of cp_verify, outside bin/ — as expected
+
+```sh
+mkdir -p ~/counting && cd verifier/src && export LC_ALL=C
+build_word=$({ sha256sum * ../../prover/*/plan_rounds.h ../../prover/hiding/token_plan.h; cd ../../blocks && find . -type f -name '*.h' ! -path '*/tests/*' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
+echo "build=$build_word"
+g++ -O2 -fno-ipa-modref \
+  -D_GLIBCXX_ASSERTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection \
+  -ftrivial-auto-var-init=zero -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full \
+  -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread \
+  -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 \
+  -DVF_SOURCE_DIGEST="\"$build_word\"" -o ~/counting/cp_verify "$FPAUDIT_REPO/tools/counting-cp-verify.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:55:47+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 43.5 s |
+| printed | `build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261125T205547Z-phase4-counting-build.txt](results/transcripts/container-on-arm64/20261125T205547Z-phase4-counting-build.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T205547Z-phase4-counting-build` |
+
+
+### Phase 4 · What the verifier plans to hash for this configuration — as expected
+
+```sh
+bin/cp_verify -plan accounting examples/accepted-proof/config 128
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:56:30+00:00 |
+| machine | container-on-arm64 |
+| exit code | 4 |
+| last line | `PLAN ONLY: no proof was checked` |
+| wall time | 0.5 s |
+| printed | `accounting:   planned for chains and openings: 151873 (not planned: hashing of public files and tables; words that a draw skips); it stands for q_V in the lines below` |
+| full output | [results/transcripts/container-on-arm64/20261125T205630Z-phase4-planned-hash-calls.txt](results/transcripts/container-on-arm64/20261125T205630Z-phase4-planned-hash-calls.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T205630Z-phase4-planned-hash-calls` |
+
+
+### Phase 4 · The honest small proof through the counting copy — as expected
+
+```sh
+E=examples/accepted-proof
+"$FPAUDIT_REPO/tools/recording-cp-verify" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:56:31+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 1.2 s |
+| commitment ID passed | `79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183` |
+| printed | `accounting: hash calls: t, the prover's, is a free variable; q_V, the verifier's own in this run: 136088` |
+| printed | `covered: r=60 e=64 T=64 C=256 theta=256 cap=0 s=16 sh=8 positions=60..63 tokens=61..63 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261125T205631Z-phase4-hash-calls-honest.txt](results/transcripts/container-on-arm64/20261125T205631Z-phase4-hash-calls-honest.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T205631Z-phase4-hash-calls-honest` |
+
+
+### Phase 4 · Ten altered copies, against the counting copy — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:56:32+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `10 altered sets: all rejected` |
+| wall time | 10.3 s |
+| full output | [results/transcripts/container-on-arm64/20261125T205632Z-phase4-hash-calls-altered-10.txt](results/transcripts/container-on-arm64/20261125T205632Z-phase4-hash-calls-altered-10.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T205632Z-phase4-hash-calls-altered-10` |
+
+
+### Phase 4 · 79 altered copies, against the counting copy — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}" examples/rejected-proofs/every_kind_of_item.tsv
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:56:42+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `79 altered sets: all rejected` |
+| wall time | 75.8 s |
+| full output | [results/transcripts/container-on-arm64/20261125T205642Z-phase4-hash-calls-altered-79.txt](results/transcripts/container-on-arm64/20261125T205642Z-phase4-hash-calls-altered-79.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T205642Z-phase4-hash-calls-altered-79` |
+
+
+### Phase 4 · One bit turned at 2,048 places, against the counting copy — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/byte-sweep" --verifier "$FPAUDIT_REPO/tools/recording-cp-verify" \
+  --set examples/accepted-proof --count 2048 --out "$FPAUDIT_KEEP/sweep.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:57:58+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `2048 altered copies: 2048 refused, 0 accepted, 0 otherwise` |
+| wall time | 474.1 s |
+| full output | [results/transcripts/container-on-arm64/20261125T205758Z-phase4-hash-calls-byte-sweep.txt](results/transcripts/container-on-arm64/20261125T205758Z-phase4-hash-calls-byte-sweep.txt) |
+| kept files | [results/kept/container-on-arm64/20261125T205758Z-phase4-hash-calls-byte-sweep](results/kept/container-on-arm64/20261125T205758Z-phase4-hash-calls-byte-sweep) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T205758Z-phase4-hash-calls-byte-sweep` |
+
+
+### Phase 4 · Each call's hash calls next to the planned number — as expected
+
+```sh
+planned=$(bin/cp_verify -plan accounting examples/accepted-proof/config 128 | sed -n 's/.*planned for chains and openings: \([0-9]*\) .*/\1/p')
+mkdir -p "$FPAUDIT_REPO/results/hash-calls/$FPAUDIT_MACHINE"
+"$FPAUDIT_REPO/target/linux/release/hash-calls" --planned "${planned:?the planning call printed no planned number}" \
+  --out "$FPAUDIT_REPO/results/hash-calls/$FPAUDIT_MACHINE/calls.tsv" ~/counting/calls/*
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:05:52+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `2141 calls counted, planned 151873: 0 above the plan; the most in any call is 136088` |
+| wall time | 0.6 s |
+| full output | [results/transcripts/container-on-arm64/20261125T210552Z-phase4-hash-calls.txt](results/transcripts/container-on-arm64/20261125T210552Z-phase4-hash-calls.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T210552Z-phase4-hash-calls` |
+
+
+### Phase 4 · Ten altered copies, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:06:19+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `10 altered sets: all rejected` |
+| wall time | 21.7 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261125T210619Z-phase4-altered-copies-10.txt](results/transcripts/container-on-arm64-with-clang/20261125T210619Z-phase4-altered-copies-10.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T210619Z-phase4-altered-copies-10` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T210619Z-phase4-altered-copies-10.%m.profraw` |
+
+
+### Phase 4 · Work out which refusal site fired in which call — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage/cp_verify \
+  --out "$FPAUDIT_REPO/results/coverage/$FPAUDIT_MACHINE" ~/coverage/calls/*
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:06:40+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 200.5 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261125T210640Z-phase4-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261125T210640Z-phase4-refusal-sites.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T210640Z-phase4-refusal-sites` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T210640Z-phase4-refusal-sites.%m.profraw` |
+

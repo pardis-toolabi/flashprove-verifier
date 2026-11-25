@@ -25,6 +25,7 @@ Everything here is pinned to FlashProve **0.16.0**, commit
 | 3 | What stands behind a `YES`? | One page: proved in Lean, tested, trusted, not covered. | [LABEL.md](LABEL.md) |
 | 3 | Which gaps can an outsider attack? | Five, cheapest first. | [results/targets.md](results/targets.md) |
 | 4 | Which check refuses each altered file? | Of 901 places where the verifier can say no, the tests make 101 refuse something. 2,048 more one-bit changes reach nothing new. | [results/coverage.md](results/coverage.md) |
+| 4 | Can an altered proof make the verifier hash more than it planned? | Not one of 2,137 altered copies did. None cost more than the honest proof. | [results/hash-calls.md](results/hash-calls.md) |
 
 Phases 5 to 9 (the Lean verifier, the agreement of the two verifiers, fresh proofs from a GPU,
 a cheating prover) need rented machines and have not been started.
@@ -38,8 +39,8 @@ a cheating prover) need rented machines and have not been started.
 | [`results/`](results/) | One report per phase, the journal the log is made from, full outputs, and the tables. |
 | [`plans/`](plans/) | Each phase as a list of commands with what the docs say they must print. |
 | [`fpaudit/`](fpaudit/) | The small Python runner that executes a plan and writes the journal. |
-| [`crates/`](crates/) | The Rust tools: `refusal-sites` (which check refused what) and `byte-sweep` (one-bit copies of a proof). |
-| [`tools/`](tools/) | `recording-cp-verify`, a stand-in that lets FlashProve's tests run against a counting copy of the verifier. |
+| [`crates/`](crates/) | The Rust tools: `refusal-sites` (which check refused what), `byte-sweep` (one-bit copies of a proof), `hash-calls` (hash calls per call, next to the plan) and `recorded-calls`, the reader they share. |
+| [`tools/`](tools/) | `recording-cp-verify`, a stand-in that lets FlashProve's tests run against a copy of the verifier that counts, and `counting-cp-verify.cpp`, the one file added to make the copy that counts hash calls. |
 | [`machine/`](machine/) | The test machine as a container, and the script that builds the Rust tools. |
 | [`.github/workflows/`](.github/workflows/) | The same phases on GitHub's x86-64 machines. |
 
@@ -54,6 +55,7 @@ machine/container.sh python3 -m fpaudit run plans/phase2.toml   # toy proofs and
 
 machine/build-tools.sh                                          # the Rust tools, for Phase 4
 WITH_CLANG=1 machine/container.sh python3 -m fpaudit run plans/phase4.toml
+machine/container.sh python3 -m fpaudit run plans/phase4-hash-calls.toml
 ```
 
 Each step prints the command, its output and whether the result is what the docs say. A run
