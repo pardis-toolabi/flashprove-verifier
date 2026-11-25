@@ -1,0 +1,14 @@
+[package]
+name = "two-readers"
+version = "0.1.0"
+description = "Turns one bit at listed places of a FlashProve proof and asks both cp_verify and the parser about each copy."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+workers = { path = "../workers" }
+
+[lints]
+workspace = true

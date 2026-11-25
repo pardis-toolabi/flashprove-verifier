@@ -1,0 +1,99 @@
+# Phase 6, first part: the digests that only one verifier needs.
+#
+# A raw proof has two readers. cp_verify checks it. The parser cuts it into the
+# parsed form that the Lean verifier reads. FlashProve's authors write: "No
+# test compares the parser's reading with cp_verify's" (lean/GAPS.md, 23).
+#
+# They also name the place where the two are most likely to part (lean/GAPS.md,
+# 66): in two Merkle trees that are opened twice, the stored full-size proof
+# carries 276 digests that cp_verify hashes and the Lean verifier never reads.
+# They expect cp_verify and the parser to refuse a proof in which one of them
+# is altered, from reading the code; four of the 276 were tried. For 15 or 16
+# that leave no trace in the parsed form they say "that was not tried", and
+# that a parser which let one through would give "one input which cp_verify
+# rejects and which the road through the shipped parser to verify accepts".
+#
+# This plan tries all of them. It needs no Lean and no GPU:
+#   1. FlashProve's parser runs on the honest proof and writes its lines.
+#   2. tools/twice_opened_digests.py finds the digests from those lines.
+#   3. The tool two-readers turns one bit in each and asks both readers.
+#
+# Nothing in the checkout is edited; the parser builds its helper program in a
+# work folder of its own, under ~/two-readers.
+
+phase = "6"
+title = "The digests only one verifier needs: cp_verify and the parser on each"
+
+[variables]
+# For a machine with many cores and little memory: " --jobs 8", say.
+jobs_option = ""
+
+[environment]
+FPAUDIT_WORK = "~/two-readers/{run}"
+
+# tools/parser/parse_files.sh: usage in its first lines. It compiles the
+# verifier's configuration code into a helper, writes the public tables and
+# the parsed files, and reads the parsed files back.
+[[step]]
+id = "parse-honest"
+title = "FlashProve's parser on the honest full-size proof"
+required = true
+command = """
+E=examples/full-size
+mkdir -p ~/two-readers
+tools/parser/parse_files.sh $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK"
+"""
+expect.exit_code = 0
+expect.last_line = '^PARSED AND READ BACK: '
+
+# The same parser once more with --lines: one line of JSON for every item of
+# the proof, with its byte offset (tools/parser/PARSED-FORM.md, section 9).
+[[step]]
+id = "parser-lines"
+title = "The parser's own list of every item of the proof"
+required = true
+command = """
+E=examples/full-size
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest/tables | tail -1)
+mkdir -m 700 -p "$FPAUDIT_WORK"
+python3 -B tools/parser/parse_files.py "${tables:?no tables: run the step parse-honest}" $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK" --lines
+"""
+expect.exit_code = 0
+expect.last_line = '^PARSED: 3 files$'
+
+# The numbers in the expected line are the authors': 276 digests in two trees,
+# 189 that Lean computes and 87 second copies. With the first copies, of which
+# Lean reads one of each pair, that makes 363 places.
+[[step]]
+id = "places"
+title = "Find the digests of the trees that are opened twice"
+required = true
+command = """
+lines=$(ls ~/two-readers/*-phase6-parser-lines/proof.lines.jsonl | tail -1)
+python3 -B "$FPAUDIT_REPO/tools/twice_opened_digests.py" . "${lines:?no lines: run the step parser-lines}" examples/full-size/example.proof "$FPAUDIT_KEEP/places.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^FOUND: 276 digests \(8832 bytes\) that only cp_verify needs, in 2 of the 99 trees: 189 computed-by-lean, 87 second-copy; '
+
+# Our own tool, built by machine/build-tools.sh. Exit code 0 means both readers
+# took the honest proof and refused every altered copy.
+[[step]]
+id = "two-readers"
+title = "One bit turned in each digest: cp_verify and the parser on every copy"
+command = """
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest/tables | tail -1)
+places=$(ls "$FPAUDIT_REPO/results/kept/$FPAUDIT_MACHINE"/*-phase6-places/places.tsv | tail -1)
+mkdir -p "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE"
+"$FPAUDIT_REPO/target/linux/release/two-readers" --verifier bin/cp_verify --parser tools/parser/parse_files.py \\
+  --tables "${tables:?}" --set examples/full-size --places "${places:?}" \\
+  --out "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE/readers.tsv"{{jobs_option}}
+"""
+expect.exit_code = 0
+expect.last_line = '^363 altered copies: cp_verify refused 363, the parser refused 363, both refused 363$'
+
+[[step]]
+id = "checkout-unchanged"
+title = "Nothing in the checkout was changed"
+command = "git status --porcelain | wc -l"
+expect.exit_code = 0
+expect.last_line = '^0$'
