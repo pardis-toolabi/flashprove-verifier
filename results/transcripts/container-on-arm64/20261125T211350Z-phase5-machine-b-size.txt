@@ -1,0 +1,1 @@
+cores=14 memory=37GiB disk-free=789G

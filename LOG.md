@@ -2903,3 +2903,64 @@ git status --porcelain | wc -l
 | set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T210640Z-phase4-refusal-sites` |
 | set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T210640Z-phase4-refusal-sites.%m.profraw` |
 
+
+### Phase 5 · The claim reader against what cp_verify printed — as expected
+
+```sh
+python3 -B tools/lean-verify/read_claim_test.py
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:13:18+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `read_claim_test.py: 4 stored examples: all as expected` |
+| wall time | 0.5 s |
+| full output | [results/transcripts/container-on-arm64/20261125T211318Z-phase5-claim-reader.txt](results/transcripts/container-on-arm64/20261125T211318Z-phase5-claim-reader.txt) |
+| set for the command | `PATH=/home/tester/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin` |
+
+
+### Phase 5 · Is this machine large enough: 32 cores, 128 GB, 150 GB of disk — DIFFERS FROM THE DOCS
+
+```sh
+cores=$(nproc); memory=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)
+disk=$(df --output=avail -BG "$HOME" | tail -1 | tr -dc 0-9)
+echo "cores=$cores memory=${memory}GiB disk-free=${disk}G"
+[ "$cores" -ge 32 ] && [ "$memory" -ge 120 ] && [ "$disk" -ge 150 ]
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:13:18+00:00 |
+| machine | container-on-arm64 |
+| exit code | 1 |
+| last line | `cores=14 memory=37GiB disk-free=789G` |
+| wall time | 0.1 s |
+| expected | exit code 0 |
+| printed | `cores=14 memory=37GiB disk-free=789G` |
+| full output | [results/transcripts/container-on-arm64/20261125T211318Z-phase5-machine-b-size.txt](results/transcripts/container-on-arm64/20261125T211318Z-phase5-machine-b-size.txt) |
+| set for the command | `PATH=/home/tester/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin` |
+
+
+### Phase 5 · Is this machine large enough: 32 cores, 128 GB, 150 GB of disk — DIFFERS FROM THE DOCS
+
+```sh
+cores=$(nproc); memory=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)
+disk=$(df --output=avail -BG "$HOME" | tail -1 | tr -dc 0-9)
+echo "cores=$cores memory=${memory}GiB disk-free=${disk}G"
+[ "$cores" -ge 32 ] && [ "$memory" -ge 120 ] && [ "$disk" -ge 150 ]
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:13:50+00:00 |
+| machine | container-on-arm64 |
+| exit code | 1 |
+| last line | `cores=14 memory=37GiB disk-free=789G` |
+| wall time | 0.1 s |
+| expected | exit code 0 |
+| printed | `cores=14 memory=37GiB disk-free=789G` |
+| full output | [results/transcripts/container-on-arm64/20261125T211350Z-phase5-machine-b-size.txt](results/transcripts/container-on-arm64/20261125T211350Z-phase5-machine-b-size.txt) |
+| set for the command | `PATH=/home/tester/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin` |
+

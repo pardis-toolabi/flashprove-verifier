@@ -1,0 +1,186 @@
+# Phase 5: the Lean verifier on the released files.
+#
+# NOT YET RUN. It needs Machine B: x86-64 Linux, 32 or more cores, 128 GB of
+# memory or more, 150 GB of local disk, an ordinary user. The first step stops
+# the plan on anything smaller.
+#
+# Why this is worth doing: FlashProve's docs say the recorded runs of the Lean
+# verifier "were made over Lean files and sources of the parser that differ
+# from this repository's", and that a fetch of the packages from the public
+# servers is untried (tools/lean-verify/README.md, "What it costs";
+# lean/CHECKING.md, "The commands", step 3). This plan does both on the
+# released files, from nothing.
+#
+# The commands are those of tools/lean-verify/README.md, "What to type", and of
+# lean/CHECKING.md, "The commands", steps 1 to 3. Run phase0 and phase1 first:
+# they make the fresh clone and build cp_verify.
+#
+# Three things this plan never does, and neither should you on this machine:
+#   - a plain "lake build". It reaches the heaviest files; in the authors'
+#     build all processes together held up to 595 GiB.
+#   - two calls at once. They would share lean/.lake.
+#   - anything under sudo. Lake would leave root's files in lean/.lake.
+#
+# If a step differs from the docs, that is a result. Write it down; do not work
+# around it.
+
+phase = "5"
+title = "The Lean verifier on the released files"
+
+# elan puts lake and lean into ~/.elan/bin.
+[environment]
+PATH = "~/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+[[step]]
+id = "machine-b-size"
+title = "Is this machine large enough: 32 cores, 128 GB, 150 GB of disk"
+command = """
+cores=$(nproc); memory=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)
+disk=$(df --output=avail -BG "$HOME" | tail -1 | tr -dc 0-9)
+echo "cores=$cores memory=${memory}GiB disk-free=${disk}G"
+[ "$cores" -ge 32 ] && [ "$memory" -ge 120 ] && [ "$disk" -ge 150 ]
+"""
+required = true
+expect.exit_code = 0
+capture = ["cores="]
+
+# The installer asks one question; -y takes its default answer.
+[[step]]
+id = "elan"
+title = "Install elan, which fetches the Lean version that lean/ names"
+required = true
+command = "curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y"
+expect.exit_code = 0
+
+[[step]]
+id = "lean-tree-check"
+title = "The build configuration has the stored checksums"
+cwd = "lean"
+command = "python3 -B scripts/check.py --only tree"
+expect.exit_code = 0
+
+[[step]]
+id = "lake-version"
+title = "Lean has arrived: version 4.29.1"
+cwd = "lean"
+required = true
+command = "lake --version"
+expect.exit_code = 0
+expect.last_line = '\(Lean version 4\.29\.1\)$'
+
+# A good fetch ends "Already decompressed N file(s)". An empty one prints
+# "Decompressed 0 file(s)" with exit code 0: that case shows here as a
+# difference, and the next step then fails too.
+[[step]]
+id = "packages"
+title = "Fetch the packages with Mathlib's compiled files, from the public servers"
+cwd = "lean"
+command = "lake exe cache get"
+expect.exit_code = 0
+expect.some_line = ['Already decompressed \d+ file\(s\)']
+capture = ["Already decompressed", "Decompressed", "No cache files", "Downloading"]
+
+[[step]]
+id = "mathlib-c-file"
+title = "The packages include their .c files"
+cwd = "lean"
+required = true
+command = "ls .lake/packages/mathlib/.lake/build/ir/Mathlib/Logic/Basic.c"
+expect.exit_code = 0
+
+# 33 minutes on 48 threads and 49 on 32, by the authors' figures. If memory
+# runs short, the docs say to put LEAN_NUM_THREADS=8 in front.
+[[step]]
+id = "lean-build"
+title = "Build what the command needs, and only that"
+cwd = "lean"
+required = true
+command = "LEAN_ABORT_ON_PANIC=1 lake build Johnson.PVR.ProgramGuard"
+expect.exit_code = 0
+
+# The verdict is the exit code together with the one line on standard output.
+# Everything else is on the error stream, so the two are kept apart. A call
+# takes 19 to 39 minutes; the first also compiles the helper library.
+[[step]]
+id = "lean-accept"
+title = "The stored full-size proof: ACCEPT (exact match)"
+streams = "split"
+command = """
+E=examples/full-size
+tools/lean-verify/lean_verify.sh $E/config $E/ivk $E/example.req $E/example.y $E/example.proof $E/ID.txt
+"""
+commitment_id = "examples/full-size/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^VERDICT: ACCEPT \(exact match\)$'
+capture = ["lean: claim:", "lean: public files:", "lean: steps:", "tree:"]
+
+[[step]]
+id = "lean-reject-early"
+title = "Another commitment ID: REJECT, with idOk no"
+streams = "split"
+command = """
+E=examples/full-size
+D=$(mktemp -d) && printf '%064d\\n' 0 > "$D/other-id.txt"
+tools/lean-verify/lean_verify.sh $E/config $E/ivk $E/example.req $E/example.y $E/example.proof "$D/other-id.txt"
+"""
+commitment_id = "0000000000000000000000000000000000000000000000000000000000000000"
+expect.exit_code = 1
+expect.last_line = '^VERDICT: REJECT$'
+capture = ["lean: claim:", "lean: steps:"]
+stop_if_exit = [0]
+
+[[step]]
+id = "lean-reject-late"
+title = "Another last token: REJECT, with armB no alone"
+streams = "split"
+command = """
+E=examples/full-size
+D=$(mktemp -d) && printf '\\001\\000\\000\\000' > "${D:?}/other.y"
+tools/lean-verify/lean_verify.sh $E/config $E/ivk $E/example.req "${D:?}/other.y" $E/example.proof $E/ID.txt
+"""
+commitment_id = "examples/full-size/ID.txt"
+expect.exit_code = 1
+expect.last_line = '^VERDICT: REJECT$'
+capture = ["lean: claim:", "lean: steps:"]
+stop_if_exit = [0]
+
+[[step]]
+id = "lean-accept-clipped-gap"
+title = "The second stored set: ACCEPT under the files' policy, not exact match"
+streams = "split"
+command = """
+E=examples/full-size-clipped-gap
+tools/lean-verify/lean_verify.sh $E/config $E/ivk $E/example.req $E/example.y $E/example.proof $E/ID.txt
+"""
+commitment_id = "examples/full-size-clipped-gap/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^VERDICT: ACCEPT \(under the files. policy C=25856 theta=512 cap=1; NOT exact match: see "What an accept means"\)$'
+capture = ["lean: claim:", "lean: public files:", "lean: steps:"]
+
+[[step]]
+id = "helper-library-list"
+title = "The helper library's list is the same as made anew"
+command = "tools/lean-verify/check_list.sh"
+expect.exit_code = 0
+expect.last_line = '^native-modules\.txt: the same as made anew$'
+
+# The docs' own comparison of the claim reader with what cp_verify printed for
+# the four stored examples. The four "claim:" lines of each call above are in
+# the log, to be read against cp_verify's lines for the same files.
+[[step]]
+id = "claim-reader"
+title = "The claim reader against what cp_verify printed"
+command = "python3 -B tools/lean-verify/read_claim_test.py"
+expect.exit_code = 0
+
+# For the report: the most memory this container has held, where the kernel
+# tells. Each call also leaves about 300 MB in /tmp; they go with the container.
+[[step]]
+id = "memory-peak"
+title = "The most memory held so far, and what is left in /tmp"
+command = """
+echo "memory peak: $(cat /sys/fs/cgroup/memory.peak 2> /dev/null || echo not known on this machine) bytes"
+du -sh /tmp 2> /dev/null | tail -1
+"""
+expect.exit_code = 0
+capture = ["memory peak:"]
