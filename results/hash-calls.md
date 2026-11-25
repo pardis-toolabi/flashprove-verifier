@@ -119,8 +119,9 @@ verifier down a longer road.
   (`verifier/tests/call_accounting_test.py`). Here the margin is 15,785 calls.
 - **The counting copy is not the released program.** It is the same sources and compile line
   with one object added. It gave the documented verdict on every call.
-- **One machine, and a translated one.** The count does not depend on the machine: it follows
-  from the files alone. It has still only been taken once.
+- **Two machines, one answer.** The plan ran in the translated container on the Mac and on a
+  GitHub machine with real x86-64 hardware. Call for call, the counts are the same on both: the
+  count follows from the files alone.
 
 ## Repeat it
 
@@ -130,5 +131,6 @@ machine/container.sh python3 -m fpaudit run plans/phase0.toml            # once:
 machine/container.sh python3 -m fpaudit run plans/phase4-hash-calls.toml
 ```
 
-About ten minutes on a 14-core machine. One row per call lands in
-`results/hash-calls/<machine>/calls.tsv`.
+About ten minutes on a 14-core machine, about an hour on GitHub's two cores (workflow "Machine A
+on real hardware", plans `phase0 phase1 phase4-hash-calls`, with the tools built first). One row
+per call lands in `results/hash-calls/<machine>/calls.tsv`.

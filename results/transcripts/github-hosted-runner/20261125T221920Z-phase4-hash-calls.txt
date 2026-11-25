@@ -1,0 +1,7 @@
+test | calls | accepted | refused | without a count | most hash calls in an accepted call | in a refused call
+hash-calls-honest | 1 | 1 | 0 | 0 | 136088 | -
+hash-calls-altered-10 | 11 | 1 | 10 | 0 | 136088 | 136088
+hash-calls-altered-79 | 80 | 1 | 79 | 0 | 136088 | 136088
+hash-calls-byte-sweep | 2049 | 1 | 2048 | 0 | 136088 | 136088
+calls in which the verifier printed its own count: 4; the same as ours in 4
+2141 calls counted, planned 151873: 0 above the plan; the most in any call is 136088
