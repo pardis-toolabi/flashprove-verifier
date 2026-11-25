@@ -1,0 +1,44 @@
+# Phase 2: run what the repository already tests, on CPU.
+# Commands are copied from FlashProve's README and examples/rejected-proofs/README.md.
+# The test suite itself is in phase2-suite.toml: it needs a checkout of its own.
+
+phase = "2"
+title = "Run what the repo already tests"
+
+[[step]]
+id = "toy-proofs"
+title = "Toy proofs on CPU: the proof library's self-test"
+command = """
+W=$(mktemp -d) && LOOK="$W/look" && echo "LOOK=$LOOK"
+blocks/first_look.sh "${LOOK:?first run the line with mktemp}"
+"""
+expect.exit_code = 0
+expect.lines = [{ from_end = 3, match = '^AS EXPECTED: the honest copy was accepted' }]
+
+[[step]]
+id = "altered-copies-10"
+title = "Ten altered copies of the small stored proof are all refused"
+command = """
+W=$(mktemp -d) && COPIES="$W/altered-copies" && echo "COPIES=$COPIES"
+python3 examples/rejected-proofs/try_altered_copies.py bin/cp_verify "${COPIES:?first run the line with mktemp}"
+"""
+expect.exit_code = 0
+expect.last_line = '^10 altered sets: all rejected$'
+
+[[step]]
+id = "altered-copies-79"
+title = "The longer table: 79 altered copies, one per kind of item"
+command = """
+W=$(mktemp -d) && COPIES="$W/altered-copies" && echo "COPIES=$COPIES"
+python3 examples/rejected-proofs/try_altered_copies.py bin/cp_verify "${COPIES:?}" examples/rejected-proofs/every_kind_of_item.tsv
+"""
+expect.exit_code = 0
+expect.last_line = '^79 altered sets: all rejected$'
+
+# The to-do sends this list to a file in the home folder. Here it goes to the
+# step's transcript instead, so the list is kept with the results.
+[[step]]
+id = "suite-list"
+title = "List every test of the suite without running any"
+command = "./run_suite.py all list-only --list"
+expect.exit_code = 0
