@@ -221,6 +221,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### github-hosted-runner-with-clang, from 2026-11-25T20:41:34+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1017-azure, x86_64 |
+| CPU | AMD EPYC 9V74 80-Core Processor, 2 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ### github-hosted-runner, from 2026-11-25T21:12:36+00:00
 
 | | |
@@ -2727,6 +2740,245 @@ python3 -B tests/new/run_new.py "$PWD" "$W" --jobs 8 --settings f2h1 --only test
 | full output | [results/transcripts/container-on-arm64/20261125T203859Z-phase2-blocks-tests-by-hand.txt](results/transcripts/container-on-arm64/20261125T203859Z-phase2-blocks-tests-by-hand.txt) |
 
 
+### Phase 0 · The CPU has the SHA extensions — as expected
+
+```sh
+grep -m1 -o -w sha_ni /proc/cpuinfo
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:41:34+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `sha_ni` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-sha-extensions.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-sha-extensions.txt) |
+ (run in `..`)
+
+### Phase 0 · Versions of the installed packages — as expected
+
+```sh
+dpkg-query --show g++ make python3 unzip git curl ca-certificates
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:41:34+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `unzip	6.0-28ubuntu4.1` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-packages.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-packages.txt) |
+ (run in `..`)
+
+### Phase 0 · g++ is version 13 or later — as expected
+
+```sh
+g++ --version
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:41:34+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-compiler.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-compiler.txt) |
+ (run in `..`)
+
+### Phase 0 · Clone FlashProve and check out the pinned commit — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git && cd FlashProve
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+cat VERSION
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:41:34+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0.16.0` |
+| wall time | 8.9 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-clone.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204134Z-phase0-clone.txt) |
+ (run in `..`)
+
+### Phase 0 · The checkout is at the pinned commit, with no local changes — as expected
+
+```sh
+git rev-parse HEAD && git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:41:43+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204143Z-phase0-commit.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204143Z-phase0-commit.txt) |
+
+
+### Phase 4 · Build a coverage copy of cp_verify with clang, outside bin/ — as expected
+
+```sh
+mkdir -p ~/coverage && cd verifier/src && export LC_ALL=C
+build_word=$({ sha256sum * ../../prover/*/plan_rounds.h ../../prover/hiding/token_plan.h; cd ../../blocks && find . -type f -name '*.h' ! -path '*/tests/*' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
+echo "build=$build_word"
+clang++ --version | head -1
+clang++ -O2 -fprofile-instr-generate -fcoverage-mapping \
+  -D_GLIBCXX_ASSERTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection \
+  -ftrivial-auto-var-init=zero -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack -fcf-protection=full \
+  -std=c++17 -Wall -Wextra -Wuninitialized -Werror=unused-result -Wno-misleading-indentation -pthread \
+  -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DBLK_COUNT_HASH_CALLS=1 -DSERVING_BUILD=1 -DDIGEST_WORDS=8 \
+  -DVF_SOURCE_DIGEST="\"$build_word\"" -o ~/coverage/cp_verify cp_verify.cpp || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:41:43+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 62.8 s |
+| printed | `build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| printed | `Ubuntu clang version 18.1.3 (1ubuntu1)` |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204143Z-phase4-coverage-build.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204143Z-phase4-coverage-build.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T204143Z-phase4-coverage-build` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T204143Z-phase4-coverage-build.%m.profraw` |
+
+
+### Phase 4 · The coverage copy accepts the small stored proof — as expected
+
+```sh
+E=examples/accepted-proof
+~/coverage/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:42:46+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 3.5 s |
+| commitment ID passed | `79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183` |
+| printed | `covered: r=60 e=64 T=64 C=256 theta=256 cap=0 s=16 sh=8 positions=60..63 tokens=61..63 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204246Z-phase4-coverage-small-proof.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204246Z-phase4-coverage-small-proof.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T204246Z-phase4-coverage-small-proof` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T204246Z-phase4-coverage-small-proof.%m.profraw` |
+
+
+### Phase 4 · The coverage copy accepts the full-size stored proof — as expected
+
+```sh
+E=examples/full-size
+~/coverage/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:42:49+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 34.1 s |
+| commitment ID passed | `7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe` |
+| printed | `covered: r=23 e=1024 T=1024 C=256 theta=256 cap=0 s=15 sh=8 positions=23..1023 tokens=24..1023 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `result-v1 status=0 claim=exact-match id=7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe bits=128 work=32 work-rounds=71 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=86 record=1 r=23 e=1024 T=1024 tokens=24..1023 y=yes policy=exact-match C=256 theta=256 cap=0 s=15 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204249Z-phase4-coverage-full-size-proof.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204249Z-phase4-coverage-full-size-proof.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T204249Z-phase4-coverage-full-size-proof` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T204249Z-phase4-coverage-full-size-proof.%m.profraw` |
+
+
+### Phase 4 · Build the verifier as a unit, as the row build.verifier.unit does — as expected
+
+```sh
+S=~/coverage
+mkdir -p ${S:?}/verifier-unit-f2 && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST='"0000000000000000000000000000000000000000000000000000000000000000"' -DCP_VERIFY_AS_A_UNIT -c cp_verify.cpp -o ${S:?}/verifier-unit-f2/unit.o && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 ../tests/cp_configured_test.cpp ${S:?}/verifier-unit-f2/unit.o -o ${S:?}/verifier-unit-f2/cp_configured_test
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:43:24+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | (empty) |
+| wall time | 58.3 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204324Z-phase4-unit-object.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204324Z-phase4-unit-object.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T204324Z-phase4-unit-object` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T204324Z-phase4-unit-object.%m.profraw` |
+
+
+### Phase 4 · Ten altered copies, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:44:22+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `10 altered sets: all rejected` |
+| wall time | 32.6 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204422Z-phase4-altered-copies-10.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204422Z-phase4-altered-copies-10.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T204422Z-phase4-altered-copies-10` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T204422Z-phase4-altered-copies-10.%m.profraw` |
+
+
+### Phase 4 · 79 altered copies, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}" examples/rejected-proofs/every_kind_of_item.tsv
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:44:54+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `79 altered sets: all rejected` |
+| wall time | 228.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204454Z-phase4-altered-copies-79.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204454Z-phase4-altered-copies-79.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T204454Z-phase4-altered-copies-79` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T204454Z-phase4-altered-copies-79.%m.profraw` |
+
+
+### Phase 4 · 186 hostile leaf files, against the coverage copy — as expected
+
+```sh
+T=$PWD && S=~/coverage && W=$(mktemp -d)
+python3 -B verifier/tests/hostile_leaf_files_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:48:43+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `hostile_leaf_files_test.py: 186 changed sets, 372 calls: 186 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes` |
+| wall time | 688.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T204843Z-phase4-hostile-leaf-files.txt](results/transcripts/github-hosted-runner-with-clang/20261125T204843Z-phase4-hostile-leaf-files.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T204843Z-phase4-hostile-leaf-files` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T204843Z-phase4-hostile-leaf-files.%m.profraw` |
+
+
 ### Phase 4 · Build the counting copy of cp_verify, outside bin/ — as expected
 
 ```sh
@@ -2855,6 +3107,26 @@ python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/reco
 | set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T205758Z-phase4-hash-calls-byte-sweep` |
 
 
+### Phase 4 · 117 proofs with openings left out, against the coverage copy — as expected
+
+```sh
+T=$PWD && S=~/coverage && W=$(mktemp -d)
+python3 -B verifier/tests/openings_left_out_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:00:11+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `openings_left_out_test.py: 117 changed sets, 117 calls: 117 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes` |
+| wall time | 361.5 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T210011Z-phase4-openings-left-out.txt](results/transcripts/github-hosted-runner-with-clang/20261125T210011Z-phase4-openings-left-out.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T210011Z-phase4-openings-left-out` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T210011Z-phase4-openings-left-out.%m.profraw` |
+
+
 ### Phase 4 · Each call's hash calls next to the planned number — as expected
 
 ```sh
@@ -2874,6 +3146,26 @@ mkdir -p "$FPAUDIT_REPO/results/hash-calls/$FPAUDIT_MACHINE"
 | full output | [results/transcripts/container-on-arm64/20261125T210552Z-phase4-hash-calls.txt](results/transcripts/container-on-arm64/20261125T210552Z-phase4-hash-calls.txt) |
 | set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/counting/cp_verify` |
 | set for the command | `FPAUDIT_CALLS=/home/tester/counting/calls/20261125T210552Z-phase4-hash-calls` |
+
+
+### Phase 4 · 23 sets with altered records, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d)
+D=examples/accepted-proof && python3 -B verifier/tests/record_altered_sets_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" $D/config $D/ivk $D/example.req $D/example.y $D/example.proof $(cat $D/ID.txt) ${W:?}/play
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:06:12+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `record_altered_sets_test.py: 7 calls on the honest set and its unaltered copy, 23 altered sets: all as expected` |
+| wall time | 65.5 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T210612Z-phase4-record-altered-sets.txt](results/transcripts/github-hosted-runner-with-clang/20261125T210612Z-phase4-record-altered-sets.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T210612Z-phase4-record-altered-sets` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T210612Z-phase4-record-altered-sets.%m.profraw` |
 
 
 ### Phase 4 · Ten altered copies, against the coverage copy — as expected
@@ -2915,6 +3207,46 @@ git status --porcelain | wc -l
 | set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/coverage/cp_verify` |
 | set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T210640Z-phase4-refusal-sites` |
 | set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T210640Z-phase4-refusal-sites.%m.profraw` |
+
+
+### Phase 4 · Extreme parameter files, against the coverage copy — as expected
+
+```sh
+W=$(mktemp -d)/work
+python3 -B verifier/tests/extreme_files_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" ${W:?} prover/tests/configurations/pinned_no_proof_of_work --jobs 8
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:07:18+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `extreme_files_test.py: 2141 calls on 2073 files: planned 116, refused 2025, usage 0; fault 0, not-checked 0, slow 0, honest calls not as expected 0` |
+| wall time | 300.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T210718Z-phase4-extreme-files.txt](results/transcripts/github-hosted-runner-with-clang/20261125T210718Z-phase4-extreme-files.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T210718Z-phase4-extreme-files` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T210718Z-phase4-extreme-files.%m.profraw` |
+
+
+### Phase 4 · Build the range check's own test by hand — as expected
+
+```sh
+cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -pthread -DDIGEST_WORDS=8 -DBLK_FIELD=2 -DBLK_HASH=1 -I . -I ../../blocks -I ../../prover ../tests/tail_twin_test.cpp -o ~/coverage/tail_twin_test || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:12:18+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 28.7 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T211218Z-phase4-tail-twin-build.txt](results/transcripts/github-hosted-runner-with-clang/20261125T211218Z-phase4-tail-twin-build.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T211218Z-phase4-tail-twin-build` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T211218Z-phase4-tail-twin-build.%m.profraw` |
 
 
 ### Phase 0 · The CPU has the SHA extensions — as expected
@@ -2983,6 +3315,25 @@ cat VERSION
 | full output | [results/transcripts/github-hosted-runner/20261125T211236Z-phase0-clone.txt](results/transcripts/github-hosted-runner/20261125T211236Z-phase0-clone.txt) |
  (run in `..`)
 
+### Phase 4 · Run the range check's own test — as expected
+
+```sh
+~/coverage/tail_twin_test
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:12:46+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `tail_twin_test: ok (9 provers at tau 24, each judged claim by claim; 2 with the reads sent behind the matrix; 36 tries at tau 8)` |
+| wall time | 13.5 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T211246Z-phase4-tail-twin-run.txt](results/transcripts/github-hosted-runner-with-clang/20261125T211246Z-phase4-tail-twin-run.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T211246Z-phase4-tail-twin-run` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T211246Z-phase4-tail-twin-run.%m.profraw` |
+
+
 ### Phase 0 · The checkout is at the pinned commit, with no local changes — as expected
 
 ```sh
@@ -3014,6 +3365,27 @@ verifier/build.sh
 | wall time | 66.7 s |
 | printed | `build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595 dw=8` |
 | full output | [results/transcripts/github-hosted-runner/20261125T211246Z-phase1-build.txt](results/transcripts/github-hosted-runner/20261125T211246Z-phase1-build.txt) |
+
+
+### Phase 4 · One bit turned at 2,048 places of the small stored proof — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/byte-sweep" --verifier "$FPAUDIT_REPO/tools/recording-cp-verify" \
+  --set examples/accepted-proof --count 2048 --out "$FPAUDIT_KEEP/sweep.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T21:13:00+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `2048 altered copies: 2048 refused, 0 accepted, 0 otherwise` |
+| wall time | 5638.2 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T211300Z-phase4-byte-sweep.txt](results/transcripts/github-hosted-runner-with-clang/20261125T211300Z-phase4-byte-sweep.txt) |
+| kept files | [results/kept/github-hosted-runner-with-clang/20261125T211300Z-phase4-byte-sweep](results/kept/github-hosted-runner-with-clang/20261125T211300Z-phase4-byte-sweep) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T211300Z-phase4-byte-sweep` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T211300Z-phase4-byte-sweep.%m.profraw` |
 
 
 ### Phase 5 · The claim reader against what cp_verify printed — as expected
@@ -3446,4 +3818,25 @@ git status --porcelain | wc -l
 | wall time | 0.2 s |
 | full output | [results/transcripts/container-on-arm64/20261125T222350Z-phase6-checkout-unchanged.txt](results/transcripts/container-on-arm64/20261125T222350Z-phase6-checkout-unchanged.txt) |
 | set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261125T222350Z-phase6-checkout-unchanged` |
+
+
+### Phase 4 · Work out which refusal site fired in which call — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage/cp_verify \
+  --out "$FPAUDIT_REPO/results/coverage/$FPAUDIT_MACHINE" ~/coverage/calls/*
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T22:46:58+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 513.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261125T224658Z-phase4-refusal-sites.txt](results/transcripts/github-hosted-runner-with-clang/20261125T224658Z-phase4-refusal-sites.txt) |
+| set for the command | `FPAUDIT_COVERAGE_BINARY=/home/tester/coverage/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T224658Z-phase4-refusal-sites` |
+| set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T224658Z-phase4-refusal-sites.%m.profraw` |
 

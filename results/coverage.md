@@ -4,9 +4,10 @@ FlashProve's suite says of itself: "No one list gives, for each kind of false in
 that tries it and what is left untried" (`SUITE.md:181`). This phase builds that list for the
 tests that hand `cp_verify` a file.
 
-The numbers below are from the rehearsal machine (`container-on-arm64-with-clang` in
-[LOG.md](../LOG.md)). The same phase is being repeated on real x86-64 hardware; this page will
-say so when the two tables have been compared.
+The phase was run twice: in the translated container on the Mac
+(`container-on-arm64-with-clang` in [LOG.md](../LOG.md)) and on a GitHub machine with real
+x86-64 hardware (`github-hosted-runner-with-clang`). The two tables are the same in every row
+and every column, so the numbers below hold for both.
 
 ## The short version
 
@@ -207,7 +208,9 @@ their own. In `cp_verify` they stay unreached.
   That it behaves the same on every input is not shown.
 - **The small model only.** All calls use the small stored example and the small test
   configurations.
-- **One machine so far,** and a translated one.
+- **Two machines, one table.** Which place refuses a file does not depend on the processor, and
+  the two runs agree on all 970 places and all 4,803 calls. Both runs used the same compiler,
+  clang 18.1.3.
 
 ## Repeat it
 
@@ -217,5 +220,6 @@ machine/container.sh python3 -m fpaudit run plans/phase0.toml        # once: clo
 WITH_CLANG=1 machine/container.sh python3 -m fpaudit run plans/phase4.toml
 ```
 
-The last line takes about half an hour on a 14-core machine. The tables land in
+The last line takes about half an hour on a 14-core machine. On GitHub, the workflow "Phase 4 on
+real hardware" does the same in about two and a half hours on two cores. The tables land in
 `results/coverage/<machine>/`.
