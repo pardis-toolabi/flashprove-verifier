@@ -3,6 +3,11 @@
 #
 #   machine/container.sh python3 -m fpaudit run plans/phase1.toml
 #   machine/container.sh                 # an interactive shell
+#   WITH_CLANG=1 machine/container.sh python3 -m fpaudit run plans/phase4.toml
+#
+# WITH_CLANG=1 uses Machine A plus clang and LLVM's coverage tools
+# (machine/Dockerfile.coverage). Only Phase 4 needs it, and the log names the
+# machine "...-with-clang" so its results are not mistaken for plain Machine A's.
 #
 # This repository is mounted at /audit, so the log and results land here.
 # The account's home is a Docker volume, so the FlashProve checkout and what is
@@ -20,6 +25,14 @@ image=flashprove-audit-machine-a
 docker build --quiet --platform linux/amd64 --build-arg "UID=$(id -u)" \
   --tag "$image" "$repo/machine" > /dev/null
 
+label=${FPAUDIT_MACHINE:-container-on-$(uname -m)}
+if [ -n "${WITH_CLANG:-}" ]; then
+  docker build --quiet --platform linux/amd64 --file "$repo/machine/Dockerfile.coverage" \
+    --tag "$image-with-clang" "$repo/machine" > /dev/null
+  image=$image-with-clang
+  label=$label-with-clang
+fi
+
 terminal=()
 if [ -t 0 ] && [ -t 1 ]; then terminal=(--interactive --tty); fi
 
@@ -28,7 +41,7 @@ if [ -t 0 ] && [ -t 1 ]; then terminal=(--interactive --tty); fi
 exec docker run --rm --init --platform linux/amd64 \
   ${terminal[@]+"${terminal[@]}"} \
   --shm-size 4g \
-  --env "FPAUDIT_MACHINE=${FPAUDIT_MACHINE:-container-on-$(uname -m)}" \
+  --env "FPAUDIT_MACHINE=$label" \
   --volume flashprove-audit-home:/home/tester \
   --volume "$repo:/audit" \
   "$image" "$@"
