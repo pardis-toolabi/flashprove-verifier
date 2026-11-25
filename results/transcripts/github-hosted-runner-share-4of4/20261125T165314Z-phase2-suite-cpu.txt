@@ -1,0 +1,47 @@
+run_suite.py: the rows run confined: files and signals; rows that build may also write in /tmp/tmp.mbBDeHrkrb/work/build
+passed   build.verifier                                  64.5 s  status 0; THE VERIFIER IS BUILT: /home/tester/FlashProve-suite/bin/cp_verify
+passed   verifier.ws_build_fuzz                          15.0 s  status 0;   refused w-shape-mW: 9059
+passed   verifier.one_chain_shell                         2.9 s  status 0; ok
+passed   verifier.pending_row                             4.9 s  status 0; pending_row_test: 6 records: ok
+FAILED   tools.lean_verify.script                       132.6 s  status 1; lean_verify_test.sh: 344 calls: NOT AS EXPECTED: 1
+passed   build.verifier.target                           53.5 s  status 0; THE VERIFIER IS BUILT: /tmp/tmp.mbBDeHrkrb/work/shared/bin-target-f2/cp_verify
+passed   verifier.field_setting_test                      1.7 s  status 0; field_setting_test, setting 2: all passed
+passed   prover.parameter_file_one_bits_test              3.0 s  status 0; parameter_file_one_bits_test: passes
+passed   tools.confine                                    2.4 s  status 0; confine_test: 31 checks as expected, 0 otherwise; for root alone, so not applicable here: as root, /
+passed   prover.hf_params_test                            2.0 s  status 0; 148 checks, 0 differ
+passed   prover.code_test_values                          0.2 s  status 0; code_test_values.py: 9 cases; 0 of them do not stand in prover/hash_commitment/tests/hf_code_test.cu
+not run  verifier.hiding_coins                            0.1 s  status 77; not run: python3 lacks numpy here
+passed   t-s8_model                                      25.9 s  status 0; the model prints the stored file
+passed   build.make_model                                 2.1 s  status 0; 
+passed   verifier.example_kits                           22.6 s  status 0; example_kits_test.py: 7 parameter files (1 bare, 5 work, 1 yes), 12 plays with a line changed; 0 not
+passed   prover.coin_keys.values                          0.0 s  status 0; 
+passed   prover.gate_children                            38.7 s  status 0; ALL AS EXPECTED
+passed   prover.coins_rfc8439_test                        0.5 s  status 0; coins_rfc8439_test: passes
+passed   verifier.commitment_id.examples                  7.4 s  status 0; commitment_id_test.py: all as expected
+passed   sources.format_vectors                           0.2 s  status 0; format-vectors.txt: 227 lines, as format_rules.py prints them
+passed   verifier.req_chain_test                         23.4 s  status 0; req_chain_test: ok (36 runs had to be refused)
+passed   prover.guards_stand                             51.0 s  status 0; ALL AS EXPECTED
+passed   prover.make_model_failures_test                  6.8 s  status 0; make_model_failures_test: 6 scenes: passes
+passed   verifier.kit_rounds_second                       8.8 s  status 0; kit_rounds_second.py: 3 kits: 1219 stored lines, 403 computed: 397 the same, 6 known to claim less, 
+passed   prover.hf_code_test.first_part                   1.3 s  status 0; 0 of 137 checks failed
+passed   kit.small_model                                 51.1 s  status 0; wrote 47 tensors, 38 of them committed, to /tmp/tmp.mbBDeHrkrb/work/shared/small_model
+passed   second_writings.honest                         208.6 s  status 0; ALL AS EXPECTED: 32 honest files accepted; 255 altered copies and 2 bent entries refused; each judge
+not run  verifier.clang_build                             0.0 s  status 77; not run: clang_build_test.sh: there is no clang++ on this machine, clang++ --version fails, or the p
+not run  integrations.cp_verify                           0.0 s  status 77; not run: python3 lacks pytest here
+passed   new.first_look                                  32.0 s  status 0; /tmp/tmp.mbBDeHrkrb/work/new.first_look/w/look/bent.proof: 577340 bytes: an opening does not lead to
+passed   verifier.made_up_files.work                      9.6 s  status 0; made_up_files_test: ok
+passed   verifier.extreme_files.full                    238.7 s  status 0; extreme_files_test.py: 1951 calls on 1883 files: planned 101, refused 1850, usage 0; fault 0, not-ch
+left out verifier.entries_and_parts: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.entries_and_parts.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.extreme_proof_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.other_parameters: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.record_altered_sets.world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.sanitized_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.served.form.world.kit: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.what_a_yes_covers: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.what_a_yes_covers.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+run_suite.py: 28 rows passed, 0 passed in part (status 77: their last lines say what was not run), 1 failed, 3 not run (3 of them only because a test said it could not run here), 0 left out under version word H821, 13 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 760 s; the screens are in /tmp/tmp.mbBDeHrkrb/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.mbBDeHrkrb/work/build; the call chose 32 of the table's 173 rows

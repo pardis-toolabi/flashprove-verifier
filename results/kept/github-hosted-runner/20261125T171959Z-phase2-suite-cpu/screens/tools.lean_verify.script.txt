@@ -1,0 +1,5 @@
+work directory: /tmp/tmp.FKyZ3XWWD9/work/tools.lean_verify.script/w/play
+NOT AS EXPECTED: floods: lean.err has more bytes than the bound
+the two holds on core files were made
+Program.lean was looked at
+lean_verify_test.sh: 344 calls: NOT AS EXPECTED: 1

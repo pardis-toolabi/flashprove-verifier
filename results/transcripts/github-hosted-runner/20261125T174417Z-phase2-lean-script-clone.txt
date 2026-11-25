@@ -1,0 +1,21 @@
+Cloning into 'FlashProve-suite'...
+Updating files:  54% (16769/30873)Updating files:  55% (16981/30873)Updating files:  56% (17289/30873)Updating files:  57% (17598/30873)Updating files:  58% (17907/30873)Updating files:  59% (18216/30873)Updating files:  60% (18524/30873)Updating files:  61% (18833/30873)Updating files:  62% (19142/30873)Updating files:  63% (19450/30873)Updating files:  64% (19759/30873)Updating files:  65% (20068/30873)Updating files:  66% (20377/30873)Updating files:  67% (20685/30873)Updating files:  68% (20994/30873)Updating files:  69% (21303/30873)Updating files:  70% (21612/30873)Updating files:  71% (21920/30873)Updating files:  72% (22229/30873)Updating files:  73% (22538/30873)Updating files:  74% (22847/30873)Updating files:  75% (23155/30873)Updating files:  76% (23464/30873)Updating files:  77% (23773/30873)Updating files:  78% (24081/30873)Updating files:  79% (24390/30873)Updating files:  80% (24699/30873)Updating files:  81% (25008/30873)Updating files:  82% (25316/30873)Updating files:  83% (25625/30873)Updating files:  84% (25934/30873)Updating files:  85% (26243/30873)Updating files:  86% (26551/30873)Updating files:  87% (26860/30873)Updating files:  88% (27169/30873)Updating files:  89% (27477/30873)Updating files:  90% (27786/30873)Updating files:  91% (28095/30873)Updating files:  92% (28404/30873)Updating files:  93% (28712/30873)Updating files:  94% (29021/30873)Updating files:  95% (29330/30873)Updating files:  96% (29639/30873)Updating files:  97% (29947/30873)Updating files:  98% (30256/30873)Updating files:  99% (30565/30873)Updating files: 100% (30873/30873)Updating files: 100% (30873/30873), done.
+Note: switching to '9e2bdd8ff5bf9c62f18263d7dac189b0400b260c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 9e2bdd8f Initial public release (FlashProve 0.16.0-rc.26)
+9e2bdd8ff5bf9c62f18263d7dac189b0400b260c

@@ -1,0 +1,15 @@
+work directory: /tmp/tmp.a9uAqx13kR/w/play
+NOT AS EXPECTED: floods: lean.err has more bytes than the bound
+the two holds on core files were made
+Program.lean was looked at
+lean_verify_test.sh: 344 calls: NOT AS EXPECTED: 1
+--- kernel.core_pattern: |/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d
+--- core file limit of this shell: unlimited
+--- lean.err of the call floods: 1048619 bytes; the bound is 1048576
+--- its last 200 bytes:
+ string behind the escape is hashed
+ BK IS READ: a string behind the escape is hashed
+ BK IS READ: a string behind the escape is hashed
+ BK IS READ: a stringtimeout: the monitored command dumped core
+--- the test's last line again:
+exit code 1

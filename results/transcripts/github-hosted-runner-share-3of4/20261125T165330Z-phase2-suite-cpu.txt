@@ -1,0 +1,47 @@
+run_suite.py: the rows run confined: files and signals; rows that build may also write in /tmp/tmp.CVbS5Oh9RZ/work/build
+not run  integrations.unit                                0.1 s  status 77; not run: python3 lacks pytest here
+passed   verifier.link_door                              39.4 s  status 0; link_door_test: 200 runs: ok
+passed   verifier.not_checked_names                       0.1 s  status 0; ALL AS EXPECTED
+passed   prover.coin_keys                                 4.7 s  status 0; coin_keys_test: 238 checks as expected, 0 otherwise
+passed   verifier.forest_values                           0.1 s  status 0; forest_values.py: 472 lines made again, 0 differ from the file
+passed   prover.spool_clear_test                         23.0 s  status 0; spool_clear_test: passes
+passed   prover.parameter_file_one_place_test             4.7 s  status 0; parameter_file_one_place_test: passes
+passed   examples.protocol_toy_false_files              121.0 s  status 0; stored_false_test.py: all 12 false files refused and all 4 honest files accepted, each with the word
+passed   build.verifier.unit                             84.2 s  status 0; 
+passed   build.npsc_checks                               14.1 s  status 0; psc_rows.sh: 2 of 2 checkers built
+passed   commit.left_working_names                        6.6 s  status 0; left_working_names_test: passes
+passed   sources.run_suite                               83.3 s  status 0; run_suite_test.py: 65 checks as expected, 0 otherwise
+passed   prover.masking_cells_test                        1.0 s  status 0; masking_cells_test: passes
+passed   build.verifier.target                           84.2 s  status 0; THE VERIFIER IS BUILT: /tmp/tmp.CVbS5Oh9RZ/work/shared/bin-target-f2/cp_verify
+passed   new.cp_plan_files                               11.5 s  status 0; cp_plan_files.py: 11 files: all as expected
+passed   prover.hash_test                                 1.0 s  status 0; hash_test: passes
+passed   setup.target.full_kit                            0.2 s  status 0; pack_layout.py: 2565 rows over F, 25 rows over E, 5419 blocks
+passed   sources.quickstart_gpu                           0.1 s  status 0; quickstart_gpu_test.py: 5 as expected, 0 otherwise
+passed   verifier.weights_twin_test                       5.8 s  status 0; weights_twin_test: ok (36 worlds, 588 units, 680940 cells, 4360560 places without a cell; 4152 check
+passed   scales.policy_tables                            76.2 s  status 0; OK
+passed   tools.lean_verify.claim                          0.2 s  status 0; read_claim_test.py: 4 stored examples: all as expected
+passed   verifier.served.form                            36.9 s  status 0; served_form_test.py: all as expected
+passed   prover.hf_record_test                            1.8 s  status 0; 34 checks, 0 fail
+passed   verifier.rejected_proofs                        53.2 s  status 0; 10 altered sets: all rejected
+passed   prover.public_weights_test                       5.1 s  status 0; public_weights_test: passes
+passed   verifier.la_equals_lt                            0.1 s  status 1; NO: shape-la
+passed   commit.exchanged_directories                     6.3 s  status 0; exchanged_directories_test: passes
+passed   verifier.forest_attention                      107.8 s  status 0; hc_parts_test.sh: hc_forest_attention_test: all as expected; the output is in /tmp/tmp.CVbS5Oh9RZ/wo
+passed   verifier.openings_left_out                     224.0 s  status 0; openings_left_out_test.py: 117 changed sets, 117 calls: 117 refused, 0 NOT REFUSED, 0 otherwise; the
+passed   verifier.made_up_files.full                     42.8 s  status 0; made_up_files_test: ok
+in part  weight_sums                                    113.5 s  status 77; run_tests: every step that ran passed; 13 skipped
+passed   verifier.call_accounting.examples               29.7 s  status 0; call_accounting_test.py: 33 lines of the plan's accounting, 0 not as in the call
+left out verifier.entries_and_parts: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.entries_and_parts.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.extreme_proof_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.other_parameters: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.record_altered_sets.world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.sanitized_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.served.form.world.kit: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.what_a_yes_covers: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.what_a_yes_covers.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+run_suite.py: 30 rows passed, 1 passed in part (status 77: their last lines say what was not run), 0 failed, 1 not run (1 of them only because a test said it could not run here), 0 left out under version word H821, 13 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 798 s; the screens are in /tmp/tmp.CVbS5Oh9RZ/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.CVbS5Oh9RZ/work/build; the call chose 32 of the table's 173 rows
