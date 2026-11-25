@@ -1,0 +1,2 @@
+NOT AS EXPECTED: free above the row, many elements: status None, 0 bytes on standard output, standard error: 'nothing'
+pack_layout_refusals_test.py: 45 cases: 1 not as expected

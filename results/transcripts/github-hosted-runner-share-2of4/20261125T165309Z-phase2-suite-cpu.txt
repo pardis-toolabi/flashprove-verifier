@@ -1,0 +1,45 @@
+run_suite.py: the rows run confined: files and signals; rows that build may also write in /tmp/tmp.jK0rfnJDYe/work/build
+FAILED   blocks.tests                                  3926.0 s  stopped at its time limit; no line matches ^tests . passed . 89 tests ran \(89 sources, as listed in .*/blocks/tests/TESTS, 1 settings\)
+not run  tools.audit.coins                              120.1 s  status 77; not run: python3 lacks numpy here
+FAILED   prover.coins_known_host_test                   612.5 s  stopped at its time limit
+FAILED   verifier.psc_twin_test                         616.7 s  stopped at its time limit; no line matches ^0 - 1 = 0xffffffff00000000 in the verifier's field, 0xffffffff00000000 in blocks/$
+FAILED   tools.pack_layout.refusals                     244.7 s  status 1; pack_layout_refusals_test.py: 45 cases: 1 not as expected
+passed   prover.hmac_sha256_test                         77.5 s  status 0; hmac_sha256_test: passes
+passed   commit.walked_parents                          206.6 s  status 0; walked_parents_test: passes
+passed   toy.mask_rules                                   0.3 s  status 0; mask_rules.py: field 2: 3 known answers at the full threshold take a second try
+passed   verifier.format_hash                            10.2 s  status 0; all as expected
+passed   prover.numa_pin_test                             0.5 s  status 0; numa_pin_test: 12 cases: passes
+passed   sources.dangerous_calls                         49.7 s  status 0; dangerous_calls_test.py: 38 samples as expected, 0 finding(s)
+passed   prover.hc_chacha_test                            1.5 s  status 0; all 36 tests passed
+passed   build.verifier.unit                            121.0 s  status 0; 
+passed   verifier.plan_record                             2.3 s  status 0; a stage's record of its accounting: 163 checks, 0 failed: all as expected
+passed   build.verifier.target                          176.9 s  status 0; THE VERIFIER IS BUILT: /tmp/tmp.jK0rfnJDYe/work/shared/bin-target-f2/cp_verify
+passed   prover.batch_opening_test                       25.9 s  status 0; batch_opening_test: ok (9 views)
+passed   verifier.kit_rounds                              3.6 s  status 0; kit_rounds_test.py: 3 kits, 1219 kinds of rounds; 0 kits not as stored
+passed   setup.target.small_kit                           0.1 s  status 0; pack_layout.py: 670 rows over F, 7 rows over E, 720 blocks
+passed   verifier.plan_tau                                3.0 s  status 0; plan_tau_test.py: 13 cases: all as expected
+passed   tools.parser.small                              57.8 s  status 0; parser_test.py: accepted-proof: 3 files, 24 damaged originals, 33 damaged parsed, order and seeds fi
+passed   scales.table_ties                               47.2 s  status 0; OK: 26 checks
+passed   prover.coins_known_test                          3.5 s  status 0; coins_known_test: passes
+passed   verifier.forest_twin_test                       33.9 s  status 0; forest_twin_test: ok (13 worlds: 7600 slots, 717 claims; in each, a host that forgets one kind of cl
+passed   sources.folder_look_copies                       3.4 s  status 0; folder_look_copies_test.py: 33 copies of open_above(), others_can_change() and available_memory(), a
+passed   verifier.record_altered_sets.example            25.2 s  status 0; record_altered_sets_test.py: 7 calls on the honest set and its unaltered copy, 23 altered sets: all 
+passed   verifier.extreme_files                          95.6 s  status 0; extreme_files_test.py: 2141 calls on 2073 files: planned 116, refused 2025, usage 0; fault 0, not-ch
+passed   driver.measure_rate                             63.2 s  status 0; OK
+passed   verifier.hostile_leaf_files                    251.3 s  status 0; hostile_leaf_files_test.py: 186 changed sets, 372 calls: 186 refused, 0 NOT REFUSED, 0 otherwise; th
+passed   verifier.made_up_files.small                     8.7 s  status 0; made_up_files_test: ok
+passed   verifier.record_altered_sets.full              220.4 s  status 0; record_altered_sets_test.py: 7 calls on the honest set and its unaltered copy, 23 altered sets: all 
+left out verifier.entries_and_parts: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.entries_and_parts.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.extreme_proof_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.other_parameters: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.record_altered_sets.world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.sanitized_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.served.form.world.kit: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.what_a_yes_covers: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.what_a_yes_covers.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+run_suite.py: 25 rows passed, 0 passed in part (status 77: their last lines say what was not run), 4 failed, 1 not run (1 of them only because a test said it could not run here), 0 left out under version word H821, 13 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 5796 s; the screens are in /tmp/tmp.jK0rfnJDYe/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.jK0rfnJDYe/work/build; the call chose 30 of the table's 173 rows
