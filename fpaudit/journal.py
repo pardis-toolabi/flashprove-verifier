@@ -15,6 +15,7 @@ from pathlib import Path
 
 JOURNAL_DIR = Path("results/journal")
 TRANSCRIPT_DIR = Path("results/transcripts")
+KEPT_DIR = Path("results/kept")
 
 
 def now() -> datetime:
@@ -47,6 +48,10 @@ class Journal:
     def transcript_path(self, run_id: str, suffix: str) -> Path:
         """Where a command's full output is kept, relative to the repo."""
         return TRANSCRIPT_DIR / self.machine_label / f"{run_id}.{suffix}"
+
+    def kept_path(self, run_id: str) -> Path:
+        """Where a command may leave files worth keeping, relative to the repo."""
+        return KEPT_DIR / self.machine_label / run_id
 
 
 def read_file(path: Path) -> Iterator[dict]:
@@ -83,7 +88,9 @@ def import_results(repo: Path, downloaded: Path) -> int:
         with target.open("a", encoding="utf-8") as file:
             file.writelines(line + "\n" for line in new)
         added += len(new)
-    shutil.copytree(downloaded / "transcripts", repo / TRANSCRIPT_DIR, dirs_exist_ok=True)
+    for folder in (TRANSCRIPT_DIR, KEPT_DIR):
+        if (downloaded / folder.name).is_dir():
+            shutil.copytree(downloaded / folder.name, repo / folder, dirs_exist_ok=True)
     return added
 
 

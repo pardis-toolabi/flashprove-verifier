@@ -26,6 +26,13 @@ def main() -> int:
     run.add_argument("plans", type=Path, nargs="+", metavar="plan", help="files in plans/")
     run.add_argument("--only", nargs="+", metavar="STEP", help="run just these steps")
     run.add_argument(
+        "--set",
+        action="append",
+        default=[],
+        metavar="NAME=VALUE",
+        help="give one of a plan's [variables] another value",
+    )
+    run.add_argument(
         "--workspace",
         type=Path,
         default=Path.home(),
@@ -56,9 +63,10 @@ def _run(args: argparse.Namespace) -> int:
     journal = Journal(REPO, args.machine)
     _record_machine(journal)
 
+    overrides = dict(pair.split("=", 1) for pair in args.set)
     ran, differing = 0, []
     for path in args.plans:
-        chosen = plan.load(path)
+        chosen = plan.load(path, overrides)
         steps = [chosen.step(name) for name in args.only] if args.only else chosen.steps
         for step in steps:
             try:

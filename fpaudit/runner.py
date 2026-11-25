@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -38,7 +39,7 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
 
     print(f"\n=== phase {plan.phase} · {step.id}: {step.title}\n{step.command}\n---", flush=True)
     clock = time.monotonic()
-    exit_code, transcripts = _execute(step, cwd, journal, run_id)
+    exit_code, transcripts, kept = _execute(step, cwd, journal, run_id)
     wall_seconds = round(time.monotonic() - clock, 1)
 
     # The verdict is read from what a terminal would show: stdout when the streams are kept apart.
@@ -70,6 +71,7 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
         "captured": [line for line in every_line if line.startswith(step.capture)],
         "commitment_id": _commitment_id(step, upstream),
         "transcripts": [str(path) for path in transcripts],
+        "kept": str(kept) if kept else None,
     }
     journal.append(record)
 
@@ -84,16 +86,25 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
     return Outcome(record)
 
 
-def _execute(step: Step, cwd: Path, journal: Journal, run_id: str) -> tuple[int, list[Path]]:
-    """Runs the command under bash. Returns its exit code and where its output was written."""
+def _execute(
+    step: Step, cwd: Path, journal: Journal, run_id: str
+) -> tuple[int, list[Path], Path | None]:
+    """Runs the command under bash.
+
+    Returns its exit code, where its output was written, and the folder of files it chose
+    to keep (a command may copy files into ``$FPAUDIT_KEEP``), if it kept any.
+    """
     split = step.streams == "split"
     suffixes = ["out", "err"] if split else ["txt"]
     paths = [journal.transcript_path(run_id, suffix) for suffix in suffixes]
     (journal.repo / paths[0]).parent.mkdir(parents=True, exist_ok=True)
+    kept = journal.kept_path(run_id)
+    (journal.repo / kept).mkdir(parents=True)
 
     process = subprocess.Popen(
         ["bash", "-c", step.command],
         cwd=cwd,
+        env={**os.environ, "FPAUDIT_KEEP": str(journal.repo / kept)},
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE if split else subprocess.STDOUT,
@@ -107,7 +118,12 @@ def _execute(step: Step, cwd: Path, journal: Journal, run_id: str) -> tuple[int,
         copier.start()
     for copier in copiers:
         copier.join()
-    return process.wait(), paths
+    exit_code = process.wait()
+
+    if not any((journal.repo / kept).iterdir()):
+        (journal.repo / kept).rmdir()
+        kept = None
+    return exit_code, paths, kept
 
 
 def _copy(pipe: IO[bytes], path: Path) -> None:

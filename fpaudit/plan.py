@@ -69,18 +69,33 @@ class Plan:
         raise KeyError(f"no step {step_id!r} in phase {self.phase}; it has: {known}")
 
 
-def load(path: Path) -> Plan:
+def load(path: Path, overrides: dict[str, str] | None = None) -> Plan:
+    """Reads a plan. ``overrides`` replace the defaults of the plan's ``[variables]``."""
     with path.open("rb") as file:
         raw = tomllib.load(file)
+    variables = dict(raw.get("variables", {}))
+    for name, value in (overrides or {}).items():
+        if name in variables:
+            variables[name] = value
     return Plan(
         phase=str(raw["phase"]),
         title=raw["title"],
-        steps=tuple(_step(entry) for entry in raw["step"]),
+        steps=tuple(_step(entry, variables) for entry in raw["step"]),
         checkout=raw.get("checkout", "FlashProve"),
     )
 
 
-def _step(raw: dict) -> Step:
+def _fill(command: str, variables: dict[str, str]) -> str:
+    """Puts each variable's value where the command says ``{{name}}``.
+
+    The filled-in command is what runs and what the log shows, so the log stays exact.
+    """
+    for name, value in variables.items():
+        command = command.replace("{{" + name + "}}", value)
+    return command
+
+
+def _step(raw: dict, variables: dict[str, str]) -> Step:
     expect = raw["expect"]
     rules = [LineRule(1, expect["last_line"])] if "last_line" in expect else []
     rules += [LineRule(rule["from_end"], rule["match"]) for rule in expect.get("lines", [])]
@@ -91,7 +106,7 @@ def _step(raw: dict) -> Step:
     return Step(
         id=raw["id"],
         title=raw["title"],
-        command=raw["command"].strip(),
+        command=_fill(raw["command"].strip(), variables),
         expect=Expectation(exit_code=expect["exit_code"], lines=tuple(rules)),
         cwd=raw.get("cwd", "."),
         capture=tuple(raw.get("capture", ())),

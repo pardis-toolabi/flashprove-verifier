@@ -75,6 +75,8 @@ def _run(record: dict) -> str:
         rows.append(("commitment ID passed", _code(record["commitment_id"])))
     rows += [("printed", _code(line)) for line in record["captured"]]
     rows.append(("full output", ", ".join(f"[{p}]({p})" for p in record["transcripts"])))
+    if record.get("kept"):
+        rows.append(("kept files", f"[{record['kept']}]({record['kept']})"))
     where = "" if record["cwd"] == "." else f" (run in `{record['cwd']}`)"
     return (
         f"### Phase {record['phase']} · {record['title']} — {verdict}\n\n"
