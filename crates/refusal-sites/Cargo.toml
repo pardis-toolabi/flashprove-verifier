@@ -12,6 +12,7 @@ publish.workspace = true
 recorded-calls = { path = "../recorded-calls" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+workers = { path = "../workers" }
 
 [lints]
 workspace = true

@@ -23,9 +23,6 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
-use std::sync::Mutex;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread;
 
 const USAGE: &str = "usage: byte-sweep --verifier FILE --set DIR --count N --out FILE";
 
@@ -171,33 +168,14 @@ fn ask_all(
     work: &Path,
     ask: &(impl Fn(&Path) -> io::Result<Verdict> + Sync),
 ) -> io::Result<Vec<Verdict>> {
-    let next = AtomicUsize::new(0);
-    let done: Mutex<Vec<(usize, io::Result<Verdict>)>> = Mutex::new(Vec::with_capacity(changes.len()));
-    let workers = thread::available_parallelism().map_or(1, usize::from);
-
-    thread::scope(|scope| {
-        for _ in 0..workers {
-            scope.spawn(|| {
-                loop {
-                    let index = next.fetch_add(1, Ordering::Relaxed);
-                    let Some(&change) = changes.get(index) else {
-                        break;
-                    };
-                    let path = work.join(format!("{index}.proof"));
-                    let verdict = fs::write(&path, altered(honest, change))
-                        .and_then(|()| ask(&path))
-                        .and_then(|verdict| fs::remove_file(&path).map(|()| verdict));
-                    done.lock()
-                        .expect("no worker panics while holding the lock")
-                        .push((index, verdict));
-                }
-            });
-        }
-    });
-
-    let mut done = done.into_inner().expect("no worker panicked");
-    done.sort_by_key(|(index, _)| *index);
-    done.into_iter().map(|(_, verdict)| verdict).collect()
+    workers::in_parallel(changes, workers::available(), |index, &change| {
+        let path = work.join(format!("{index}.proof"));
+        fs::write(&path, altered(honest, change))
+            .and_then(|()| ask(&path))
+            .and_then(|verdict| fs::remove_file(&path).map(|()| verdict))
+    })
+    .into_iter()
+    .collect()
 }
 
 /// One call of the verifier, as FlashProve's README writes it, with `-q`.

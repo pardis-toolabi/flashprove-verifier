@@ -7,8 +7,9 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
-# No dependencies: it copies a file, changes one bit, and starts a program.
+# Nothing from outside this repository: it copies a file, changes one bit, and starts a program.
 [dependencies]
+workers = { path = "../workers" }
 
 [lints]
 workspace = true

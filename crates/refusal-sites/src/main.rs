@@ -21,9 +21,6 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use std::sync::Mutex;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread;
 
 use calls::Call;
 use sites::Site;
@@ -134,28 +131,9 @@ fn collect_sources(folder: &Path, files: &mut Vec<PathBuf>) -> io::Result<()> {
 
 /// Reads every call, several at a time: each one is two runs of LLVM's tools.
 fn read_all(jobs: &[(String, PathBuf)], binary: &Path, checkout: &Path, sites: &[Site]) -> io::Result<Vec<Call>> {
-    let next = AtomicUsize::new(0);
-    let done: Mutex<Vec<(usize, io::Result<Call>)>> = Mutex::new(Vec::with_capacity(jobs.len()));
-    let workers = thread::available_parallelism().map_or(1, usize::from);
-
-    thread::scope(|scope| {
-        for _ in 0..workers {
-            scope.spawn(|| {
-                loop {
-                    let index = next.fetch_add(1, Ordering::Relaxed);
-                    let Some((test, folder)) = jobs.get(index) else {
-                        break;
-                    };
-                    let call = calls::read(folder, test, binary, checkout, sites);
-                    done.lock()
-                        .expect("no worker panics while holding the lock")
-                        .push((index, call));
-                }
-            });
-        }
-    });
-
-    let mut done = done.into_inner().expect("no worker panicked");
-    done.sort_by_key(|(index, _)| *index);
-    done.into_iter().map(|(_, call)| call).collect()
+    workers::in_parallel(jobs, workers::available(), |_, (test, folder)| {
+        calls::read(folder, test, binary, checkout, sites)
+    })
+    .into_iter()
+    .collect()
 }
