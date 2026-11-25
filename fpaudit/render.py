@@ -18,27 +18,27 @@ This file is generated from `results/journal/` by `python3 -m fpaudit log`. Do n
 FlashProve's docs say. It never means more than that.
 """
 
+_MACHINES_HEAD = """\
+## Machines
+
+A name can stand for several machines: every run on GitHub gets a fresh one. A machine is
+written down again whenever its hardware or system differs from the last one of that name,
+so a command ran on the latest machine of its name recorded before it.
+"""
+
 
 def render_log(repo: Path) -> str:
     records = read_all(repo)
-    machines = _latest_machines(records)
+    machines = [record for record in records if record["kind"] == "machine"]
     runs = [record for record in records if record["kind"] == "run"]
 
-    parts = [_HEAD, "## Machines\n"]
-    parts += [_machine(record) for record in machines.values()]
+    parts = [_HEAD, _MACHINES_HEAD]
+    parts += [_machine(record) for record in machines]
     parts.append("## Commands\n")
     parts += [_run(record) for record in runs]
     if not runs:
         parts.append("Nothing has been run yet.\n")
     return "\n".join(parts)
-
-
-def _latest_machines(records: list[dict]) -> dict[str, dict]:
-    machines: dict[str, dict] = {}
-    for record in records:
-        if record["kind"] == "machine":
-            machines[record["label"]] = record
-    return machines
 
 
 def _machine(record: dict) -> str:
@@ -48,7 +48,6 @@ def _machine(record: dict) -> str:
         else "no"
     )
     rows = [
-        ("recorded", record["when"]),
         ("system", f"{record['os']}, Linux {record['kernel']}, {record['arch']}"),
         ("CPU", f"{record['cpu_model']}, {record['cores']} cores"),
         ("memory", f"{record['ram_gib']} GiB"),
@@ -57,7 +56,7 @@ def _machine(record: dict) -> str:
         ("account", f"{record['account']} (uid {record['uid']}), umask {record['umask']}"),
         ("compiler", record["compiler"]),
     ]
-    return f"### {record['label']}\n\n{_table(rows)}\n"
+    return f"### {record['label']}, from {record['when']}\n\n{_table(rows)}\n"
 
 
 def _run(record: dict) -> str:
