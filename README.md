@@ -28,7 +28,9 @@ Everything here is pinned to FlashProve **0.16.0**, commit
 | 4 | Can an altered proof make the verifier hash more than it planned? | Not one of 2,137 altered copies did. None cost more than the honest proof. | [results/hash-calls.md](results/hash-calls.md) |
 
 Phases 5 to 9 (the Lean verifier, the agreement of the two verifiers, fresh proofs from a GPU,
-a cheating prover) need rented machines and have not been started.
+a cheating prover) need rented machines and have not been run. Phase 5 is written and waiting:
+[`plans/phase5.toml`](plans/phase5.toml) runs on a machine with 32 cores and 128 GB, and stops
+by itself on anything smaller.
 
 ## Where things are
 
