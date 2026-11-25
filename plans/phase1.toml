@@ -1,0 +1,76 @@
+# Phase 1: build the verifier and check the stored proofs.
+# Commands are copied from FlashProve's README and example READMEs.
+# Done when four accepts and one reject are in the log.
+
+phase = "1"
+title = "Build the verifier and check the stored proofs"
+
+[[step]]
+id = "build"
+title = "Build cp_verify"
+command = "verifier/build.sh"
+expect.exit_code = 0
+expect.last_line = '^THE VERIFIER IS BUILT:'
+capture = ["build=", "build.sh: note:"]
+
+[[step]]
+id = "small-proof"
+title = "Small stored proof (4 MB), exact match"
+command = """
+E=examples/accepted-proof
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)"
+"""
+commitment_id = "examples/accepted-proof/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^YES$'
+capture = ["covered:", "result-v1", "commitment:", "proof of work:", "claim:"]
+
+[[step]]
+id = "full-size-proof"
+title = "Full-size stored proof (19 MB), exact match"
+command = """
+E=examples/full-size
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+"""
+commitment_id = "examples/full-size/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^YES$'
+capture = ["covered:", "result-v1", "commitment:", "proof of work:", "claim:"]
+
+[[step]]
+id = "small-proof-clipped-gap"
+title = "Small stored proof under the clipped-gap policy"
+command = """
+E=examples/accepted-proof-clipped-gap
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \\
+  -policy clipped-gap,9244130,323343,1,16,8 -q
+"""
+commitment_id = "examples/accepted-proof-clipped-gap/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^WITHIN LIMITS:'
+capture = ["covered:", "result-v1", "commitment:", "proof of work:", "claim:"]
+
+[[step]]
+id = "full-size-proof-clipped-gap"
+title = "Full-size stored proof under the clipped-gap policy"
+command = """
+E=examples/full-size-clipped-gap
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \\
+  -policy clipped-gap,25856,512,1,15,8 -q
+"""
+commitment_id = "examples/full-size-clipped-gap/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^WITHIN LIMITS:'
+capture = ["covered:", "result-v1", "commitment:", "proof of work:", "claim:"]
+
+[[step]]
+id = "wrong-id"
+title = "The small stored proof with a wrong commitment ID is refused"
+command = """
+E=examples/accepted-proof
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(printf '%064d' 0)"
+"""
+commitment_id = "0000000000000000000000000000000000000000000000000000000000000000"
+expect.exit_code = 1
+expect.last_line = '^NO: model-statement$'
+stop_if_exit = [0]
