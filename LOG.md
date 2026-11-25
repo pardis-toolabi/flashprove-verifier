@@ -2696,3 +2696,20 @@ git status --porcelain | wc -l
 | set for the command | `FPAUDIT_CALLS=/home/tester/coverage/calls/20261125T191833Z-phase4-tail-twin-run` |
 | set for the command | `LLVM_PROFILE_FILE=/home/tester/coverage/direct/20261125T191833Z-phase4-tail-twin-run.%m.profraw` |
 
+
+### Phase 2 · The row's command by hand: 89 tests of the library blocks/ — as expected
+
+```sh
+W=$(mktemp -d)/w
+python3 -B tests/new/run_new.py "$PWD" "$W" --jobs 8 --settings f2h1 --only tests --tests blocks/tests/TESTS
+```
+
+| | |
+|---|---|
+| when | 2026-11-25T20:38:59+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `run_new.py: passed: tests` |
+| wall time | 630.8 s |
+| full output | [results/transcripts/container-on-arm64/20261125T203859Z-phase2-blocks-tests-by-hand.txt](results/transcripts/container-on-arm64/20261125T203859Z-phase2-blocks-tests-by-hand.txt) |
+

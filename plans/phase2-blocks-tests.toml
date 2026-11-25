@@ -1,0 +1,27 @@
+# Phase 2, a closer look at one suite row that ran out of time.
+#
+# The row blocks.tests builds and runs the 89 tests of the proof library. Its
+# line in SUITE.md says it wants 8 cores and took 13 minutes on the authors'
+# machine; the suite stops it after five times that. GitHub's runners have 2
+# cores. There the row was stopped at its limit twice, once in a full share and
+# once alone, and its screen stayed empty.
+#
+# This plan runs the row's own command by hand (SUITE.md, row blocks.tests) on
+# a machine with enough cores. By hand means: without the suite's confinement
+# and without its time limit. The script changes nothing in the checkout.
+
+phase = "2"
+title = "The proof library's tests, by hand"
+
+[[step]]
+id = "blocks-tests-by-hand"
+title = "The row's command by hand: 89 tests of the library blocks/"
+command = """
+W=$(mktemp -d)/w
+python3 -B tests/new/run_new.py "$PWD" "$W" --jobs 8 --settings f2h1 --only tests --tests blocks/tests/TESTS
+"""
+expect.exit_code = 0
+expect.some_line = [
+  '^run_new\.py: passed: tests$',
+  '^tests . passed . 89 tests ran \(89 sources, as listed in .*/blocks/tests/TESTS, 1 settings\)',
+]
