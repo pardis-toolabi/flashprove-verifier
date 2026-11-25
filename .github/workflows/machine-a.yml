@@ -1,0 +1,45 @@
+name: Machine A on real hardware
+
+# Runs the chosen phases on a GitHub-hosted runner: a fresh x86-64 machine for
+# every run, on a CPU that has the SHA extensions FlashProve's docs ask for.
+# It uses the same container as a local run (machine/container.sh), so the only
+# thing that changes is the hardware underneath.
+#
+# The journal, the log and every full output are kept as a download. They are
+# committed to the repository by hand, with a message that says what they show.
+
+on:
+  workflow_dispatch:
+    inputs:
+      plans:
+        description: "Phases to run, in order (names of files in plans/, without .toml)"
+        default: "phase0 phase1"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      FPAUDIT_MACHINE: github-hosted-runner
+      PLANS: ${{ inputs.plans }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run the phases
+        run: |
+          files=()
+          for name in $PLANS; do files+=("plans/$name.toml"); done
+          machine/container.sh python3 -m fpaudit run "${files[@]}"
+
+      - name: Keep the journal, the log and the full outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: machine-a-results
+          path: |
+            LOG.md
+            results/
