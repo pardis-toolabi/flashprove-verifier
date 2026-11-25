@@ -1,0 +1,16 @@
+run_suite.py: the rows run confined: files and signals; rows that build may also write in /tmp/tmp.Yv1zLnOudy/work/build
+passed   verifier.sanitized_walk                       4205.1 s  status 0; sanitized_walk_test.sh: field 2: no report, 4 of 4 controls reported: all as expected
+left out verifier.entries_and_parts: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.entries_and_parts.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.extreme_proof_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.other_parameters: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.proof_fields_sweep.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.record_altered_sets.world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.sanitized_files: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.served.form.world.kit: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.walker_on_a_world.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+left out verifier.what_a_yes_covers: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds); mode all runs it
+left out verifier.what_a_yes_covers.work: it needs a row that needs nvcc or a GPU (setup.target.other_parameters_worlds.work); mode all runs it
+run_suite.py: 1 rows passed, 0 passed in part (status 77: their last lines say what was not run), 0 failed, 0 not run, 0 left out under version word H821, 13 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 4205 s; the screens are in /tmp/tmp.Yv1zLnOudy/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.Yv1zLnOudy/work/build; the call chose 1 of the table's 173 rows
