@@ -54,6 +54,14 @@ All of this is about `verify`, not about `cp_verify`.
   accepted. 13 need files from a GPU, 5 need packages a bare machine lacks, and 2 do not pass on
   GitHub's machines for reasons that are not the verifier's. [results/phase2.md](results/phase2.md)
 
+- **Checked here:** at the 276 digests that `cp_verify` hashes and `verify` never reads
+  (`lean/GAPS.md`, 66), an altered raw proof is refused by `cp_verify` and by the parser in front
+  of `verify`: 363 altered copies, all refused by both. The authors had tried four.
+  [results/two-readers.md](results/two-readers.md)
+- **Checked here:** none of 2,137 altered copies of the small stored proof made `cp_verify` hash
+  more than it planned, which the suite says no test shows (`SUITE.md:190`).
+  [results/hash-calls.md](results/hash-calls.md)
+
 ## Trusted
 
 - The hash is modelled as a random oracle, with a second fixed hash assumed independent of it.
