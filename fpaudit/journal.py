@@ -8,6 +8,7 @@ the same file and their results merge without conflicts.
 from __future__ import annotations
 
 import json
+import shutil
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
@@ -65,3 +66,26 @@ def read_all(repo: Path) -> list[dict]:
         for record in read_file(path)
     ]
     return sorted(records, key=lambda record: record["when"])
+
+
+def import_results(repo: Path, downloaded: Path) -> int:
+    """Merges a ``results/`` folder that another machine produced into this repository's.
+
+    Journal lines that are already here are skipped, so importing twice is harmless.
+    Returns how many records were new.
+    """
+    added = 0
+    for source in sorted((downloaded / "journal").glob("*.jsonl")):
+        target = repo / JOURNAL_DIR / source.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        known = set(_text_lines(target)) if target.exists() else set()
+        new = [line for line in _text_lines(source) if line not in known]
+        with target.open("a", encoding="utf-8") as file:
+            file.writelines(line + "\n" for line in new)
+        added += len(new)
+    shutil.copytree(downloaded / "transcripts", repo / TRANSCRIPT_DIR, dirs_exist_ok=True)
+    return added
+
+
+def _text_lines(path: Path) -> list[str]:
+    return path.read_text(encoding="utf-8").splitlines()

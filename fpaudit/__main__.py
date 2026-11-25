@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from fpaudit import machine, plan, render
-from fpaudit.journal import Journal, now
+from fpaudit.journal import Journal, import_results, now
 from fpaudit.runner import FalseAccept, run_step
 
 REPO = Path(__file__).resolve().parent.parent
@@ -39,8 +39,15 @@ def main() -> int:
 
     commands.add_parser("log", help="write LOG.md again from the journal")
 
+    bring = commands.add_parser("import", help="merge a results/ folder made on another machine")
+    bring.add_argument("results", type=Path, help="the downloaded results/ folder")
+
     args = parser.parse_args()
-    status = _run(args) if args.command == "run" else EXIT_AS_EXPECTED
+    status = EXIT_AS_EXPECTED
+    if args.command == "run":
+        status = _run(args)
+    elif args.command == "import":
+        print(f"{import_results(REPO, args.results)} new records imported")
     (REPO / "LOG.md").write_text(render.render_log(REPO), encoding="utf-8")
     return status
 
