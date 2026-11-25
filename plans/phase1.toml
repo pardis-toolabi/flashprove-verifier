@@ -74,3 +74,13 @@ commitment_id = "000000000000000000000000000000000000000000000000000000000000000
 expect.exit_code = 1
 expect.last_line = '^NO: model-statement$'
 stop_if_exit = [0]
+
+# Not in the docs. The digest printed by the build covers the sources only.
+# This one covers the built program, so it shows whether two machines with the
+# same compiler get the same cp_verify, byte for byte.
+[[step]]
+id = "binary-digest"
+title = "SHA-256 of the built cp_verify"
+command = "sha256sum bin/cp_verify"
+expect.exit_code = 0
+capture = [""]
