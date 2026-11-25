@@ -1,0 +1,13 @@
+[project]
+name = "fpaudit"
+version = "0.1.0"
+description = "An independent check of FlashProve's verifier: the commands, the log, the results."
+requires-python = ">=3.12"
+dependencies = []  # on purpose: it runs on a machine with nothing but FlashProve's own package list
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PTH", "RUF"]

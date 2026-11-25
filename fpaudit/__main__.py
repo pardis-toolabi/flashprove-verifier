@@ -1,0 +1,79 @@
+"""Command line: ``python3 -m fpaudit run plans/phase1.toml`` and ``python3 -m fpaudit log``."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from fpaudit import machine, plan, render
+from fpaudit.journal import Journal, now
+from fpaudit.runner import FalseAccept, run_step
+
+REPO = Path(__file__).resolve().parent.parent
+
+# Exit codes of `run`. 3 mirrors FlashProve's own suite: something false was accepted.
+EXIT_AS_EXPECTED = 0
+EXIT_DIFFERS = 1
+EXIT_FALSE_ACCEPT = 3
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="fpaudit", description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    run = commands.add_parser("run", help="run the steps of a plan and log each one")
+    run.add_argument("plan", type=Path, help="a file in plans/")
+    run.add_argument("--only", nargs="+", metavar="STEP", help="run just these steps")
+    run.add_argument(
+        "--upstream",
+        type=Path,
+        default=Path.home() / "FlashProve",
+        help="the FlashProve checkout (default: ~/FlashProve)",
+    )
+    run.add_argument(
+        "--machine",
+        default=machine.default_label(),
+        help="this machine's name in the log (default: $FPAUDIT_MACHINE or the host name)",
+    )
+
+    commands.add_parser("log", help="write LOG.md again from the journal")
+
+    args = parser.parse_args()
+    status = _run(args) if args.command == "run" else EXIT_AS_EXPECTED
+    (REPO / "LOG.md").write_text(render.render_log(REPO), encoding="utf-8")
+    return status
+
+
+def _run(args: argparse.Namespace) -> int:
+    chosen = plan.load(args.plan)
+    steps = [chosen.step(name) for name in args.only] if args.only else list(chosen.steps)
+    journal = Journal(REPO, args.machine)
+    _record_machine(journal)
+
+    differing = []
+    for step in steps:
+        try:
+            outcome = run_step(chosen, step, args.upstream, journal)
+        except FalseAccept as alarm:
+            print(f"\nSTOPPED: {alarm}", file=sys.stderr)
+            return EXIT_FALSE_ACCEPT
+        if not outcome.as_expected:
+            differing.append(step.id)
+
+    print(f"\nphase {chosen.phase}: {len(steps)} steps run, {len(differing)} differ from the docs")
+    for step_id in differing:
+        print(f"  differs: {step_id}")
+    return EXIT_DIFFERS if differing else EXIT_AS_EXPECTED
+
+
+def _record_machine(journal: Journal) -> None:
+    """Writes the machine's facts to the journal the first time, and again whenever they change."""
+    facts = machine.describe(journal.machine_label).as_record()
+    last = journal.last_machine_record()
+    if last is None or any(last.get(key) != value for key, value in facts.items()):
+        journal.append({"kind": "machine", "when": now().isoformat(), **facts})
+
+
+if __name__ == "__main__":
+    sys.exit(main())
