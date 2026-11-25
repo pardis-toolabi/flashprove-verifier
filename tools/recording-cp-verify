@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Stands in for cp_verify in FlashProve's test scripts, to find out which
+# check refused each altered file.
+#
+# It runs the coverage copy of cp_verify with the same arguments and passes its
+# output and exit code through unchanged. For every call it keeps, in a folder
+# of its own: the arguments, the output, the exit code, and the coverage data
+# of that one call. `python3 -m fpaudit sites` reads these folders.
+#
+# Two settings, both set by plans/phase4.toml:
+#   FPAUDIT_COVERAGE_BINARY   the cp_verify built with --coverage
+#   FPAUDIT_CALLS             the folder that collects the calls
+set -u
+
+real=${FPAUDIT_COVERAGE_BINARY:?set it to the coverage copy of cp_verify}
+calls=${FPAUDIT_CALLS:?set it to the folder that collects the calls}
+
+mkdir -p "$calls"
+call=$(mktemp -d "$calls/call.XXXXXXXX")
+printf '%s\0' "$@" > "$call/argv"
+
+# GCOV_PREFIX sends this call's coverage data to its own folder. Without it
+# every call would add to one shared file and the calls could not be told apart.
+GCOV_PREFIX="$call" GCOV_PREFIX_STRIP=99 "$real" "$@" \
+  > >(tee "$call/stdout") 2> >(tee "$call/stderr" >&2)
+status=$?
+wait # for both copies of the output to be complete
+echo "$status" > "$call/status"
+
+# A program killed by a signal must look killed to the test that called it:
+# FlashProve's tests count that as a fault, not as a refusal.
+if [ "$status" -gt 128 ]; then
+  kill -s "$((status - 128))" "$$"
+fi
+exit "$status"
