@@ -1,0 +1,21 @@
+Cloning into 'FlashProve'...
+Updating files:  89% (27634/30873)Updating files:  90% (27786/30873)Updating files:  91% (28095/30873)Updating files:  92% (28404/30873)Updating files:  93% (28712/30873)Updating files:  94% (29021/30873)Updating files:  95% (29330/30873)Updating files:  96% (29639/30873)Updating files:  97% (29947/30873)Updating files:  98% (30256/30873)Updating files:  99% (30565/30873)Updating files: 100% (30873/30873)Updating files: 100% (30873/30873), done.
+Note: switching to '9e2bdd8ff5bf9c62f18263d7dac189b0400b260c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 9e2bdd8f Initial public release (FlashProve 0.16.0-rc.26)
+0.16.0

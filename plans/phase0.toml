@@ -7,6 +7,7 @@ title = "Set up"
 
 [[step]]
 id = "sha-extensions"
+cwd = ".."  # runs before the checkout exists
 title = "The CPU has the SHA extensions"
 command = "grep -m1 -o -w sha_ni /proc/cpuinfo"
 expect.exit_code = 0
@@ -14,12 +15,14 @@ expect.last_line = '^sha_ni$'
 
 [[step]]
 id = "packages"
+cwd = ".."  # runs before the checkout exists
 title = "Versions of the installed packages"
 command = "dpkg-query --show g++ make python3 unzip git curl ca-certificates"
 expect.exit_code = 0
 
 [[step]]
 id = "compiler"
+cwd = ".."  # runs before the checkout exists
 title = "g++ is version 13 or later"
 command = "g++ --version"
 expect.exit_code = 0
