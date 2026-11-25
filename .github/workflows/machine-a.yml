@@ -15,6 +15,10 @@ on:
         description: "Phases to run, in order (names of files in plans/, without .toml)"
         default: "phase0 phase1"
         required: true
+      set:
+        description: "Optional: one plan variable, as NAME=VALUE (for example a suite option)"
+        default: ""
+        required: false
 
 permissions:
   contents: read
@@ -26,6 +30,7 @@ jobs:
     env:
       FPAUDIT_MACHINE: github-hosted-runner
       PLANS: ${{ inputs.plans }}
+      SET: ${{ inputs.set }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -33,7 +38,7 @@ jobs:
         run: |
           files=()
           for name in $PLANS; do files+=("plans/$name.toml"); done
-          machine/container.sh python3 -m fpaudit run "${files[@]}"
+          machine/container.sh python3 -m fpaudit run "${files[@]}" ${SET:+--set "$SET"}
 
       - name: Keep the journal, the log and the full outputs
         if: always()
