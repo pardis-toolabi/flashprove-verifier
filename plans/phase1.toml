@@ -8,6 +8,7 @@ title = "Build the verifier and check the stored proofs"
 [[step]]
 id = "build"
 title = "Build cp_verify"
+required = true
 command = "verifier/build.sh"
 expect.exit_code = 0
 expect.last_line = '^THE VERIFIER IS BUILT:'

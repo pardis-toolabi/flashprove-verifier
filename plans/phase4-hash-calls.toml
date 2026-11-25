@@ -31,6 +31,7 @@ FPAUDIT_CALLS = "~/counting/calls/{run}"
 [[step]]
 id = "counting-build"
 title = "Build the counting copy of cp_verify, outside bin/"
+required = true
 command = """
 mkdir -p ~/counting && cd verifier/src && export LC_ALL=C
 build_word=$({ sha256sum * ../../prover/*/plan_rounds.h ../../prover/hiding/token_plan.h; cd ../../blocks && find . -type f -name '*.h' ! -path '*/tests/*' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)

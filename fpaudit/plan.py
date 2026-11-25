@@ -51,6 +51,8 @@ class Step:
     stop_if_exit: tuple[int, ...] = ()
     # "merged" keeps the output as a terminal shows it; "split" keeps stdout and stderr apart.
     streams: str = "merged"
+    # The steps after it make no sense without it: if it differs from the docs, the run ends there.
+    required: bool = False
 
 
 @dataclass(frozen=True)
@@ -123,4 +125,5 @@ def _step(raw: dict, variables: dict[str, str]) -> Step:
         commitment_id=raw.get("commitment_id"),
         stop_if_exit=tuple(raw.get("stop_if_exit", ())),
         streams=streams,
+        required=bool(raw.get("required", False)),
     )

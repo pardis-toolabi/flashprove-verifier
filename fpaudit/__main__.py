@@ -64,19 +64,29 @@ def _run(args: argparse.Namespace) -> int:
     _record_machine(journal)
 
     overrides = dict(pair.split("=", 1) for pair in args.set)
-    ran, differing = 0, []
+    todo = []
     for path in args.plans:
         chosen = plan.load(path, overrides)
         steps = [chosen.step(name) for name in args.only] if args.only else chosen.steps
-        for step in steps:
-            try:
-                outcome = run_step(chosen, step, args.workspace / chosen.checkout, journal)
-            except FalseAccept as alarm:
-                print(f"\nSTOPPED: {alarm}", file=sys.stderr)
-                return EXIT_FALSE_ACCEPT
-            ran += 1
-            if not outcome.as_expected:
-                differing.append(f"phase {chosen.phase}, {step.id}")
+        todo += [(chosen, step) for step in steps]
+
+    ran, differing = 0, []
+    for chosen, step in todo:
+        try:
+            outcome = run_step(chosen, step, args.workspace / chosen.checkout, journal)
+        except FalseAccept as alarm:
+            print(f"\nSTOPPED: {alarm}", file=sys.stderr)
+            return EXIT_FALSE_ACCEPT
+        ran += 1
+        if not outcome.as_expected:
+            differing.append(f"phase {chosen.phase}, {step.id}")
+            if step.required:
+                print(
+                    f"\nSTOPPED: phase {chosen.phase}, step {step.id} differs from the docs, "
+                    f"and the steps after it need it. {len(todo) - ran} steps were not run.",
+                    file=sys.stderr,
+                )
+                break
 
     print(f"\n{ran} steps run, {len(differing)} differ from the docs")
     for name in differing:

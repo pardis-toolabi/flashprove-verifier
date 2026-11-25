@@ -43,6 +43,7 @@ expect.last_line = '^0\.16\.0$'
 [[step]]
 id = "commit"
 title = "The checkout is at the pinned commit, with no local changes"
+required = true
 command = "git rev-parse HEAD && git status --porcelain | wc -l"
 expect.exit_code = 0
 expect.last_line = '^0$'

@@ -32,6 +32,7 @@ LLVM_PROFILE_FILE = "~/coverage/direct/{run}.%m.profraw"
 [[step]]
 id = "coverage-build"
 title = "Build a coverage copy of cp_verify with clang, outside bin/"
+required = true
 command = """
 mkdir -p ~/coverage && cd verifier/src && export LC_ALL=C
 build_word=$({ sha256sum * ../../prover/*/plan_rounds.h ../../prover/hiding/token_plan.h; cd ../../blocks && find . -type f -name '*.h' ! -path '*/tests/*' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
