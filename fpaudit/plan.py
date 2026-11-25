@@ -60,6 +60,9 @@ class Plan:
     # Name of the FlashProve checkout the steps run in. FlashProve's test suite overwrites
     # the built verifier, so its docs say to run it in a second checkout.
     checkout: str = "FlashProve"
+    # Variables every command of the plan gets. In a value, "~" is the home folder
+    # and "{run}" is the name of the run, so each run can have a folder of its own.
+    environment: tuple[tuple[str, str], ...] = ()
 
     def step(self, step_id: str) -> Step:
         for step in self.steps:
@@ -82,6 +85,7 @@ def load(path: Path, overrides: dict[str, str] | None = None) -> Plan:
         title=raw["title"],
         steps=tuple(_step(entry, variables) for entry in raw["step"]),
         checkout=raw.get("checkout", "FlashProve"),
+        environment=tuple(raw.get("environment", {}).items()),
     )
 
 

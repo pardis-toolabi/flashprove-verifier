@@ -77,6 +77,10 @@ def _run(record: dict) -> str:
     rows.append(("full output", ", ".join(f"[{p}]({p})" for p in record["transcripts"])))
     if record.get("kept"):
         rows.append(("kept files", f"[{record['kept']}]({record['kept']})"))
+    rows += [
+        ("set for the command", _code(f"{name}={value}"))
+        for name, value in record.get("environment", {}).items()
+    ]
     where = "" if record["cwd"] == "." else f" (run in `{record['cwd']}`)"
     return (
         f"### Phase {record['phase']} · {record['title']} — {verdict}\n\n"

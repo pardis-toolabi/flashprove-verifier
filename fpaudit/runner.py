@@ -38,8 +38,12 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
     cwd = (upstream / step.cwd).resolve()
 
     print(f"\n=== phase {plan.phase} · {step.id}: {step.title}\n{step.command}\n---", flush=True)
+    environment = {
+        name: str(Path(value).expanduser()).replace("{run}", run_id)
+        for name, value in plan.environment
+    }
     clock = time.monotonic()
-    exit_code, transcripts, kept = _execute(step, cwd, journal, run_id)
+    exit_code, transcripts, kept = _execute(step, cwd, environment, journal, run_id)
     wall_seconds = round(time.monotonic() - clock, 1)
 
     # The verdict is read from what a terminal would show: stdout when the streams are kept apart.
@@ -58,6 +62,7 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
         "step": step.id,
         "title": step.title,
         "command": step.command,
+        "environment": environment,
         "checkout": plan.checkout,
         "cwd": step.cwd,
         "exit_code": exit_code,
@@ -87,12 +92,13 @@ def run_step(plan: Plan, step: Step, upstream: Path, journal: Journal) -> Outcom
 
 
 def _execute(
-    step: Step, cwd: Path, journal: Journal, run_id: str
+    step: Step, cwd: Path, environment: dict[str, str], journal: Journal, run_id: str
 ) -> tuple[int, list[Path], Path | None]:
     """Runs the command under bash.
 
     Returns its exit code, where its output was written, and the folder of files it chose
-    to keep (a command may copy files into ``$FPAUDIT_KEEP``), if it kept any.
+    to keep, if it kept any. Besides the plan's own variables a command gets two:
+    ``$FPAUDIT_REPO``, this repository, and ``$FPAUDIT_KEEP``, a folder to copy files into.
     """
     split = step.streams == "split"
     suffixes = ["out", "err"] if split else ["txt"]
@@ -104,7 +110,12 @@ def _execute(
     process = subprocess.Popen(
         ["bash", "-c", step.command],
         cwd=cwd,
-        env={**os.environ, "FPAUDIT_KEEP": str(journal.repo / kept)},
+        env={
+            **os.environ,
+            **environment,
+            "FPAUDIT_REPO": str(journal.repo),
+            "FPAUDIT_KEEP": str(journal.repo / kept),
+        },
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE if split else subprocess.STDOUT,
