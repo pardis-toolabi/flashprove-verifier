@@ -1,0 +1,2 @@
+# Names that are not code and need no backticks in documentation.
+doc-valid-idents = ["FlashProve", ".."]

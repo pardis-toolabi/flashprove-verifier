@@ -1,17 +1,18 @@
 name: Lint
 
-# Keeps the runner's code tidy: ruff's checks and formatting on every push.
+# Keeps the code tidy on every push: ruff for the Python runner; rustfmt,
+# clippy and the unit tests for the Rust tools.
 
 on:
   push:
-    paths: ["**.py", "pyproject.toml", ".github/workflows/lint.yml"]
+    paths: ["**.py", "**.rs", "**.toml", "Cargo.lock", ".github/workflows/lint.yml"]
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  ruff:
+  python:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -19,3 +20,13 @@ jobs:
       - uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
         with:
           args: format --check
+
+  rust:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # rust-toolchain.toml names the version; rustup installs it on first use.
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked

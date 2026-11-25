@@ -1,0 +1,4 @@
+# The Rust version the tools are built and checked with, everywhere:
+# on a developer's machine, in CI, and in machine/build-tools.sh.
+[toolchain]
+channel = "1.100.0"
