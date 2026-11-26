@@ -222,6 +222,11 @@ A lying committer hands them different copies:
 
 The honest key file and leaf file are accepted.
 
+FlashProve's second verifiers for key files and leaf files, in Python
+(`tests/new/second/key_check.py` and `entry_check.py`), refuse both files too, and say in which
+test: the lying key at `D4` in the test on the key's own rows, the lying leaf at `D4` in the
+link's test. Their last line is `2 false files, ALL REFUSED AS EXPECTED`.
+
 ### One stored forgery, made anew
 
 The repository stores twelve forged files with these words: "The code that lies is not in this

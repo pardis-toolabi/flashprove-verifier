@@ -126,3 +126,23 @@ expect.some_line = [
 ]
 expect.last_line = '^key\.cheat-key-cell-outside\.file: other bytes than the stored false/key-and-entry/key\.cheat-WF_KEY_OUTSIDE\.file$'
 stop_if_exit = [9]
+
+# FlashProve's second verifiers for key files and leaf files, in Python (tests/new/second/
+# key_check.py and entry_check.py, driven by files_check.py --cheats). They need the honest
+# instance's parameters, so FlashProve's own tool is built and run first, into a folder of ours
+# (the command is the one that examples/protocol-toy-false-files/stored_false_test.py gives).
+# Then the lying committer's two files are judged against cheating-prover/expected-files.tsv.
+[[step]]
+id = "key-and-leaf-second-verifier"
+title = "The Python verifiers refuse the lying key file and leaf file too"
+command = """
+W=$(mktemp -d) && mkdir "$W/honest" "$W/false"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_files.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_files.bin" "$W/honest" | tail -1
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W/false" > /dev/null || exit $?
+python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statement" "$W/false/entry.cheat-leaf-one-cell.first-table" || exit 1
+python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^2 false files, ALL REFUSED AS EXPECTED$'
+stop_if_exit = [9]
