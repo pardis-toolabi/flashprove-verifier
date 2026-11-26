@@ -13,9 +13,9 @@ No rented machine is needed for these.
 - [x] **Add the `links-seam` lie** to `cheating-prover/toy.cpp`: a false product in the first of
       two links gives a 54,072-byte proof, refused at `BASE: the masked message in the proof does
       not satisfy the linear claim`.
-- [~] **Give every forgery to the second verifier too.** Done for the two `product` lies:
-      FlashProve's Python verifier (`tests/new/second/toy_check.py --cheats`) refuses both at the
-      same checks as the C++ verifier. Still open: `links-seam`, which goes to `links_check.py`.
+- [x] **Give every forgery to the second verifier too.** FlashProve's Python verifiers
+      (`tests/new/second/toy_check.py` and `links_check.py`, mode `--cheats`) refuse all three
+      lies at the same checks as the C++ verifier.
 - [ ] **Rebuild the stored forgeries.** `examples/protocol-toy-false-files/LIST.tsv` lists 12
       forged files and the words each must be refused with. The programs that made them are not
       released. Make the same lies with ours and compare the words.

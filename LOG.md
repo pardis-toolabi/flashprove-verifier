@@ -4214,3 +4214,54 @@ python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" 
 | wall time | 0.4 s |
 | full output | [results/transcripts/container-on-arm64/20261126T163708Z-phase8-second-verifier.txt](results/transcripts/container-on-arm64/20261126T163708Z-phase8-second-verifier.txt) |
 
+
+### Phase 8 · The honest prover aborts rather than assert a false statement — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" can-the-honest-prover-lie
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:39:02+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `  (its sumcheck is sum-binding: blocks/iop/psc.h. So a cheating prover must deviate.)` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64/20261126T163902Z-phase8-honest-prover-cannot-lie.txt](results/transcripts/container-on-arm64/20261126T163902Z-phase8-honest-prover-cannot-lie.txt) |
+
+
+### Phase 8 · Each toy forgery, given to the C++ verifier — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" all
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:39:02+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `cheating prover: 3 lies tried, 3 refused, 0 accepted; honest control accepted` |
+| wall time | 0.3 s |
+| full output | [results/transcripts/container-on-arm64/20261126T163902Z-phase8-toy-cheats.txt](results/transcripts/container-on-arm64/20261126T163902Z-phase8-toy-cheats.txt) |
+
+
+### Phase 8 · The same forgeries, given to FlashProve's second verifiers in Python — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/toy" write "$W" || exit $?
+python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv" &&
+python3 -B tests/new/second/links_check.py docs/format "$W" links --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:39:03+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `links: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 0.8 s |
+| full output | [results/transcripts/container-on-arm64/20261126T163903Z-phase8-second-verifier.txt](results/transcripts/container-on-arm64/20261126T163903Z-phase8-second-verifier.txt) |
+

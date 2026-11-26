@@ -33,18 +33,21 @@ expect.exit_code = 0
 expect.last_line = '^cheating prover: \d+ lie(s)? tried, \d+ refused, 0 accepted; honest control accepted$'
 stop_if_exit = [9]
 
-# FlashProve has a second verifier, in Python, that calls no code of the library
-# (tests/new/second/toy_check.py). Its mode --cheats takes forged proofs as files and checks
-# that it and the C++ verifier refuse each at the check named beforehand
-# (cheating-prover/expected.tsv). So each lie is refused by two verifiers, not one.
+# FlashProve has second verifiers, in Python, that call no code of the library
+# (tests/new/second/toy_check.py for the product run, links_check.py for the links run). Their
+# mode --cheats takes forged proofs as files and checks that they and the C++ verifier refuse
+# each at the check named beforehand (cheating-prover/expected.tsv). So each lie is refused by
+# two verifiers, not one.
 [[step]]
 id = "second-verifier"
-title = "The same forgeries, given to FlashProve's second verifier in Python"
+title = "The same forgeries, given to FlashProve's second verifiers in Python"
 command = """
 W=$(mktemp -d)
 "$FPAUDIT_REPO/bin-cheating-prover/toy" write "$W" || exit $?
-python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv" &&
+python3 -B tests/new/second/links_check.py docs/format "$W" links --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
 """
 expect.exit_code = 0
-expect.last_line = '^product: 2 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
+expect.last_line = '^links: 1 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
+expect.some_line = ['^product: 2 cheating provers. proofs, ALL REFUSED AS EXPECTED$']
 stop_if_exit = [9]

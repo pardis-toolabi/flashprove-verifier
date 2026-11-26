@@ -37,15 +37,16 @@ separate programs rather than a flag on the honest one.
 | cheat | the lie | verdict | the check that refused it |
 |---|---|---|---|
 | `seam-false-row` | in the `product` toy, commit one word to the Merkle tree, run the sumcheck over another (true) word | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
-| `links-seam` | the same lie in the first of a chain of linked products (the `segments` toy), the later links proved honestly from there | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `links-seam` | the same lie in the first of a chain of linked products (the `segments` toy): the tree holds a false product, the sumchecks run over the honest vectors | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
 | `last-round` | an honest proof whose last-round message is perturbed in the kernel of the linear form, so it passes the linear check but its re-encoding does not match the committed columns | REJECT | `BASE: the encoding of the masked message differs from the opened symbols at a listed position` |
 
 Both cheats keep the hash chain honest: they commit a word in which `a_5 * b_5 != c_5`, but run
 the sumcheck over the honest word, so the sumcheck closes. The lie surfaces only at the end of
 the proximity test, where the opened columns of the committed word are checked against the linear
-claim the sumcheck left behind. `links-seam` lies in the first link of a chain and proves the
-later links honestly from the changed vector, so it also shows that a lie early in a chain is
-carried to the one proximity test that ends the whole run. That BASE check is the one the
+claim the sumcheck left behind. `links-seam` lies in the first link of a chain: the tree holds
+the false product, and every sumcheck, also the later links', runs over the honest vectors. So it
+also shows that a lie early in a chain is carried to the one proximity test that ends the whole
+run. That BASE check is the one the
 repository's stored forgeries name (`examples/protocol-toy-false-files/`, the `SEAM_*` and
 `SEGMENTS_OTHER_CHAIN` files), reached now by a prover a reader can build and run, and confirmed
 against the C++ verifier, which no released test does.
@@ -91,28 +92,30 @@ marked block; a reader can diff the copies against the library to see that nothi
 
 ## Refused by two verifiers, not one
 
-FlashProve has a second verifier for the toy run, written in Python
-(`tests/new/second/toy_check.py`). It calls no code of the library `blocks/`: its formulas come
-from the format's text. Its mode `--cheats` takes forged proofs as files and checks that both
-verifiers refuse each one at the check named beforehand.
+FlashProve has second verifiers for the toy runs, written in Python
+(`tests/new/second/toy_check.py` for the product run, `links_check.py` for the links run). They
+call no code of the library `blocks/`: their formulas come from the format's text. Their mode
+`--cheats` takes forged proofs as files and checks that both verifiers refuse each one at the
+check named beforehand.
 
-The cheating prover writes its two `product` lies as such files, and the second verifier says:
+The cheating prover writes its three lies as such files, and the second verifiers say:
 
 | lie | named beforehand | the Python verifier | the C++ verifier |
 |---|---|---|---|
 | `seam-false-row` | D4 | `D4 (BASE: the linear check fails)` | `BASE: the masked message in the proof does not satisfy the linear claim` |
 | `last-round` | D5 | `D5 (BASE: a check at a position fails)` | `BASE: the encoding of the masked message differs from the opened symbols at a listed position` |
+| `links-seam` | D4 | `D4 (BASE: the linear check fails)` | `BASE: the masked message in the proof does not satisfy the linear claim` |
 
-Its last line is `product: 2 cheating provers' proofs, ALL REFUSED AS EXPECTED`.
+Their last lines are `product: 2 cheating provers' proofs, ALL REFUSED AS EXPECTED` and
+`links: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED`.
 
 So each lie is refused twice, by two programs that share no code, at the same check. For the
 `last-round` lie that matters most: the check that nothing had reached is now shown to refuse a
 false proof in both verifiers.
 
-Two limits. The second verifier reads only runs whose mask words are as long as the main words,
-so these two files are made at that size (39,984 and 39,600 bytes), not at the size of the table
-above. And `links-seam` is not given to it yet: the links run has its own second verifier
-(`links_check.py`).
+One limit. The second verifiers read only runs whose mask words are as long as the main words,
+and `links_check.py` only runs of three links. So the three files are made at those sizes
+(39,984, 39,600 and 61,760 bytes), not at the sizes of the first table. The lies are the same.
 
 ## What has not been reached yet, and why
 
