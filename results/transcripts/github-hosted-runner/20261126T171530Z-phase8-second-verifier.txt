@@ -1,0 +1,9 @@
+  seam-false-row      39984 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim
+  last-round          39600 bytes  REJECT: BASE: the encoding of the masked message differs from the opened symbols at a listed position
+  links-seam          61760 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim
+written: for the runs product and links, the parameters, the public file, and 3 forged proofs with the C++ verifier's verdicts
+last-round	expected beforehand: refused at D5	the second verifier: D5 (BASE: a check at a position fails)	the C++ verifier: BASE: the encoding of the masked message differs from the opened symbols at a listed position	as expected
+seam-false-row	expected beforehand: refused at D4	the second verifier: D4 (BASE: the linear check fails)	the C++ verifier: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+product: 2 cheating provers' proofs, ALL REFUSED AS EXPECTED
+links-seam	expected beforehand: refused at D4	the second verifier: D4 (BASE: the linear check fails)	the C++ verifier: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+links: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED

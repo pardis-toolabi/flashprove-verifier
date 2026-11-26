@@ -1,0 +1,5 @@
+the library's lookup fixture: padding inside a tree, a table laid twice
+  counts at the first copy:  0 keys' counts moved, 161872 bytes  ACCEPT
+  counts at the later copy: 28 keys' counts moved, 161936 bytes  ACCEPT
+  counts split over both  : 13 keys' counts moved, 160240 bytes  ACCEPT
+lookup with a repeated table row: 3 lawful ways of counting tried, 3 accepted; the proofs all differ
