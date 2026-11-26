@@ -45,7 +45,34 @@ using namespace cheating_prover;
 
 namespace {
 
-enum class Lie { NONE, KEY_CELL_OUTSIDE, LEAF_ONE_CELL };
+enum class Lie { NONE, KEY_CELL_OUTSIDE, KEY_FOLD_OTHER_TAIL, KEY_FOLD_HONEST_WRAPPER, LEAF_ONE_CELL };
+
+// Stands between the committer's routines and the honest holder of the first table, and hands
+// every call on. It can lie in one place: the row that the key's proof folds the table's rows
+// into. With `lie` set, that folded row comes back with another random tail than the fold of the
+// table's rows has. With `lie` unset it is honest; that run is the control, which shows that it
+// is the changed tail and not this wrapper that the checker refuses.
+// It does not offer fold_table(), so the committer always comes to fold().
+class FoldedRowBetween : public IndexHolder {
+ public:
+  FoldedRowBetween(IndexHolder &honest, bool lie) : honest_(honest), lie_(lie) {}
+  const IndexShape &shape() const override { return honest_.shape(); }
+  std::vector<u8> commitment() const override { return honest_.commitment(); }
+  std::vector<u8> name() const override { return honest_.name(); }
+  Digest configuration() const override { return honest_.configuration(); }
+  IndexRecord record() override { return honest_.record(); }
+  bool begin(u64 columns) override { return honest_.begin(columns); }
+  void fold(const E *gamma, std::vector<E> &message, std::vector<E> &tail, BlockSums *blocks) override {
+    honest_.fold(gamma, message, tail, blocks);
+    if (lie_) tail.at(0) = tail.at(0) + E::one();  // THE LIE: another random tail
+  }
+  void open(const PositionList &at, Writer &file, std::vector<F> &columns) override { honest_.open(at, file, columns); }
+  void forget() override { honest_.forget(); }
+
+ private:
+  IndexHolder &honest_;
+  bool lie_;
+};
 
 // A file and what its checker said of it.
 struct Judged {
@@ -99,7 +126,10 @@ bool make(const Configured &c, Lie lie, Made &made) {
   WfCpu ranges(x, wf_matrix_of(S), [matrix](u64 row, u64 column) { return matrix->at(row, column); });
   HeavyCpu products(S, M);
   Writer key_file;
-  if (!make_key(c, first, ranges, products, engine, coins, search, key_file)) return false;
+  FoldedRowBetween between(first, lie == Lie::KEY_FOLD_OTHER_TAIL);
+  const bool wrapped = lie == Lie::KEY_FOLD_OTHER_TAIL || lie == Lie::KEY_FOLD_HONEST_WRAPPER;
+  IndexHolder &table = wrapped ? static_cast<IndexHolder &>(between) : first;
+  if (!make_key(c, table, ranges, products, engine, coins, search, key_file)) return false;
   made.key.bytes = key_file.bytes();
   TestedTable key;
   {
@@ -109,7 +139,7 @@ bool make(const Configured &c, Lie lie, Made &made) {
     made.key.accepted = v != ProofVerdict::NO;
     made.key.words = made.key.accepted ? yes_word(v) : why;
   }
-  made.has_leaf = lie != Lie::KEY_CELL_OUTSIDE;  // a leaf file needs a key that was accepted
+  made.has_leaf = lie == Lie::NONE || lie == Lie::LEAF_ONE_CELL;  // a leaf file needs an honest key
   if (!made.has_leaf) return true;
 
   // ---- the leaf file: a further table of the same rows, tied to the first ----
@@ -132,7 +162,7 @@ bool make(const Configured &c, Lie lie, Made &made) {
 }
 
 void show(const char *name, const Judged &file) {
-  std::printf("  %-18s %6zu bytes  %s%s\n", name, file.bytes.size(), file.accepted ? "" : "NO: ", file.words.c_str());
+  std::printf("  %-20s %6zu bytes  %s%s\n", name, file.bytes.size(), file.accepted ? "" : "NO: ", file.words.c_str());
 }
 
 // Writes a file and, for a lie, the checker's words beside it (as toy.cpp does for its lies).
@@ -154,26 +184,30 @@ int main(int argc, char **argv) {
     std::printf("the toy instance's public files are not admitted: %s\n", c.refused().c_str());
     return 2;
   }
-  Made honest, lying_key, lying_leaf;
-  if (!make(c, Lie::NONE, honest) || !make(c, Lie::KEY_CELL_OUTSIDE, lying_key) || !make(c, Lie::LEAF_ONE_CELL, lying_leaf)) {
+  Made honest, lying_key, lying_leaf, wrapper, other_tail;
+  if (!make(c, Lie::NONE, honest) || !make(c, Lie::KEY_CELL_OUTSIDE, lying_key) || !make(c, Lie::LEAF_ONE_CELL, lying_leaf) ||
+      !make(c, Lie::KEY_FOLD_HONEST_WRAPPER, wrapper) || !make(c, Lie::KEY_FOLD_OTHER_TAIL, other_tail)) {
     std::printf("a file was not made\n");
     return 1;
   }
   std::printf("controls:\n");
   show("key, honest", honest.key);
   show("leaf, honest", honest.leaf);
+  show("key, honest wrapper", wrapper.key);
   std::printf("a lying committer:\n");
   show("key-cell-outside", lying_key.key);
+  show("key-fold-other-tail", other_tail.key);
   show("leaf-one-cell", lying_leaf.leaf);
-  const bool controls_ok = honest.key.accepted && honest.leaf.accepted && lying_leaf.key.accepted;
-  const int accepted = (lying_key.key.accepted ? 1 : 0) + (lying_leaf.leaf.accepted ? 1 : 0);
-  std::printf("key and leaf files: 2 lies tried, %d refused, %d accepted; honest controls %s\n", 2 - accepted, accepted,
+  const bool controls_ok = honest.key.accepted && honest.leaf.accepted && lying_leaf.key.accepted && wrapper.key.accepted;
+  const int accepted = (lying_key.key.accepted ? 1 : 0) + (other_tail.key.accepted ? 1 : 0) + (lying_leaf.leaf.accepted ? 1 : 0);
+  std::printf("key and leaf files: 3 lies tried, %d refused, %d accepted; honest controls %s\n", 3 - accepted, accepted,
               controls_ok ? "accepted" : "REFUSED");
   if (accepted > 0) return EXIT_FORGERY_ACCEPTED;
   if (writing) {
     const std::string folder = argv[2];
     if (!write(folder, "key", honest.key, false) || !write(folder, "entry", honest.leaf, false) ||
-        !write(folder, "key.cheat-key-cell-outside", lying_key.key, true) || !write(folder, "entry.cheat-leaf-one-cell", lying_leaf.leaf, true)) {
+        !write(folder, "key.cheat-key-cell-outside", lying_key.key, true) || !write(folder, "key.cheat-key-fold-other-tail", other_tail.key, true) ||
+        !write(folder, "entry.cheat-leaf-one-cell", lying_leaf.leaf, true)) {
       std::printf("could not write every file: the folder must exist and hold none of them yet\n");
       return 1;
     }
