@@ -98,7 +98,7 @@ id = "key-and-leaf-lies"
 title = "A key file and a leaf file from a lying committer are refused"
 command = '"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"'
 expect.exit_code = 0
-expect.last_line = '^key and leaf files: 3 lies tried, 3 refused, 0 accepted; honest controls accepted$'
+expect.last_line = '^key and leaf files: 4 lies tried, 4 refused, 0 accepted; honest controls accepted$'
 stop_if_exit = [9]
 
 # The repository stores honest and forged key and leaf files of the same toy instance
@@ -146,5 +146,5 @@ python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statemen
 python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
 """
 expect.exit_code = 0
-expect.last_line = '^3 false files, ALL REFUSED AS EXPECTED$'
+expect.last_line = '^4 false files, ALL REFUSED AS EXPECTED$'
 stop_if_exit = [9]

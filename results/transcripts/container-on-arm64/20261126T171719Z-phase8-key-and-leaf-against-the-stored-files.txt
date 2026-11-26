@@ -1,0 +1,5 @@
+key.file: the same bytes as the stored honest/key-and-entry/key.file
+entry.file: the same bytes as the stored honest/key-and-entry/entry.file
+entry.cheat-leaf-one-cell.file: the same bytes as the stored false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+key.cheat-key-fold-other-tail.file: the same bytes as the stored false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file
+key.cheat-key-cell-outside.file: other bytes than the stored false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file

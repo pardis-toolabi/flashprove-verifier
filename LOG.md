@@ -5344,3 +5344,85 @@ python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/
 | wall time | 28.0 s |
 | full output | [results/transcripts/container-on-arm64/20261126T171247Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/container-on-arm64/20261126T171247Z-phase8-key-and-leaf-second-verifier.txt) |
 
+
+### Phase 8 · The Python verifiers refuse the lying key file and leaf file too — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/honest" "$W/false"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_files.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_files.bin" "$W/honest" | tail -1
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W/false" > /dev/null || exit $?
+python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statement" "$W/false/entry.cheat-leaf-one-cell.first-table" || exit 1
+python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T17:16:25+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `4 false files, ALL REFUSED AS EXPECTED` |
+| wall time | 29.3 s |
+| full output | [results/transcripts/container-on-arm64/20261126T171625Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/container-on-arm64/20261126T171625Z-phase8-key-and-leaf-second-verifier.txt) |
+
+
+### Phase 8 · A key file and a leaf file from a lying committer are refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T17:17:17+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `key and leaf files: 4 lies tried, 4 refused, 0 accepted; honest controls accepted` |
+| wall time | 2.5 s |
+| full output | [results/transcripts/container-on-arm64/20261126T171717Z-phase8-key-and-leaf-lies.txt](results/transcripts/container-on-arm64/20261126T171717Z-phase8-key-and-leaf-lies.txt) |
+
+
+### Phase 8 · Our key and leaf files, byte for byte against the stored ones — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare key.file honest/key-and-entry/key.file
+compare entry.file honest/key-and-entry/entry.file
+compare entry.cheat-leaf-one-cell.file false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+compare key.cheat-key-fold-other-tail.file false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file
+compare key.cheat-key-cell-outside.file false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T17:17:19+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `key.cheat-key-cell-outside.file: other bytes than the stored false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file` |
+| wall time | 2.5 s |
+| full output | [results/transcripts/container-on-arm64/20261126T171719Z-phase8-key-and-leaf-against-the-stored-files.txt](results/transcripts/container-on-arm64/20261126T171719Z-phase8-key-and-leaf-against-the-stored-files.txt) |
+
+
+### Phase 8 · The Python verifiers refuse the lying key file and leaf file too — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/honest" "$W/false"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_files.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_files.bin" "$W/honest" | tail -1
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W/false" > /dev/null || exit $?
+python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statement" "$W/false/entry.cheat-leaf-one-cell.first-table" || exit 1
+python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T17:17:22+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `4 false files, ALL REFUSED AS EXPECTED` |
+| wall time | 29.2 s |
+| full output | [results/transcripts/container-on-arm64/20261126T171722Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/container-on-arm64/20261126T171722Z-phase8-key-and-leaf-second-verifier.txt) |
+

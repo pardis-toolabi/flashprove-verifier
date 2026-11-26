@@ -219,21 +219,24 @@ A lying committer hands them different copies:
 |---|---|---|---|
 | `key-cell-outside` | one cell of the committed matrix is 4, just outside its range of -4 to 3; the range proof runs over the honest matrix | NO | `BASE: the masked message in the proof does not satisfy the linear claim` |
 | `key-fold-other-tail` | the row into which the key's proof folds the table's rows is sent with another random tail than that fold has | NO | the same |
+| `key-other-combination` | the vector `W` that the key's proof sends as the combination of the claims' vectors is not that combination | NO | the same |
 | `leaf-one-cell` | the leaf table's copy of the matrix differs from the first table in one cell | NO | the same |
 
 The honest key file and leaf file are accepted.
 
-The first and the last lie hand the tool's two users of the matrix different copies. The middle
-one lies inside a step of the key's proof. The committer gets the folded row from the holder of
-the table through an interface, so a thin wrapper stands in between, hands every call on, and
-changes the first entry of that row's random tail. The wrapper also runs once without the lie:
-that key is accepted, so it is the changed tail and not the wrapper that is refused.
+The first and the last lie hand the tool's two users of the matrix different copies. The two in
+the middle lie inside a step of the key's proof. The library asks the committer for the folded
+row and for the combination through interfaces, so a thin wrapper stands in between, hands every
+call on, and raises the first entry of what comes back by one. Each wrapper also runs once
+without the lie: those keys are accepted, so it is the changed value and not the wrapper that is
+refused.
 
 FlashProve's second verifiers for key files and leaf files, in Python
-(`tests/new/second/key_check.py` and `entry_check.py`), refuse all three files too, and say in
-which test: the key with a cell outside its range at `D4` in the test on the key's own rows, the
-key with another tail at `D4` in the test on the folded row, the lying leaf at `D4` in the link's
-test. Their last line is `3 false files, ALL REFUSED AS EXPECTED`.
+(`tests/new/second/key_check.py` and `entry_check.py`), refuse all four files too, and say in
+which test: the key with a cell outside its range and the key with a false combination at `D4`
+in the test on the key's own rows, the key with another tail at `D4` in the test on the folded
+row, the lying leaf at `D4` in the link's test. Their last line is
+`4 false files, ALL REFUSED AS EXPECTED`.
 
 ### Two stored forgeries, made anew
 
@@ -283,7 +286,7 @@ matrix it is given, so each needs that step written again with the lie in it.
 - **Toy size, synthetic data, CPU.** The `product` run has no model, no key file, no stored
   table. A forgery of `cp_verify` on the real format (Phase 8 at the small model, needing a GPU)
   is a separate, larger task.
-- **Eight lies and one honest test so far,** reaching two different checks. More, reaching more
+- **Nine lies and one honest test so far,** reaching two different checks. More, reaching more
   of the 785 checks Phase 4 found unreached, are the point of the phase.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader
