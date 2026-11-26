@@ -3872,3 +3872,35 @@ git status --porcelain | wc -l
 | wall time | 0.1 s |
 | full output | [results/transcripts/container-on-arm64/20261126T154207Z-phase8-toy-cheats.txt](results/transcripts/container-on-arm64/20261126T154207Z-phase8-toy-cheats.txt) |
 
+
+### Phase 8 · The honest prover aborts rather than assert a false statement — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" can-the-honest-prover-lie
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T15:52:48+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `  (its sumcheck is sum-binding: blocks/iop/psc.h. So a cheating prover must deviate.)` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64/20261126T155248Z-phase8-honest-prover-cannot-lie.txt](results/transcripts/container-on-arm64/20261126T155248Z-phase8-honest-prover-cannot-lie.txt) |
+
+
+### Phase 8 · Each toy forgery, given to the C++ verifier — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" all
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T15:52:48+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `cheating prover: 2 lies tried, 2 refused, 0 accepted; honest control accepted` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/container-on-arm64/20261126T155248Z-phase8-toy-cheats.txt](results/transcripts/container-on-arm64/20261126T155248Z-phase8-toy-cheats.txt) |
+

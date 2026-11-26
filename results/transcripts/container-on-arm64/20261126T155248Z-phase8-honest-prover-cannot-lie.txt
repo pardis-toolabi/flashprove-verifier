@@ -1,0 +1,2 @@
+  the honest prover, told to assert a false statement, aborted on signal 6
+  (its sumcheck is sum-binding: blocks/iop/psc.h. So a cheating prover must deviate.)

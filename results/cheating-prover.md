@@ -36,14 +36,18 @@ separate programs rather than a flag on the honest one.
 
 | cheat | the lie | verdict | the check that refused it |
 |---|---|---|---|
-| `seam-false-row` | commit one word to the Merkle tree, run the sumcheck over another (true) word | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `seam-false-row` | in the `product` toy, commit one word to the Merkle tree, run the sumcheck over another (true) word | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `links-seam` | the same lie in the first of a chain of linked products (the `segments` toy), the later links proved honestly from there | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
 
-`seam-false-row` keeps the hash chain honest: it commits a word in which `a_5 * b_5 != c_5`, but
-runs the sumcheck over the honest word, so the sumcheck closes. The lie surfaces only at the end
-of the proximity test, where the opened columns of the committed word are checked against the
-linear claim the sumcheck left behind. That is the same check the repository's stored forgeries
-name (`examples/protocol-toy-false-files/`, the `SEAM_*` files), reached now by a prover a reader
-can build and run, and confirmed against the C++ verifier, which no released test does.
+Both cheats keep the hash chain honest: they commit a word in which `a_5 * b_5 != c_5`, but run
+the sumcheck over the honest word, so the sumcheck closes. The lie surfaces only at the end of
+the proximity test, where the opened columns of the committed word are checked against the linear
+claim the sumcheck left behind. `links-seam` lies in the first link of a chain and proves the
+later links honestly from the changed vector, so it also shows that a lie early in a chain is
+carried to the one proximity test that ends the whole run. That BASE check is the one the
+repository's stored forgeries name (`examples/protocol-toy-false-files/`, the `SEAM_*` and
+`SEGMENTS_OTHER_CHAIN` files), reached now by a prover a reader can build and run, and confirmed
+against the C++ verifier, which no released test does.
 
 This refusal site is one of the 901 in the [Phase 4 map](coverage.md): `BASE` in the proximity
 test. A byte-flip sweep (Phase 4) never reaches a `BASE` *linear-claim* refusal, because a flipped
@@ -67,8 +71,8 @@ byte breaks a hash first. A cheating prover reaches it on the first try.
 - **Toy size, synthetic data, CPU.** The `product` run has no model, no key file, no stored
   table. A forgery of `cp_verify` on the real format (Phase 8 at the small model, needing a GPU)
   is a separate, larger task.
-- **One lie so far.** More lies, reaching more of the 785 checks Phase 4 found unreached, are
-  the point of the phase; this is the first.
+- **Two lies so far.** More lies, reaching more of the 785 checks Phase 4 found unreached, are
+  the point of the phase; these are the first two, and both land at the same BASE check.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader
   can rebuild.

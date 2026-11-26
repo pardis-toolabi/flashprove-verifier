@@ -10,10 +10,9 @@ log every command, and if something false is ever accepted, stop and report it p
 
 No rented machine is needed for these.
 
-- [ ] **Add the `links-seam` lie** to `cheating-prover/toy.cpp`. It was tried by hand: a false
-      product in the first of two links gives a 54,072-byte proof, and the verifier refuses it at
-      `BASE: the masked message in the proof does not satisfy the linear claim`. It is not in the
-      repository yet.
+- [x] **Add the `links-seam` lie** to `cheating-prover/toy.cpp`: a false product in the first of
+      two links gives a 54,072-byte proof, refused at `BASE: the masked message in the proof does
+      not satisfy the linear claim`.
 - [ ] **Give every forgery to the second verifier too.** FlashProve has a second verifier in
       Python (`tests/new/second/toy_check.py`). It reads the files that `blocks/toy/handover.cpp`
       writes, so the cheating prover must write that form. Then each lie is refused by two

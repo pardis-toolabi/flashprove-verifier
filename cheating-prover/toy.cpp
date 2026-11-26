@@ -23,6 +23,7 @@
 
 #include "engine/engine_cpu.h"
 #include "toy/product.h"
+#include "toy/segments.h"
 #include "toy/toy_coins.h"
 
 using namespace blk;
@@ -131,13 +132,93 @@ std::vector<u8> seam_false_row(const ToyRun &run) {
   return proof.bytes();
 }
 
-// Prints a verdict line and returns true if the proof was accepted.
+// Prints one verdict line and returns whether the proof was accepted.
+bool show(const char *name, const std::vector<u8> &proof, bool ok, const char *why) {
+  std::printf("  %-18s %6zu bytes  %s%s%s\n", name, proof.size(), ok ? "ACCEPT" : "REJECT",
+              ok ? "" : ": ", ok ? "" : why);
+  return ok;
+}
+
 bool report(const ToyRun &run, const char *name, const std::vector<u8> &proof) {
   const char *why = nullptr;
   const bool ok = toy_verify(run, proof.data(), proof.size(), &why);
-  std::printf("  %-16s %6zu bytes  %s%s%s\n", name, proof.size(), ok ? "ACCEPT" : "REJECT",
-              ok ? "" : ": ", ok ? "" : why);
-  return ok;
+  return show(name, proof, ok, why);
+}
+
+// ---- the links toy: the same lie through a chain of linked products ----
+
+// The links run matching small_run(): two linked products, x_{l+1} = x_l * b_l.
+SegmentsRun small_links() {
+  Setting set = setting_goldilocks();
+  set.hash_block_bytes = HASH_BLOCK_BYTES;
+  set.target = 32;
+  set.set_work(ErrorKind::QUERY, Scope::REQUEST, 8);
+  return segments_size(set, 2, 10, 13, 9, {StageChoice{1, 1, 12, 10}, StageChoice{0, 0, 12, 12}});
+}
+
+// The cheat `links-seam`: segments_prove (blocks/toy/segments.h) with the first link's product
+// word made false in the Merkle tree, while the sumcheck runs over the true product. As in
+// seam-false-row, the hash chain is honest and the sumcheck closes; only the committed word lies.
+std::vector<u8> links_seam(const SegmentsRun &run) {
+  EngineCpu engine;
+  ToyCoins witness(WITNESS_KEY);
+  Writer proof;
+  const unsigned vars = run.vars();
+  const size_t len = size_t(1) << vars;
+  std::vector<F> x(len);
+  std::vector<std::vector<F>> b(run.links(), x);
+  witness.fill(x.data(), x.size());
+  for (std::vector<F> &v : b) witness.fill(v.data(), v.size());
+
+  ToyCoins coins(WITNESS_KEY);
+  Binder binder(SEGMENTS_LABEL, run.plan);
+  const SegmentsPublic in = segments_bind(binder, run);
+  ProverRounds ch(binder, random_digest(coins), proof,
+                  [&engine](const ChainPrefix &p, unsigned bits) { return engine.search_nonce(p, bits); });
+  ProverContext pr(in.codes, ch, engine, coins);
+  ReqProver frame(pr, in.req);
+  const ReqShape &req = ch.get(in.req);
+  const size_t ell = pr.st.codes().base[req.code].ell;
+  const Summand<E> summand = toy_summand();
+  std::vector<F> chained = x;
+  for (size_t l = 0; l < req.link.size(); l++) {
+    std::vector<F> c(len);
+    for (size_t i = 0; i < len; i++) c[i] = chained[i] * b[l][i];
+    Table own(1, l == 0 ? 2 : 1, ell), product(1, 1, ell);
+    for (size_t i = 0; i < len; i++) {
+      if (l == 0) own.set(0, i, E::from(chained[i]));
+      own.set(l == 0 ? 1 : 0, i, E::from(b[l][i]));
+      product.set(0, i, E::from(c[i]));
+    }
+    if (l == 0) product.set(0, FALSE_PLACE, product.at(0, FALSE_PLACE) + E::one());  // the lie, in link 0's committed product
+    const std::vector<OracleId> ids = frame.first({engine.put(own), engine.put(product)});
+    const SegmentPlaces at = segments_places(frame, ids);
+    std::vector<E> zeta(vars);
+    {
+      AlgebraicDraw from = ch.close_algebraic(R_ZERO);
+      for (E &z : zeta) z = from.draw();
+    }
+    SumClaim<E> claim = toy_claim(zeta);
+    std::vector<std::vector<E>> maps(3, std::vector<E>(len));
+    for (size_t i = 0; i < len; i++) maps[0][i] = E::from(chained[i]), maps[1][i] = E::from(b[l][i]), maps[2][i] = E::from(c[i]);
+    SumcheckCpu<E> inner(summand, claim.vars, std::move(maps));
+    std::vector<MaskSlot> fresh = pr.st.masks(ids[0]).take(psc_masks(claim, summand));
+    PscOutput<E> out = psc_prove<E>(ch, std::move(claim), summand, inner, std::move(fresh),
+                                    [&pr](u32 oracle, u32 index) { return pr.behind[oracle].mask.entry(index); });
+    segments_rows(pr.st, frame.group(), at, std::move(out));
+    frame.close();
+    chained = std::move(c);
+  }
+  frame.finish();
+  ch.finish();
+  pr.st.require_all_tested();
+  return proof.bytes();
+}
+
+bool report_links(const SegmentsRun &run, const char *name, const std::vector<u8> &proof) {
+  const char *why = nullptr;
+  const bool ok = segments_verify_file(run.text, proof.data(), proof.size(), &why);
+  return show(name, proof, ok, why);
 }
 
 // Shows that the honest prover will not assert a false statement: it aborts at its own
@@ -180,16 +261,28 @@ int main(int argc, char **argv) {
     return report(run, "honest", honest_prove(run, honest_witness(run))) ? 0 : 1;
   }
   if (mode == "seam-false-row") {
-    const bool ok = report(run, "seam-false-row", seam_false_row(run));
-    return ok ? EXIT_FORGERY_ACCEPTED : 0;
+    return report(run, "seam-false-row", seam_false_row(run)) ? EXIT_FORGERY_ACCEPTED : 0;
+  }
+  if (mode == "links-seam") {
+    const SegmentsRun links = small_links();
+    if (links.plan->refused()) {
+      std::printf("bad parameters: %s\n", links.plan->why_not().c_str());
+      return 2;
+    }
+    return report_links(links, "links-seam", links_seam(links)) ? EXIT_FORGERY_ACCEPTED : 0;
   }
   if (mode == "all") {
+    const SegmentsRun links = small_links();
+    if (links.plan->refused()) {
+      std::printf("bad parameters: %s\n", links.plan->why_not().c_str());
+      return 2;
+    }
     std::printf("control:\n");
-    const bool honest_ok = report(run, "honest", honest_prove(run, honest_witness(run)));
+    const bool honest_ok = report(run, "honest (product)", honest_prove(run, honest_witness(run)));
     std::printf("cheating prover:\n");
     int accepted = 0, tried = 0;
-    tried++;
-    accepted += report(run, "seam-false-row", seam_false_row(run)) ? 1 : 0;
+    tried++, accepted += report(run, "seam-false-row", seam_false_row(run)) ? 1 : 0;
+    tried++, accepted += report_links(links, "links-seam", links_seam(links)) ? 1 : 0;
     std::printf("cheating prover: %d %s tried, %d refused, %d accepted; honest control %s\n", tried,
                 tried == 1 ? "lie" : "lies", tried - accepted, accepted, honest_ok ? "accepted" : "REFUSED");
     if (accepted > 0) return EXIT_FORGERY_ACCEPTED;
