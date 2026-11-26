@@ -28,42 +28,14 @@
 #include "toy/segments.h"
 #include "toy/toy_coins.h"
 
+#include "common.h"
+
 using namespace blk;
+using namespace cheating_prover;
 
 namespace {
 
-constexpr int EXIT_FORGERY_ACCEPTED = 9;
-constexpr u64 WITNESS_KEY = 20;          // fixes the witness and the randomness, so a run repeats
-constexpr size_t FALSE_PLACE = 5;        // which product a_i*b_i = c_i a cheat makes false
-
-// The toy run used throughout: small enough to finish in under a second, a 32-bit target so a
-// run is short. No check is weakened; the size only sets how many bits a forger would need to
-// guess, which no honest or cheating path here relies on.
-ToyRun small_run() {
-  Setting set = setting_goldilocks();
-  set.hash_block_bytes = HASH_BLOCK_BYTES;
-  set.target = 32;
-  set.set_work(ErrorKind::QUERY, Scope::REQUEST, 8);
-  return toy_size(set, 10, 13, 9, {StageChoice{1, 1, 12, 10}, StageChoice{0, 0, 12, 12}});
-}
-
-// The same run with mask words as long as main words. FlashProve's second verifier, in Python,
-// reads only runs of that shape, so the forgeries written for it are made at this size.
-ToyRun run_for_the_second_verifier() {
-  Setting set = setting_goldilocks();
-  set.hash_block_bytes = HASH_BLOCK_BYTES;
-  set.target = 32;
-  set.set_work(ErrorKind::QUERY, Scope::REQUEST, 8);
-  return toy_size(set, 10, 13, 13, {StageChoice{1, 1, 12, 12}, StageChoice{0, 0, 12, 12}});
-}
-
-// The honest witness: three rows a, b, c with c = a * b, from a fixed key.
-Table honest_witness(const ToyRun &run) {
-  Table abc(1, 3, run.shape.codes.base[0].ell);
-  ToyCoins(WITNESS_KEY).fill(abc.a.data(), 2 * abc.len);
-  for (size_t i = 0; i < abc.len; i++) abc.set(2, i, abc.at(0, i) * abc.at(1, i));
-  return abc;
-}
+constexpr size_t FALSE_PLACE = 5;  // which product a_i*b_i = c_i a cheat makes false
 
 // The honest prover (a copy of toy_prove, blocks/toy/product.h), kept here so the cheating
 // variant below can sit beside it and differ in one line.
@@ -142,14 +114,6 @@ std::vector<u8> seam_false_row(const ToyRun &run) {
   ch.finish();
   pr.st.require_all_tested();
   return proof.bytes();
-}
-
-// Writes bytes to a new file. Returns false if it could not, so a caller can stop.
-bool write_file(const std::string &path, const void *bytes, size_t size) {
-  std::FILE *file = std::fopen(path.c_str(), "wbx");  // x: never overwrite
-  if (!file) return false;
-  const bool whole = std::fwrite(bytes, 1, size, file) == size;
-  return std::fclose(file) == 0 && whole;
 }
 
 // Prints one verdict line and returns whether the proof was accepted.
@@ -384,14 +348,6 @@ SegmentsRun links_for_the_second_verifier() {
   return segments_size(set, 3, 10, 13, 13, {StageChoice{1, 1, 12, 12}, StageChoice{0, 0, 12, 12}});
 }
 
-// Writes one forged proof and, beside it, the C++ verifier's verdict on it.
-bool write_lie(const std::string &stem, const char *name, const std::vector<u8> &proof, bool accepted, const char *why) {
-  show(name, proof, accepted, why);
-  const std::string words = accepted ? "ACCEPTED" : why;
-  return write_file(stem + ".cheat-" + name + ".proof", proof.data(), proof.size()) &&
-         write_file(stem + ".cheat-" + name + ".txt", words.data(), words.size());
-}
-
 // Writes the forgeries as files for FlashProve's second verifiers, which are written in Python
 // and take proofs from files (tests/new/second/toy_check.py and links_check.py, mode --cheats).
 // For each run: its parameters, its public file, each forged proof, and the C++ verifier's verdict.
@@ -406,15 +362,12 @@ int write_for_the_second_verifiers(const std::string &folder) {
   bool written = true;
   {
     const std::string stem = folder + "/product";
-    Binder binder(TOY_LABEL, product.plan);
-    (void)toy_bind(binder, product.shape, product.stages);
-    written = written && write_file(stem + ".parameters", binder.parameter_bytes().data(), binder.parameter_bytes().size()) &&
-              write_file(stem + ".configuration", product.shape.text.data(), product.shape.text.size());
+    written = write_run(stem, product) && written;
     const std::pair<const char *, std::vector<u8>> lies[] = {{"seam-false-row", seam_false_row(product)}, {"last-round", last_round(product)}};
     for (const auto &[name, proof] : lies) {
       const char *why = nullptr;
       const bool ok = toy_verify(product, proof.data(), proof.size(), &why);
-      accepted += ok ? 1 : 0;
+      accepted += show(name, proof, ok, why) ? 1 : 0;
       written = write_lie(stem, name, proof, ok, why) && written;
     }
   }
@@ -427,7 +380,7 @@ int write_for_the_second_verifiers(const std::string &folder) {
     const std::vector<u8> proof = links_seam(links);
     const char *why = nullptr;
     const bool ok = segments_verify_file(links.text, proof.data(), proof.size(), &why);
-    accepted += ok ? 1 : 0;
+    accepted += show("links-seam", proof, ok, why) ? 1 : 0;
     written = write_lie(stem, "links-seam", proof, ok, why) && written;
   }
   if (accepted > 0) return EXIT_FORGERY_ACCEPTED;
