@@ -41,6 +41,7 @@ by itself on anything smaller.
 |---|---|
 | [`LOG.md`](LOG.md) | Every command that was run: date, machine, exit code, last line, wall time. Generated. |
 | [`LABEL.md`](LABEL.md) | One page: what is proved in Lean, tested, trusted, and not covered. |
+| [`TODO.md`](TODO.md) | What is left to do, in the order it is worth doing. |
 | [`results/`](results/) | One report per phase, the journal the log is made from, full outputs, and the tables. |
 | [`plans/`](plans/) | Each phase as a list of commands with what the docs say they must print. |
 | [`fpaudit/`](fpaudit/) | The small Python runner that executes a plan and writes the journal. |
