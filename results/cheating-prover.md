@@ -89,6 +89,31 @@ Reaching it needs a message sent from inside `base_prove`, so the cheating prove
 `base_prove` and `iopp_prove` (`blocks/iop/base_case.h`, `blocks/iop/iopp.h`) and changes one
 marked block; a reader can diff the copies against the library to see that nothing else differs.
 
+## Refused by two verifiers, not one
+
+FlashProve has a second verifier for the toy run, written in Python
+(`tests/new/second/toy_check.py`). It calls no code of the library `blocks/`: its formulas come
+from the format's text. Its mode `--cheats` takes forged proofs as files and checks that both
+verifiers refuse each one at the check named beforehand.
+
+The cheating prover writes its two `product` lies as such files, and the second verifier says:
+
+| lie | named beforehand | the Python verifier | the C++ verifier |
+|---|---|---|---|
+| `seam-false-row` | D4 | `D4 (BASE: the linear check fails)` | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `last-round` | D5 | `D5 (BASE: a check at a position fails)` | `BASE: the encoding of the masked message differs from the opened symbols at a listed position` |
+
+Its last line is `product: 2 cheating provers' proofs, ALL REFUSED AS EXPECTED`.
+
+So each lie is refused twice, by two programs that share no code, at the same check. For the
+`last-round` lie that matters most: the check that nothing had reached is now shown to refuse a
+false proof in both verifiers.
+
+Two limits. The second verifier reads only runs whose mask words are as long as the main words,
+so these two files are made at that size (39,984 and 39,600 bytes), not at the size of the table
+above. And `links-seam` is not given to it yet: the links run has its own second verifier
+(`links_check.py`).
+
 ## What has not been reached yet, and why
 
 Of the six checks `SUITE.md` names, the last-round re-encoding check is now reached (above).
