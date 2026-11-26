@@ -1,0 +1,41 @@
+name: Phase 8 on real hardware
+
+# A cheating prover anyone can run (cheating-prover/toy.cpp), at toy size on a
+# CPU. Builds it in the Machine A container against the cloned FlashProve
+# library, then runs Phase 8: each forged toy proof is given to the C++
+# verifier, which must refuse it. A forgery that is accepted exits non-zero.
+#
+# The journal, log and full outputs are kept as a download and committed by hand.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      FPAUDIT_MACHINE: github-hosted-runner
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Clone and pin FlashProve
+        run: machine/container.sh python3 -m fpaudit run plans/phase0.toml
+
+      - name: Build the cheating prover
+        run: machine/build-cheating-prover.sh
+
+      - name: Run Phase 8
+        run: machine/container.sh python3 -m fpaudit run plans/phase8-toy.toml
+
+      - name: Keep the journal, the log and the full outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phase8-results
+          path: |
+            LOG.md
+            results/
