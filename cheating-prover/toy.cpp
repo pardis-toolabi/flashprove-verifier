@@ -221,6 +221,137 @@ bool report_links(const SegmentsRun &run, const char *name, const std::vector<u8
   return show(name, proof, ok, why);
 }
 
+// ---- the lie aimed at the last-round re-encoding check ----
+//
+// The two seam cheats fail the linear check (blocks/iop/base_case.h:225). One line below it, the
+// re-encoding check (base_case.h:243) ties the sent masked message to the committed columns.
+// Phase 4 found that check reached by nothing. This lie reaches it: an otherwise honest proof
+// whose sent main row carries a perturbation d with inner(single_rows_main_form, d) = 0. The
+// linear check still holds (d is in the form's kernel), but the re-encoded message no longer
+// matches the opened columns, so the re-encoding check refuses it.
+//
+// The lie lives inside the proximity test, so base_prove and iopp_prove (blocks/iop/base_case.h,
+// blocks/iop/iopp.h) are copied here unchanged but for the one marked block. They are copied,
+// not called, because iopp_prove calls base_prove directly and gives no way to replace it; a
+// reader should diff these two functions against the library to see that only the marked block
+// differs.
+
+void base_prove_last_round_lie(ProverContext &P, const SingleRows &S, const SingleRowsWitness &W, BaseMask mask, unsigned leaf_class) {
+  const Code &code = P.st.codes().base[S.code];
+  if (!mask.sent()) mask.sent_as(send_oracles(P, {base_mask_draft(S.code, S.mask_code, S.masks, leaf_class, mask)})[0]);
+  const OracleId star = mask.id();
+  base_shape_check(P.st, S, star);
+  P.st.spend_as_mask(star);
+  std::vector<std::vector<E>> m_star(S.rows()), r_star(S.rows()), m(S.rows()), r(S.rows());
+  base_fetch_main_row(P, star, m_star[0], r_star[0]);
+  m[0] = table_row(P.engine.get(W.main), 0), r[0] = table_row(W.main_tail, 0);
+  for (unsigned j = 0; j < S.masks; j++) {
+    m_star[1 + j] = table_row(P.behind[star].mask, j), r_star[1 + j] = table_row(P.behind[star].mask_tail, j);
+    m[1 + j] = W.mask[j], r[1 + j] = W.mask_tail[j];
+  }
+  const std::vector<E> c = single_rows_main_form(S, code.ell);
+  E target_star = inner(c, m_star[0]);
+  for (unsigned j = 0; j < S.masks; j++) target_star += inner(S.d[j], m_star[1 + j]);
+  P.ch.send(target_star);
+  const E lambda = P.ch.close_algebraic(R_BASE_LAMBDA).draw();
+  P.ch.require_group(group_as_run(P.st.codes(), S.code, S.mask_code, S.masks != 0, 0, 0, 1));
+  for (unsigned j = 0; j < S.rows(); j++) {
+    for (size_t i = 0; i < m[j].size(); i++) m[j][i] = m_star[j][i] + lambda * m[j][i];
+    for (size_t i = 0; i < r[j].size(); i++) r[j][i] = r_star[j][i] + lambda * r[j][i];
+  }
+
+  // --- the lie: add d, two entries in the kernel of the linear form c, to the sent main row ---
+  // inner(c, d) = c[i1]*c[i2] - c[i2]*c[i1] = 0, so the linear check at base_case.h:225 still
+  // holds; the re-encoding at base_case.h:243 does not.
+  size_t i1 = c.size(), i2 = c.size();
+  for (size_t i = 0; i < c.size() && i2 == c.size(); i++)
+    if (!(c[i] == E::zero())) (i1 == c.size() ? i1 : i2) = i;
+  BLK_REQUIRE(i2 < c.size(), "the linear form has fewer than two nonzero entries: no kernel step of this kind");
+  m[0][i1] = m[0][i1] + c[i2];
+  m[0][i2] = m[0][i2] - c[i1];
+  // --- end of the lie ---
+
+  for (const std::vector<E> &row : m)
+    for (const E &x : row) P.ch.send(x);
+  for (const std::vector<E> &row : r)
+    for (const E &x : row) P.ch.send(x);
+  const PositionList at = P.ch.close_positions(R_BASE).positions(code.log_n);
+  P.ch.require_codes(group_as_run(P.st.codes(), S.code, S.mask_code, S.masks != 0, 0, 0, 1));
+  std::vector<OracleId> ids = single_rows_oracles(S);
+  ids.push_back(star);
+  Opened opened;
+  open_oracles(P, ids, at, opened);
+}
+
+void iopp_prove_last_round_lie(ProverContext &P, GroupId g, const std::vector<IoppStage> &st, const IoppChoice &choice, FoldMask first_mask) {
+  const unsigned answers = P.ch.plan()->set.samples;
+  const char *fault = iopp_fault(P.st.codes(), st, answers);
+  BLK_REQUIRE(!fault, fault ? fault : "");
+  GroupLayout L;
+  GroupRow row = bat_prove(P, g, &L);
+  iopp_first_stage_check(P.st, g, L, st[0]);
+  FoldMask fold_mask = std::move(first_mask);
+  BaseMask base_mask;
+  OracleId last = NONE_ID;
+  TableId coefficients = NO_ID;
+  for (size_t i = 0; i + 1 < st.size(); i++) {
+    FoldShape F = iopp_fold_shape(st[i], L);
+    F.keep_folded_coefficients = true;
+    F.folded_coefficients_alone = i + 2 < st.size();
+    if (!fold_mask.sent()) fold_mask = fold_mask_make(F, P);
+    SingleRows rows;
+    SingleRowsWitness W;
+    fold_prove(P, F, row, std::move(fold_mask), rows, W);
+    fold_mask = FoldMask();
+    if (coefficients != NO_ID) P.engine.drop(coefficients);
+    coefficients = fold_kept_coefficients(rows.c);
+    const IoppStage &next = st[i + 1];
+    const bool to_last = i + 2 == st.size();
+    const std::string name = "stage " + std::to_string(i + 2);
+    const GroupId to = P.st.new_group(name, next.code, next.mask_code);
+    std::vector<OracleDraft> with;
+    if (choice.masks_ride && !to_last) {
+      const FoldShape N = iopp_fold_shape(next, GroupLayout());
+      fold_mask = fold_mask_make(N, P);
+      with.push_back(fold_mask_draft(P.st.codes(), N, fold_mask));
+    }
+    if (to_last) base_mask = base_mask_make(P.st.codes(), next.code, next.mask_code, 1, P.engine, P.coins);
+    if (choice.masks_ride && to_last) with.push_back(base_mask_draft(next.code, next.mask_code, 1, 0, base_mask));
+    const Switched s = cs_prove(P, rows, W, switch_target_stage(name, next.code, next.mask_code, next.k, next.h, answers), to,
+                                std::move(with), row, L);
+    if (choice.masks_ride) to_last ? base_mask.sent_as(s.with[0]) : fold_mask.sent_as(s.with[0]);
+    P.engine.drop(W.main);
+    if (i > 0) release_oracles(P, single_rows_oracles(rows));
+    last = s.g;
+  }
+  const SingleRows rows = iopp_last_rows(st.back(), L, row);
+  if (coefficients != NO_ID) P.engine.drop(coefficients);
+  SingleRowsWitness W;
+  W.main = P.engine.fold_end(P.engine.fold_begin(fold_parts(P, rows.layout), 0, Form()), W.main_tail);
+  W.mask.push_back(table_row(P.behind[last].mask, 0));
+  W.mask_tail.push_back(table_row(P.behind[last].mask_tail, 0));
+  base_prove_last_round_lie(P, rows, W, std::move(base_mask), 0);  // the only change from iopp_prove
+  P.engine.drop(W.main);
+}
+
+// An honest product proof whose last-round message carries the kernel perturbation above.
+std::vector<u8> last_round(const ToyRun &run) {
+  EngineCpu engine;
+  ToyCoins coins(WITNESS_KEY);
+  Writer proof;
+  Binder binder(TOY_LABEL, run.plan);
+  const ToyPublic in = toy_bind(binder, run.shape, run.stages);
+  ProverRounds ch(binder, random_digest(coins), proof,
+                  [&engine](const ChainPrefix &p, unsigned bits) { return engine.search_nonce(p, bits); });
+  ProverContext pr(in.codes, ch, engine, coins);
+  FoldMask mask;
+  const GroupId g = toy_prove_preamble(pr, in, honest_witness(run), mask);  // honest witness and preamble
+  iopp_prove_last_round_lie(pr, g, pr.ch.get(in.stages), pr.ch.get(in.choice), std::move(mask));
+  ch.finish();
+  pr.st.require_all_tested();
+  return proof.bytes();
+}
+
 // Shows that the honest prover will not assert a false statement: it aborts at its own
 // sumcheck self-check. Run in a child process, because that abort ends the process (SIGABRT).
 int can_the_honest_prover_lie(const ToyRun &run) {
@@ -271,6 +402,9 @@ int main(int argc, char **argv) {
     }
     return report_links(links, "links-seam", links_seam(links)) ? EXIT_FORGERY_ACCEPTED : 0;
   }
+  if (mode == "last-round") {
+    return report(run, "last-round", last_round(run)) ? EXIT_FORGERY_ACCEPTED : 0;
+  }
   if (mode == "all") {
     const SegmentsRun links = small_links();
     if (links.plan->refused()) {
@@ -283,6 +417,7 @@ int main(int argc, char **argv) {
     int accepted = 0, tried = 0;
     tried++, accepted += report(run, "seam-false-row", seam_false_row(run)) ? 1 : 0;
     tried++, accepted += report_links(links, "links-seam", links_seam(links)) ? 1 : 0;
+    tried++, accepted += report(run, "last-round", last_round(run)) ? 1 : 0;
     std::printf("cheating prover: %d %s tried, %d refused, %d accepted; honest control %s\n", tried,
                 tried == 1 ? "lie" : "lies", tried - accepted, accepted, honest_ok ? "accepted" : "REFUSED");
     if (accepted > 0) return EXIT_FORGERY_ACCEPTED;

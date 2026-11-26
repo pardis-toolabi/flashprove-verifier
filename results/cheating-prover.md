@@ -38,6 +38,7 @@ separate programs rather than a flag on the honest one.
 |---|---|---|---|
 | `seam-false-row` | in the `product` toy, commit one word to the Merkle tree, run the sumcheck over another (true) word | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
 | `links-seam` | the same lie in the first of a chain of linked products (the `segments` toy), the later links proved honestly from there | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `last-round` | an honest proof whose last-round message is perturbed in the kernel of the linear form, so it passes the linear check but its re-encoding does not match the committed columns | REJECT | `BASE: the encoding of the masked message differs from the opened symbols at a listed position` |
 
 Both cheats keep the hash chain honest: they commit a word in which `a_5 * b_5 != c_5`, but run
 the sumcheck over the honest word, so the sumcheck closes. The lie surfaces only at the end of
@@ -67,7 +68,7 @@ the full verifier's altered-file tests fired it 223 times. So the cheating prove
 released tests meet at one check, from opposite sides -- the tests by damaging a real proof, the
 cheating prover by building a false one.
 
-**The check right below it has never fired.** `base_case.h:243` is the last-round re-encoding
+**The check right below it: reached now.** `base_case.h:243` is the last-round re-encoding
 check:
 
 ```
@@ -76,18 +77,22 @@ if (symbol_at(cj, x, m[j].data(), r[j].data()) != masked)
 ```
 
 It is the first of the six checks `SUITE.md` says no run has shown refusing a false proof
-(`SUITE.md:183`). In the Phase 4 table its reach is **never**: no suite row and no byte-flip in
-the 2,048-copy sweep made it fire. Our two lies do not reach it either: they fail the linear
-check at line 225 first.
+(`SUITE.md:183`). In the Phase 4 table its reach was **never**: no suite row and no byte-flip in
+the 2,048-copy sweep made it fire. The `last-round` lie reaches it. The lie is an otherwise
+honest proof whose sent last-round message carries a perturbation `d` with
+`inner(single_rows_main_form, d) = 0`: the linear check at line 225 still holds, because `d` is
+in the form's kernel, but the message no longer re-encodes to the committed columns, so this
+check refuses it. It is the first run in this repository to show this check refusing a false
+proof, and it refuses it.
 
-To reach line 243 a forgery has to **pass** line 225 and still fail here: send a masked message
-that satisfies the one linear equation but whose re-encoding differs from the committed columns
-at a drawn position. Line 225 is a single equation over many entries, so such a message exists;
-building one means sending a tampered masked message from inside `base_prove`, a deeper cheat
-than the seam. That is the next target, and the one that would turn an untested soundness check
-into a tested one.
+Reaching it needs a message sent from inside `base_prove`, so the cheating prover copies
+`base_prove` and `iopp_prove` (`blocks/iop/base_case.h`, `blocks/iop/iopp.h`) and changes one
+marked block; a reader can diff the copies against the library to see that nothing else differs.
 
 ## What has not been reached yet, and why
+
+Of the six checks `SUITE.md` names, the last-round re-encoding check is now reached (above).
+The rest remain:
 
 - **A word far from the code.** `SUITE.md` lists, among the checks no test exercises, that "a
   commitment to a word far from the code is refused ... the committer here always commits to a
@@ -105,8 +110,8 @@ into a tested one.
 - **Toy size, synthetic data, CPU.** The `product` run has no model, no key file, no stored
   table. A forgery of `cp_verify` on the real format (Phase 8 at the small model, needing a GPU)
   is a separate, larger task.
-- **Two lies so far.** More lies, reaching more of the 785 checks Phase 4 found unreached, are
-  the point of the phase; these are the first two, and both land at the same BASE check.
+- **Three lies so far,** reaching two different checks. More, reaching more of the 785 checks
+  Phase 4 found unreached, are the point of the phase.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader
   can rebuild.
