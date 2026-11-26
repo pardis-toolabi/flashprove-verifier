@@ -110,8 +110,9 @@ into a tested one.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader
   can rebuild.
-- **One machine, and a translated one** (the Mac container). The verdicts do not depend on the
-  processor.
+- **Two machines now.** The lies were first run in the Mac's translated container and then on a
+  GitHub machine with real x86-64 hardware and the SHA extensions; both refused every forgery.
+  The verdicts do not depend on the processor.
 
 ## Repeat it
 
