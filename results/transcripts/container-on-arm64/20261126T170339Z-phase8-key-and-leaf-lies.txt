@@ -1,0 +1,7 @@
+controls:
+  key, honest        503744 bytes  YES; proof of work counted
+  leaf, honest       131432 bytes  YES; proof of work counted
+a lying committer:
+  key-cell-outside   500848 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+  leaf-one-cell      131792 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+key and leaf files: 2 lies tried, 2 refused, 0 accepted; honest controls accepted

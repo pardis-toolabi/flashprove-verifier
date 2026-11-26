@@ -204,6 +204,48 @@ Not tried: a word *near* the code, with a few symbols changed. A proximity test 
 word by design when no drawn position hits a changed symbol; that would be no false accept, and
 it is not the claim tested here.
 
+## A lying committer: key files and leaf files
+
+The lies above are judged by the toy runs' own verifiers. Key files and leaf files are judged by
+`check_key()` and `check_entry()` (`blocks/frame/`), the routines that `cp_verify`'s stages
+`key` and `leaf` call.
+
+`cheating-prover/key_and_leaf.cpp` follows FlashProve's own tool for the toy instance
+(`blocks/frame/handover_files.cpp`) step by step, with the same matrix and the same fixed
+randomness. That tool builds the committed table and the proofs from two copies of the matrix.
+A lying committer hands them different copies:
+
+| lie | what is false | verdict | the check that refused it |
+|---|---|---|---|
+| `key-cell-outside` | one cell of the committed matrix is 4, just outside its range of -4 to 3; the range proof runs over the honest matrix | NO | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `leaf-one-cell` | the leaf table's copy of the matrix differs from the first table in one cell | NO | the same |
+
+The honest key file and leaf file are accepted.
+
+### One stored forgery, made anew
+
+The repository stores twelve forged files with these words: "The code that lies is not in this
+repository, so the eleven files that such builds made cannot be made anew from it"
+(`examples/protocol-toy-false-files/stored_false_test.py`).
+
+The plan writes our files and compares them with the stored ones, byte for byte:
+
+| our file | stored file | |
+|---|---|---|
+| the honest key file | `honest/key-and-entry/key.file` | the same bytes |
+| the honest leaf file | `honest/key-and-entry/entry.file` | the same bytes |
+| `leaf-one-cell` | `false/key-and-entry/entry.cheat-LINK_ONE_CELL.file` | **the same bytes** |
+| `key-cell-outside` | `false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file` | other bytes |
+
+So one of the eleven can now be made anew: our lying leaf file is the stored
+`LINK_ONE_CELL` forgery, bit for bit. Nothing was searched for this. The lie raises the first
+cell of the copy by one, the first thing one would try, and the file came out identical.
+
+The lying key file is the same kind of lie as the stored `WF_KEY_OUTSIDE` (its description: "one
+cell of the committed matrix lies just outside its range") and is refused with the same words,
+but it is not the same file: the authors' build changed another cell or another value. We did
+not go looking for which.
+
 ## What has not been reached yet, and why
 
 Of the six checks `SUITE.md` names, four are now covered: the last-round re-encoding check, the
@@ -216,17 +258,17 @@ approximate range check's own test, built and run in [Phase 4](coverage.md). Two
 - **A prover that retries its nonces** against a word mixed from two codewords. That is a search
   for a lucky proof, and it is not built here.
 
-Also open: the lookup, membership, folding and link lies of the key-and-entry toy. The
-repository stores forgeries for them (`LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `FOLDEQ_OTHER_ROW`,
-`LINK_ONE_CELL`, `WF_KEY_OUTSIDE`), each expected to be refused; a cheating prover for that toy
-that a reader can run is not written yet.
+Also open: the other stored lies about key files (`LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`,
+`FOLDEQ_OTHER_ROW`, `KEY_ROOT_OF_ANOTHER_TABLE`) and the three about whole proofs of a request
+(`SEAM_*`). Each lies inside one protocol step of the committer or the prover, not in the
+matrix it is given, so each needs that step written again with the lie in it.
 
 ## What this does not show
 
 - **Toy size, synthetic data, CPU.** The `product` run has no model, no key file, no stored
   table. A forgery of `cp_verify` on the real format (Phase 8 at the small model, needing a GPU)
   is a separate, larger task.
-- **Four lies and one honest test so far,** reaching two different checks. More, reaching more
+- **Seven lies and one honest test so far,** reaching two different checks. More, reaching more
   of the 785 checks Phase 4 found unreached, are the point of the phase.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader

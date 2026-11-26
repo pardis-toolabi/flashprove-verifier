@@ -89,3 +89,40 @@ python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" 
 expect.exit_code = 0
 expect.last_line = '^product: 2 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
 stop_if_exit = [9]
+
+# A lying committer (cheating-prover/key_and_leaf.cpp): a key file and a leaf file whose
+# committed table is not the table their proofs are about. They are judged by check_key() and
+# check_entry(), the routines that cp_verify's stages `key` and `leaf` call.
+[[step]]
+id = "key-and-leaf-lies"
+title = "A key file and a leaf file from a lying committer are refused"
+command = '"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"'
+expect.exit_code = 0
+expect.last_line = '^key and leaf files: 2 lies tried, 2 refused, 0 accepted; honest controls accepted$'
+stop_if_exit = [9]
+
+# The repository stores honest and forged key and leaf files of the same toy instance
+# (examples/protocol-toy-false-files/), and says that the forged ones "cannot be made anew" from
+# it, because the code that lies is not released. This step writes our files and compares them,
+# byte for byte, with the stored ones.
+[[step]]
+id = "key-and-leaf-against-the-stored-files"
+title = "Our key and leaf files, byte for byte against the stored ones"
+command = """
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare key.file honest/key-and-entry/key.file
+compare entry.file honest/key-and-entry/entry.file
+compare entry.cheat-leaf-one-cell.file false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+compare key.cheat-key-cell-outside.file false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
+"""
+expect.exit_code = 0
+expect.some_line = [
+  '^key\.file: the same bytes as the stored honest/key-and-entry/key\.file$',
+  '^entry\.file: the same bytes as the stored honest/key-and-entry/entry\.file$',
+  '^entry\.cheat-leaf-one-cell\.file: the same bytes as the stored false/key-and-entry/entry\.cheat-LINK_ONE_CELL\.file$',
+]
+expect.last_line = '^key\.cheat-key-cell-outside\.file: other bytes than the stored false/key-and-entry/key\.cheat-WF_KEY_OUTSIDE\.file$'
+stop_if_exit = [9]

@@ -16,15 +16,20 @@ No rented machine is needed for these.
 - [x] **Give every forgery to the second verifier too.** FlashProve's Python verifiers
       (`tests/new/second/toy_check.py` and `links_check.py`, mode `--cheats`) refuse all three
       lies at the same checks as the C++ verifier.
-- [ ] **Rebuild the stored forgeries.** `examples/protocol-toy-false-files/LIST.tsv` lists 12
-      forged files and the words each must be refused with. The programs that made them are not
-      released. Make the same lies with ours and compare the words.
-  - [ ] product: `PSC_FALSE_TARGET`
-  - [ ] links: `SEGMENTS_OTHER_CHAIN`
-  - [ ] key file: `WF_KEY_OUTSIDE`, `LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `FOLDEQ_OTHER_ROW`,
-        `KEY_ROOT_OF_ANOTHER_TABLE`
-  - [ ] leaf file: `LINK_ONE_CELL`, `BENT_SWAP`
-  - [ ] whole proof: `SEAM_OTHER_MATRIX`, `SEAM_FALSE_ROW`, `SEAM_V_FITTED`
+- [~] **Rebuild the stored forgeries.** `examples/protocol-toy-false-files/LIST.tsv` lists 12
+      forged files whose makers are not released. Each is rebuilt as one named lie and compared
+      with the stored file; nothing is searched for.
+  - [x] leaf file `LINK_ONE_CELL`: `cheating-prover/key_and_leaf.cpp` makes it anew, the same
+        bytes as the stored file.
+  - [~] key file `WF_KEY_OUTSIDE`: the same kind of lie is made and refused with the same
+        words; not the same bytes (another cell).
+  - [~] product `PSC_FALSE_TARGET`, links `SEGMENTS_OTHER_CHAIN`: our `seam-false-row` and
+        `links-seam` are refused at the same check; they are built differently (the sum-check
+        runs over the honest word), so the files differ.
+  - [ ] key file: `LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `FOLDEQ_OTHER_ROW`,
+        `KEY_ROOT_OF_ANOTHER_TABLE`. Each lies inside one step of the committer.
+  - [ ] leaf file `BENT_SWAP`: a rearranged honest file, not a prover's lie.
+  - [ ] whole proof: `SEAM_OTHER_MATRIX`, `SEAM_FALSE_ROW`, `SEAM_V_FITTED`.
 - [ ] **One lie for each check the suite says nothing tests** (`SUITE.md:183` to `188`):
   - [x] the last-round check that the re-encoded word matches the opened symbols
         (`blocks/iop/base_case.h:243`). Phase 4 found this one reached by nothing. The `last-round`

@@ -4967,3 +4967,42 @@ python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
 | full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-against-phase-4.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-against-phase-4.txt) |
 | set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165714Z-phase8-lies-against-phase-4` |
 
+
+### Phase 8 · A key file and a leaf file from a lying committer are refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T17:03:39+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `key and leaf files: 2 lies tried, 2 refused, 0 accepted; honest controls accepted` |
+| wall time | 1.2 s |
+| full output | [results/transcripts/container-on-arm64/20261126T170339Z-phase8-key-and-leaf-lies.txt](results/transcripts/container-on-arm64/20261126T170339Z-phase8-key-and-leaf-lies.txt) |
+
+
+### Phase 8 · Our key and leaf files, byte for byte against the stored ones — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare key.file honest/key-and-entry/key.file
+compare entry.file honest/key-and-entry/entry.file
+compare entry.cheat-leaf-one-cell.file false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+compare key.cheat-key-cell-outside.file false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T17:03:40+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `key.cheat-key-cell-outside.file: other bytes than the stored false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file` |
+| wall time | 1.2 s |
+| full output | [results/transcripts/container-on-arm64/20261126T170340Z-phase8-key-and-leaf-against-the-stored-files.txt](results/transcripts/container-on-arm64/20261126T170340Z-phase8-key-and-leaf-against-the-stored-files.txt) |
+
