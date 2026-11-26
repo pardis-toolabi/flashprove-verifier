@@ -110,7 +110,8 @@ the re-encoding check, as read above. The other, `session.h:65`, is not a check 
 is where a verifier session answers "not accepted" after one of its chains was refused, a line
 `cp_verify`'s calls never passed through.
 
-The table is [`coverage-of-the-lies/`](coverage-of-the-lies/). It covers the three lies of
+The table is [`coverage-of-the-lies/`](coverage-of-the-lies/), once from the Mac container and
+once from a GitHub machine; the two agree on every place. It covers the three lies of
 `toy.cpp`; the commitments far from the code print the same message as the seam lies and were
 not measured this way.
 

@@ -1,0 +1,5 @@
+test	call	exit code	last line	named sites that fired	bare return-false sites that fired	arguments
+lies-recorded	call.honest	0	  honest              39728 bytes  ACCEPT		4	honest
+lies-recorded	call.last-round	1	  last-round          39664 bytes  REJECT: BASE: the encoding of the masked message differs from the opened symbols at a listed position	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/iop/base_case.h:243:21	6	last-round
+lies-recorded	call.links-seam	1	  links-seam          54072 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/iop/base_case.h:225:60	6	links-seam
+lies-recorded	call.seam-false-row	1	  seam-false-row      40112 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/iop/base_case.h:225:60	6	seam-false-row

@@ -247,6 +247,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### github-hosted-runner-with-clang, from 2026-11-26T16:56:46+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1017-azure, x86_64 |
+| CPU | AMD EPYC 9V45 96-Core Processor, 2 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -4792,4 +4805,165 @@ python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" 
 | last line | `product: 2 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
 | wall time | 0.6 s |
 | full output | [results/transcripts/github-hosted-runner/20261126T165347Z-phase8-far-from-the-code-second-verifier.txt](results/transcripts/github-hosted-runner/20261126T165347Z-phase8-far-from-the-code-second-verifier.txt) |
+
+
+### Phase 0 · The CPU has the SHA extensions — as expected
+
+```sh
+grep -m1 -o -w sha_ni /proc/cpuinfo
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:56:46+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `sha_ni` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-sha-extensions.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-sha-extensions.txt) |
+ (run in `..`)
+
+### Phase 0 · Versions of the installed packages — as expected
+
+```sh
+dpkg-query --show g++ make python3 unzip git curl ca-certificates
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:56:46+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `unzip	6.0-28ubuntu4.1` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-packages.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-packages.txt) |
+ (run in `..`)
+
+### Phase 0 · g++ is version 13 or later — as expected
+
+```sh
+g++ --version
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:56:46+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-compiler.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-compiler.txt) |
+ (run in `..`)
+
+### Phase 0 · Clone FlashProve and check out the pinned commit — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git && cd FlashProve
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+cat VERSION
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:56:46+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0.16.0` |
+| wall time | 8.2 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-clone.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165646Z-phase0-clone.txt) |
+ (run in `..`)
+
+### Phase 0 · The checkout is at the pinned commit, with no local changes — as expected
+
+```sh
+git rev-parse HEAD && git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:56:54+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165654Z-phase0-commit.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165654Z-phase0-commit.txt) |
+
+
+### Phase 8 · Build the cheating prover with clang's coverage — as expected
+
+```sh
+mkdir -p ~/coverage-cheating
+clang++ --version | head -1
+clang++ -std=c++17 -O2 -Wall -Wextra -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \
+  -o ~/coverage-cheating/toy "$FPAUDIT_REPO/cheating-prover/toy.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:56:55+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 19.0 s |
+| printed | `Ubuntu clang version 18.1.3 (1ubuntu1)` |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165655Z-phase8-lies-coverage-build.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165655Z-phase8-lies-coverage-build.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165655Z-phase8-lies-coverage-build` |
+
+
+### Phase 8 · The honest control and each lie, one recorded call each — as expected
+
+```sh
+for mode in honest seam-false-row links-seam last-round; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/toy "$mode" || exit $?
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:57:14+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `  last-round          39664 bytes  REJECT: BASE: the encoding of the masked message differs from the opened symbols at a listed position` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-recorded.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165714Z-phase8-lies-recorded` |
+
+
+### Phase 8 · Work out which refusal place fired in which call — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/toy \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-lies-recorded
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:57:14+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-refusal-sites.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165714Z-phase8-lies-refusal-sites` |
+
+
+### Phase 8 · The places that refuse a lie, set against Phase 4's table — as expected
+
+```sh
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:57:14+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `7 places refuse something in the later table; 2 of them never fired in the earlier one` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-against-phase-4.txt](results/transcripts/github-hosted-runner-with-clang/20261126T165714Z-phase8-lies-against-phase-4.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165714Z-phase8-lies-against-phase-4` |
 
