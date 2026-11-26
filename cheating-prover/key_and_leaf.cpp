@@ -13,10 +13,19 @@
 // committed table and the proofs from the same matrix. This program follows that tool step by
 // step, with the same matrix and the same fixed randomness, and lies in one of two places:
 //
-//   key-cell-outside   one cell of the committed matrix is 4, just outside its range -4 .. 3,
-//                      while the range proof and the other proofs run over the honest matrix
-//   leaf-one-cell      the leaf table's copy of the matrix differs from the first table in one
-//                      cell, while the proof that ties the two is made as for equal tables
+//   key-cell-outside       one cell of the committed matrix is 4, just outside its range
+//                          -4 .. 3, while the range proof and the other proofs run over the
+//                          honest matrix
+//   leaf-one-cell          the leaf table's copy of the matrix differs from the first table in
+//                          one cell, while the proof that ties the two is made as for equal tables
+//
+// and, inside a step of the key's proof, through the interfaces by which the library asks the
+// committer for its heavy computations (each has a control: the same wrapper without the lie):
+//
+//   key-fold-other-tail    the row into which the table's rows are folded is sent with another
+//                          random tail than that fold has
+//   key-other-combination  the vector W that is sent as the combination of the claims' vectors
+//                          is not that combination
 //
 // The repository stores forged files of both kinds (examples/protocol-toy-false-files/:
 // key.cheat-WF_KEY_OUTSIDE.file, entry.cheat-LINK_ONE_CELL.file) and says of them that "the code
@@ -24,7 +33,7 @@
 // anew from it". The plan compares what this program writes with those stored files.
 //
 // Usage: key_and_leaf [write <a new, empty folder>]
-// Exit code: 0 the honest key and leaf were accepted and both lies refused; 1 a control was
+// Exit code: 0 the honest files were accepted and every lie refused; 1 a control was
 // refused, a file was not made or not written; 2 bad parameters or a wrong call; 9 A LIE WAS
 // ACCEPTED (see README.md, "If a forgery is accepted").
 #define BLK_PLANS_BY_HAND_FOR_A_TEST  // as handover_files.cpp: the toy fixtures build plans by hand
@@ -45,7 +54,30 @@ using namespace cheating_prover;
 
 namespace {
 
-enum class Lie { NONE, KEY_CELL_OUTSIDE, KEY_FOLD_OTHER_TAIL, KEY_FOLD_HONEST_WRAPPER, LEAF_ONE_CELL };
+enum class Lie { NONE, KEY_CELL_OUTSIDE, KEY_FOLD_OTHER_TAIL, KEY_FOLD_HONEST_WRAPPER, KEY_OTHER_COMBINATION, KEY_COMBINATION_HONEST_WRAPPER, LEAF_ONE_CELL };
+
+// Stands between the committer's routines and the honest computation on the matrix, and hands
+// every call on. It can lie in one place: the vector W that the key's proof sends as the
+// combination sum_j a_j W_j of the claims' vectors. With `lie` set, the first entry of W is
+// raised by one. With `lie` unset it is honest: the control.
+class CombinationBetween : public MemberHeavy {
+ public:
+  CombinationBetween(MemberHeavy &honest, bool lie) : honest_(honest), lie_(lie) {}
+  void begin(const std::vector<std::vector<Tensor>> &g) override { honest_.begin(g); }
+  std::unique_ptr<SumcheckProver<E>> sumcheck(const Summand<E> &s, const std::vector<Weight<E>> &vars, const std::vector<E> &chi,
+                                              const std::vector<std::vector<E>> &psi) override {
+    return honest_.sumcheck(s, vars, chi, psi);
+  }
+  std::vector<E> combine(const std::vector<E> &a) override {
+    std::vector<E> w = honest_.combine(a);
+    if (lie_) w.at(0) = w.at(0) + E::one();  // THE LIE: W is not the combination
+    return w;
+  }
+
+ private:
+  MemberHeavy &honest_;
+  bool lie_;
+};
 
 // Stands between the committer's routines and the honest holder of the first table, and hands
 // every call on. It can lie in one place: the row that the key's proof folds the table's rows
@@ -129,7 +161,10 @@ bool make(const Configured &c, Lie lie, Made &made) {
   FoldedRowBetween between(first, lie == Lie::KEY_FOLD_OTHER_TAIL);
   const bool wrapped = lie == Lie::KEY_FOLD_OTHER_TAIL || lie == Lie::KEY_FOLD_HONEST_WRAPPER;
   IndexHolder &table = wrapped ? static_cast<IndexHolder &>(between) : first;
-  if (!make_key(c, table, ranges, products, engine, coins, search, key_file)) return false;
+  CombinationBetween combination(products, lie == Lie::KEY_OTHER_COMBINATION);
+  const bool combination_wrapped = lie == Lie::KEY_OTHER_COMBINATION || lie == Lie::KEY_COMBINATION_HONEST_WRAPPER;
+  MemberHeavy &heavy = combination_wrapped ? static_cast<MemberHeavy &>(combination) : products;
+  if (!make_key(c, table, ranges, heavy, engine, coins, search, key_file)) return false;
   made.key.bytes = key_file.bytes();
   TestedTable key;
   {
@@ -161,15 +196,30 @@ bool make(const Configured &c, Lie lie, Made &made) {
   return true;
 }
 
-void show(const char *name, const Judged &file) {
-  std::printf("  %-20s %6zu bytes  %s%s\n", name, file.bytes.size(), file.accepted ? "" : "NO: ", file.words.c_str());
-}
-
 // Writes a file and, for a lie, the checker's words beside it (as toy.cpp does for its lies).
 bool write(const std::string &folder, const std::string &name, const Judged &file, bool with_words) {
   return write_file(folder + "/" + name + ".file", file.bytes.data(), file.bytes.size()) &&
          (!with_words || write_file(folder + "/" + name + ".txt", file.words.data(), file.words.size()));
 }
+
+// One run of make(): which lie, what the table calls it, and whether its verdict must be yes.
+struct Case {
+  Lie lie;
+  const char *name;
+  bool honest;    // a control: it must be accepted
+  bool is_leaf;   // the file that is judged is the leaf file, not the key file
+  const char *file;  // the name under which "write" stores it
+};
+constexpr Case CASES[] = {
+    {Lie::NONE, "key, honest", true, false, "key"},
+    {Lie::NONE, "leaf, honest", true, true, "entry"},
+    {Lie::KEY_FOLD_HONEST_WRAPPER, "key, honest, through the folded-row wrapper", true, false, nullptr},
+    {Lie::KEY_COMBINATION_HONEST_WRAPPER, "key, honest, through the combination wrapper", true, false, nullptr},
+    {Lie::KEY_CELL_OUTSIDE, "key-cell-outside", false, false, "key.cheat-key-cell-outside"},
+    {Lie::KEY_FOLD_OTHER_TAIL, "key-fold-other-tail", false, false, "key.cheat-key-fold-other-tail"},
+    {Lie::KEY_OTHER_COMBINATION, "key-other-combination", false, false, "key.cheat-key-other-combination"},
+    {Lie::LEAF_ONE_CELL, "leaf-one-cell", false, true, "entry.cheat-leaf-one-cell"},
+};
 
 }  // namespace
 
@@ -184,33 +234,29 @@ int main(int argc, char **argv) {
     std::printf("the toy instance's public files are not admitted: %s\n", c.refused().c_str());
     return 2;
   }
-  Made honest, lying_key, lying_leaf, wrapper, other_tail;
-  if (!make(c, Lie::NONE, honest) || !make(c, Lie::KEY_CELL_OUTSIDE, lying_key) || !make(c, Lie::LEAF_ONE_CELL, lying_leaf) ||
-      !make(c, Lie::KEY_FOLD_HONEST_WRAPPER, wrapper) || !make(c, Lie::KEY_FOLD_OTHER_TAIL, other_tail)) {
-    std::printf("a file was not made\n");
-    return 1;
-  }
+  int lies = 0, lies_accepted = 0;
+  bool controls_ok = true, written = true, in_lies = false;
   std::printf("controls:\n");
-  show("key, honest", honest.key);
-  show("leaf, honest", honest.leaf);
-  show("key, honest wrapper", wrapper.key);
-  std::printf("a lying committer:\n");
-  show("key-cell-outside", lying_key.key);
-  show("key-fold-other-tail", other_tail.key);
-  show("leaf-one-cell", lying_leaf.leaf);
-  const bool controls_ok = honest.key.accepted && honest.leaf.accepted && lying_leaf.key.accepted && wrapper.key.accepted;
-  const int accepted = (lying_key.key.accepted ? 1 : 0) + (other_tail.key.accepted ? 1 : 0) + (lying_leaf.leaf.accepted ? 1 : 0);
-  std::printf("key and leaf files: 3 lies tried, %d refused, %d accepted; honest controls %s\n", 3 - accepted, accepted,
-              controls_ok ? "accepted" : "REFUSED");
-  if (accepted > 0) return EXIT_FORGERY_ACCEPTED;
-  if (writing) {
-    const std::string folder = argv[2];
-    if (!write(folder, "key", honest.key, false) || !write(folder, "entry", honest.leaf, false) ||
-        !write(folder, "key.cheat-key-cell-outside", lying_key.key, true) || !write(folder, "key.cheat-key-fold-other-tail", other_tail.key, true) ||
-        !write(folder, "entry.cheat-leaf-one-cell", lying_leaf.leaf, true)) {
-      std::printf("could not write every file: the folder must exist and hold none of them yet\n");
+  for (const Case &one : CASES) {
+    Made made;
+    if (!make(c, one.lie, made)) {
+      std::printf("a file was not made: %s\n", one.name);
       return 1;
     }
+    const Judged &file = one.is_leaf ? made.leaf : made.key;
+    if (!one.honest && !in_lies) std::printf("a lying committer:\n"), in_lies = true;
+    std::printf("  %-45s %6zu bytes  %s%s\n", one.name, file.bytes.size(), file.accepted ? "" : "NO: ", file.words.c_str());
+    if (one.honest) controls_ok = controls_ok && file.accepted;
+    else lies++, lies_accepted += file.accepted ? 1 : 0;
+    if (one.is_leaf) controls_ok = controls_ok && made.key.accepted;  // a leaf is judged under an honest key
+    if (writing && one.file) written = write(argv[2], one.file, file, !one.honest) && written;
+  }
+  std::printf("key and leaf files: %d lies tried, %d refused, %d accepted; honest controls %s\n", lies, lies - lies_accepted, lies_accepted,
+              controls_ok ? "accepted" : "REFUSED");
+  if (lies_accepted > 0) return EXIT_FORGERY_ACCEPTED;
+  if (!written) {
+    std::printf("could not write every file: the folder must exist and hold none of them yet\n");
+    return 1;
   }
   return controls_ok ? 0 : 1;
 }
