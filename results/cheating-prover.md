@@ -218,16 +218,24 @@ A lying committer hands them different copies:
 | lie | what is false | verdict | the check that refused it |
 |---|---|---|---|
 | `key-cell-outside` | one cell of the committed matrix is 4, just outside its range of -4 to 3; the range proof runs over the honest matrix | NO | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `key-fold-other-tail` | the row into which the key's proof folds the table's rows is sent with another random tail than that fold has | NO | the same |
 | `leaf-one-cell` | the leaf table's copy of the matrix differs from the first table in one cell | NO | the same |
 
 The honest key file and leaf file are accepted.
 
-FlashProve's second verifiers for key files and leaf files, in Python
-(`tests/new/second/key_check.py` and `entry_check.py`), refuse both files too, and say in which
-test: the lying key at `D4` in the test on the key's own rows, the lying leaf at `D4` in the
-link's test. Their last line is `2 false files, ALL REFUSED AS EXPECTED`.
+The first and the last lie hand the tool's two users of the matrix different copies. The middle
+one lies inside a step of the key's proof. The committer gets the folded row from the holder of
+the table through an interface, so a thin wrapper stands in between, hands every call on, and
+changes the first entry of that row's random tail. The wrapper also runs once without the lie:
+that key is accepted, so it is the changed tail and not the wrapper that is refused.
 
-### One stored forgery, made anew
+FlashProve's second verifiers for key files and leaf files, in Python
+(`tests/new/second/key_check.py` and `entry_check.py`), refuse all three files too, and say in
+which test: the key with a cell outside its range at `D4` in the test on the key's own rows, the
+key with another tail at `D4` in the test on the folded row, the lying leaf at `D4` in the link's
+test. Their last line is `3 false files, ALL REFUSED AS EXPECTED`.
+
+### Two stored forgeries, made anew
 
 The repository stores twelve forged files with these words: "The code that lies is not in this
 repository, so the eleven files that such builds made cannot be made anew from it"
@@ -240,16 +248,18 @@ The plan writes our files and compares them with the stored ones, byte for byte:
 | the honest key file | `honest/key-and-entry/key.file` | the same bytes |
 | the honest leaf file | `honest/key-and-entry/entry.file` | the same bytes |
 | `leaf-one-cell` | `false/key-and-entry/entry.cheat-LINK_ONE_CELL.file` | **the same bytes** |
+| `key-fold-other-tail` | `false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file` | **the same bytes** |
 | `key-cell-outside` | `false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file` | other bytes |
 
-So one of the eleven can now be made anew: our lying leaf file is the stored
-`LINK_ONE_CELL` forgery, bit for bit. Nothing was searched for this. The lie raises the first
-cell of the copy by one, the first thing one would try, and the file came out identical.
+So two of the eleven can now be made anew, bit for bit: our lying leaf file is the stored
+`LINK_ONE_CELL` forgery, and our key with another tail is the stored `FOLDEQ_OTHER_ROW` forgery.
+Nothing was searched for this. Each lie changes the first entry by one, the first thing one
+would try, and the file came out identical. The same holds on the GitHub machine.
 
-The lying key file is the same kind of lie as the stored `WF_KEY_OUTSIDE` (its description: "one
-cell of the committed matrix lies just outside its range") and is refused with the same words,
-but it is not the same file: the authors' build changed another cell or another value. We did
-not go looking for which.
+The key with a cell outside its range is the same kind of lie as the stored `WF_KEY_OUTSIDE`
+(its description: "one cell of the committed matrix lies just outside its range") and is refused
+with the same words, but it is not the same file: the authors' build changed another cell or
+another value. We did not go looking for which.
 
 ## What has not been reached yet, and why
 
@@ -264,7 +274,7 @@ approximate range check's own test, built and run in [Phase 4](coverage.md). Two
   for a lucky proof, and it is not built here.
 
 Also open: the other stored lies about key files (`LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`,
-`FOLDEQ_OTHER_ROW`, `KEY_ROOT_OF_ANOTHER_TABLE`) and the three about whole proofs of a request
+`KEY_ROOT_OF_ANOTHER_TABLE`) and the three about whole proofs of a request
 (`SEAM_*`). Each lies inside one protocol step of the committer or the prover, not in the
 matrix it is given, so each needs that step written again with the lie in it.
 
@@ -273,7 +283,7 @@ matrix it is given, so each needs that step written again with the lie in it.
 - **Toy size, synthetic data, CPU.** The `product` run has no model, no key file, no stored
   table. A forgery of `cp_verify` on the real format (Phase 8 at the small model, needing a GPU)
   is a separate, larger task.
-- **Seven lies and one honest test so far,** reaching two different checks. More, reaching more
+- **Eight lies and one honest test so far,** reaching two different checks. More, reaching more
   of the 785 checks Phase 4 found unreached, are the point of the phase.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader

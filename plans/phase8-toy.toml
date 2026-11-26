@@ -98,7 +98,7 @@ id = "key-and-leaf-lies"
 title = "A key file and a leaf file from a lying committer are refused"
 command = '"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"'
 expect.exit_code = 0
-expect.last_line = '^key and leaf files: 2 lies tried, 2 refused, 0 accepted; honest controls accepted$'
+expect.last_line = '^key and leaf files: 3 lies tried, 3 refused, 0 accepted; honest controls accepted$'
 stop_if_exit = [9]
 
 # The repository stores honest and forged key and leaf files of the same toy instance
@@ -116,6 +116,7 @@ compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the
 compare key.file honest/key-and-entry/key.file
 compare entry.file honest/key-and-entry/entry.file
 compare entry.cheat-leaf-one-cell.file false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+compare key.cheat-key-fold-other-tail.file false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file
 compare key.cheat-key-cell-outside.file false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
 """
 expect.exit_code = 0
@@ -123,6 +124,7 @@ expect.some_line = [
   '^key\.file: the same bytes as the stored honest/key-and-entry/key\.file$',
   '^entry\.file: the same bytes as the stored honest/key-and-entry/entry\.file$',
   '^entry\.cheat-leaf-one-cell\.file: the same bytes as the stored false/key-and-entry/entry\.cheat-LINK_ONE_CELL\.file$',
+  '^key\.cheat-key-fold-other-tail\.file: the same bytes as the stored false/key-and-entry/key\.cheat-FOLDEQ_OTHER_ROW\.file$',
 ]
 expect.last_line = '^key\.cheat-key-cell-outside\.file: other bytes than the stored false/key-and-entry/key\.cheat-WF_KEY_OUTSIDE\.file$'
 stop_if_exit = [9]
@@ -144,5 +146,5 @@ python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statemen
 python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
 """
 expect.exit_code = 0
-expect.last_line = '^2 false files, ALL REFUSED AS EXPECTED$'
+expect.last_line = '^3 false files, ALL REFUSED AS EXPECTED$'
 stop_if_exit = [9]

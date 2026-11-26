@@ -28,7 +28,7 @@ The deviations are named "cheats", after the stored files:
 | `links-seam` | the same, in the first of a chain of linked products | the same check, at the one proximity test that ends the chain |
 | `last-round` | an honest proof whose last-round message is moved within the kernel of the linear form | the last-round check that the message, encoded again, matches the opened columns |
 | far from the code (`far_from_code.cpp`) | commit to a word in which every second symbol was changed after encoding, then prove honestly | the proximity test, which exists to refuse exactly this |
-| `key-cell-outside`, `leaf-one-cell` (`key_and_leaf.cpp`) | a key file or a leaf file whose committed table differs in one cell from the table its proofs are about | `check_key()` and `check_entry()`, which `cp_verify`'s stages call |
+| `key-cell-outside`, `key-fold-other-tail`, `leaf-one-cell` (`key_and_leaf.cpp`) | a key file or a leaf file whose committed table differs in one cell from the table its proofs are about; a key whose folded row is sent with another random tail | `check_key()` and `check_entry()`, which `cp_verify`'s stages call |
 
 Each cheat changes one thing and does everything else by the book, so the proof is refused — if
 it is refused — only by the check the design relies on, not by a broken hash. Every forgery is

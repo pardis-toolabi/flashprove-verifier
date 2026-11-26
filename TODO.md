@@ -26,8 +26,10 @@ No rented machine is needed for these.
   - [~] product `PSC_FALSE_TARGET`, links `SEGMENTS_OTHER_CHAIN`: our `seam-false-row` and
         `links-seam` are refused at the same check; they are built differently (the sum-check
         runs over the honest word), so the files differ.
-  - [ ] key file: `LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `FOLDEQ_OTHER_ROW`,
-        `KEY_ROOT_OF_ANOTHER_TABLE`. Each lies inside one step of the committer.
+  - [x] key file `FOLDEQ_OTHER_ROW`: `key-fold-other-tail` makes it anew, the same bytes as the
+        stored file.
+  - [ ] key file: `LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `KEY_ROOT_OF_ANOTHER_TABLE`. Each lies
+        inside one step of the committer.
   - [ ] leaf file `BENT_SWAP`: a rearranged honest file, not a prover's lie.
   - [ ] whole proof: `SEAM_OTHER_MATRIX`, `SEAM_FALSE_ROW`, `SEAM_V_FITTED`.
 - [ ] **One lie for each check the suite says nothing tests** (`SUITE.md:183` to `188`):
