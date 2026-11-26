@@ -2,3 +2,6 @@ __pycache__/
 .ruff_cache/
 .venv/
 target/
+
+# The cheating prover is built into this folder by machine/build-cheating-prover.sh.
+bin-cheating-prover/

@@ -1,0 +1,34 @@
+# Phase 8: a cheating prover anyone can run, at toy size on a CPU.
+#
+# FlashProve's suite says no row gives cp_verify a proof made by a cheating program
+# (SUITE.md:181), and the authors' lying proofs "are not in this repository, so these trials
+# cannot be repeated from it" (lean/GAPS.md:407). This plan runs a cheating prover that IS in
+# this repository (cheating-prover/toy.cpp) against FlashProve's own verifier, at toy size.
+#
+# Build it first with machine/build-cheating-prover.sh. Each lie is a complete, well-formed
+# proof of a false statement; the plan records whether the verifier refused it and at which
+# check. A forgery that is ACCEPTED exits with code 9, which stops the run as a false accept.
+#
+# cheating-prover/README.md says what each lie is and what to do if one is accepted.
+
+phase = "8"
+title = "A cheating prover at toy size"
+
+# First: the honest prover will not lie. Told to assert a false statement, it aborts at its own
+# sumcheck self-check. This is why a cheating prover has to deviate from the honest code.
+[[step]]
+id = "honest-prover-cannot-lie"
+title = "The honest prover aborts rather than assert a false statement"
+command = '"$FPAUDIT_REPO/bin-cheating-prover/toy" can-the-honest-prover-lie'
+expect.exit_code = 0
+expect.some_line = ['^  the honest prover, told to assert a false statement, aborted on signal \d+$']
+
+# Then the cheating prover: an honest control that must be accepted, and each lie, which must be
+# refused. The last line counts them. Exit code 9 (a forgery accepted) stops the whole run.
+[[step]]
+id = "toy-cheats"
+title = "Each toy forgery, given to the C++ verifier"
+command = '"$FPAUDIT_REPO/bin-cheating-prover/toy" all'
+expect.exit_code = 0
+expect.last_line = '^cheating prover: \d+ lie(s)? tried, \d+ refused, 0 accepted; honest control accepted$'
+stop_if_exit = [9]

@@ -1,0 +1,5 @@
+control:
+  honest            39728 bytes  ACCEPT
+cheating prover:
+  seam-false-row    40112 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim
+cheating prover: 1 lie tried, 1 refused, 0 accepted; honest control accepted
