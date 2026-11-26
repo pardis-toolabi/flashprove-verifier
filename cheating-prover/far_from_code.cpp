@@ -18,9 +18,13 @@
 // one place. Below, that one name is pointed at a routine of ours that calls the real encode()
 // and then, for as many rows as it is told, changes the symbols.
 //
+// Usage: far_from_code [write <a new, empty folder>]
+// With "write" it makes the same proofs at the size FlashProve's second verifier reads and writes
+// them as files for it (tests/new/second/toy_check.py --cheats), as toy.cpp does for its lies.
+//
 // Exit code: 0 the honest control was accepted and every such commitment refused; 1 the control
-// was refused; 2 bad parameters; 9 A COMMITMENT FAR FROM THE CODE WAS ACCEPTED (see README.md,
-// "If a forgery is accepted").
+// was refused, or a file could not be written; 2 bad parameters or a wrong call; 9 A COMMITMENT
+// FAR FROM THE CODE WAS ACCEPTED (see README.md, "If a forgery is accepted").
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
@@ -28,6 +32,7 @@
 #include <map>
 #include <memory>
 #include <set>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -61,28 +66,17 @@ inline void encode_then_bend(const Code &code, const F *message, const F *tail, 
 #include "toy/product.h"
 #include "toy/toy_coins.h"
 
+#include "common.h"
+
 using namespace blk;
+using namespace cheating_prover;
 
 namespace {
-
-constexpr int EXIT_ACCEPTED = 9;
-constexpr u64 WITNESS_KEY = 20;  // fixes the witness and the randomness, so a run repeats
-
-// The same toy run as in toy.cpp.
-ToyRun small_run() {
-  Setting set = setting_goldilocks();
-  set.hash_block_bytes = HASH_BLOCK_BYTES;
-  set.target = 32;
-  set.set_work(ErrorKind::QUERY, Scope::REQUEST, 8);
-  return toy_size(set, 10, 13, 9, {StageChoice{1, 1, 12, 10}, StageChoice{0, 0, 12, 12}});
-}
 
 // FlashProve's honest prover on an honest witness. bent_rows: how many of the first rows that
 // the engine encodes (the rows a, b, c, in this order) are changed after encoding.
 std::vector<u8> prove(const ToyRun &run, int bent_rows) {
-  Table abc(1, 3, run.shape.codes.base[0].ell);
-  ToyCoins(WITNESS_KEY).fill(abc.a.data(), 2 * abc.len);
-  for (size_t i = 0; i < abc.len; i++) abc.set(2, i, abc.at(0, i) * abc.at(1, i));
+  const Table abc = honest_witness(run);
   EngineCpu engine;
   ToyCoins coins(WITNESS_KEY);
   Writer proof;
@@ -100,10 +94,23 @@ bool report(const ToyRun &run, const char *name, const std::vector<u8> &proof) {
   return ok;
 }
 
+// The two commitments that are tried: how many rows are changed, and a name for each.
+struct Commitment {
+  int bent_rows;
+  const char *words;  // for the table that main() prints
+  const char *name;   // for the file that "write" makes
+};
+constexpr Commitment COMMITMENTS[] = {{1, "row a changed", "far-row-a"}, {3, "rows a, b, c changed", "far-rows-a-b-c"}};
+
 }  // namespace
 
-int main() {
-  const ToyRun run = small_run();
+int main(int argc, char **argv) {
+  const bool write = argc == 3 && std::string(argv[1]) == "write";
+  if (argc != 1 && !write) {
+    std::printf("usage: far_from_code [write <a new, empty folder>]\n");
+    return 2;
+  }
+  const ToyRun run = write ? run_for_the_second_verifier() : small_run();
   if (run.plan->refused()) {
     std::printf("bad parameters: %s\n", run.plan->why_not().c_str());
     return 2;
@@ -120,11 +127,24 @@ int main() {
   std::printf("control:\n");
   const bool honest_ok = report(run, "a codeword (honest)", prove(run, 0));
   std::printf("commitments to a word far from the code:\n");
+  const std::string stem = write ? std::string(argv[2]) + "/product" : "";
+  bool written = !write || write_run(stem, run);
   int accepted = 0, tried = 0;
-  tried++, accepted += report(run, "row a changed", prove(run, 1)) ? 1 : 0;
-  tried++, accepted += report(run, "rows a, b, c changed", prove(run, 3)) ? 1 : 0;
+  for (const Commitment &c : COMMITMENTS) {
+    const std::vector<u8> proof = prove(run, c.bent_rows);
+    const char *why = nullptr;
+    const bool ok = toy_verify(run, proof.data(), proof.size(), &why);
+    std::printf("  %-22s %5llu symbols changed, %zu bytes  %s%s%s\n", c.words, (unsigned long long)symbols_changed, proof.size(),
+                ok ? "ACCEPT" : "REJECT", ok ? "" : ": ", ok ? "" : why);
+    tried++, accepted += ok ? 1 : 0;
+    if (write) written = write_lie(stem, c.name, proof, ok, why) && written;
+  }
   std::printf("far from the code: %d commitments tried, %d refused, %d accepted; honest control %s\n", tried, tried - accepted, accepted,
               honest_ok ? "accepted" : "REFUSED");
-  if (accepted > 0) return EXIT_ACCEPTED;
+  if (accepted > 0) return EXIT_FORGERY_ACCEPTED;
+  if (!written) {
+    std::printf("could not write every file: the folder must exist and hold none of them yet\n");
+    return 1;
+  }
   return honest_ok ? 0 : 1;
 }

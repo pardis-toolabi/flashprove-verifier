@@ -2,3 +2,5 @@ name	places	setup	words of the C++ verifier	expected	what is false
 seam-false-row	-	product	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	the committed word has one false product; the sum-check runs over the honest word
 last-round	-	product	BASE: the encoding of the masked message differs from the opened symbols at a listed position	refused at D5	an honest proof whose last-round message is moved within the kernel of the linear form
 links-seam	-	links	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	the first link's committed product has one false entry; the later link is proved honestly
+far-row-a	-	product	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	the word committed for row a has every second symbol changed: it is far from the code
+far-rows-a-b-c	-	product	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	the same for the rows a, b and c
