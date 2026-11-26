@@ -27,6 +27,7 @@ Everything here is pinned to FlashProve **0.16.0**, commit
 | 4 | Which check refuses each altered file? | Of 901 places where the verifier can say no, the tests make 101 refuse something. 2,048 more one-bit changes reach nothing new. | [results/coverage.md](results/coverage.md) |
 | 4 | Can an altered proof make the verifier hash more than it planned? | Not one of 2,137 altered copies did. None cost more than the honest proof. | [results/hash-calls.md](results/hash-calls.md) |
 | 6 | Do `cp_verify` and the parser in front of the Lean verifier refuse the same altered proofs? | At the 276 digests that only `cp_verify` reads, yes: 363 altered copies, all refused by both. Four had been tried before. | [results/two-readers.md](results/two-readers.md) |
+| 8 | Does the verifier refuse a proof from a cheating program (not just an altered file)? | At toy size, yes: a runnable cheating prover's forgery is refused at the check the design relies on. The honest prover cannot even make the lie. | [results/cheating-prover.md](results/cheating-prover.md) |
 
 Phases 5 to 9 (the Lean verifier, the agreement of the two verifiers, fresh proofs from a GPU,
 a cheating prover) need rented machines and have not been run, apart from the one part of
@@ -43,6 +44,7 @@ by itself on anything smaller.
 | [`results/`](results/) | One report per phase, the journal the log is made from, full outputs, and the tables. |
 | [`plans/`](plans/) | Each phase as a list of commands with what the docs say they must print. |
 | [`fpaudit/`](fpaudit/) | The small Python runner that executes a plan and writes the journal. |
+| [`cheating-prover/`](cheating-prover/) | A cheating prover on FlashProve's own library: forged toy proofs given to the C++ verifier. |
 | [`crates/`](crates/) | The Rust tools: `refusal-sites` (which check refused what), `byte-sweep` (one-bit copies of a proof), `hash-calls` (hash calls per call, next to the plan), `two-readers` (one altered proof, two readers), and two small libraries they share, `recorded-calls` and `workers`. |
 | [`tools/`](tools/) | `recording-cp-verify`, a stand-in that lets FlashProve's tests run against a copy of the verifier that counts, `counting-cp-verify.cpp`, the one file added to make the copy that counts hash calls, and `twice_opened_digests.py`, which finds the digests only one verifier needs. |
 | [`machine/`](machine/) | The test machine as a container, and the script that builds the Rust tools. |
