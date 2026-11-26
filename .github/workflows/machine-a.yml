@@ -23,6 +23,10 @@ on:
         description: "Build this repository's Rust tools first (phase4-hash-calls needs them)"
         type: boolean
         default: false
+      clang:
+        description: "Use Machine A plus clang (phase8-coverage needs it)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +39,8 @@ jobs:
       FPAUDIT_MACHINE: github-hosted-runner
       PLANS: ${{ inputs.plans }}
       SET: ${{ inputs.set }}
+      # machine/container.sh reads it: any value picks the image with clang.
+      WITH_CLANG: ${{ inputs.clang && '1' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
