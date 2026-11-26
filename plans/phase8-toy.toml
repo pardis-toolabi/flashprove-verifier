@@ -51,3 +51,15 @@ expect.exit_code = 0
 expect.last_line = '^links: 1 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
 expect.some_line = ['^product: 2 cheating provers. proofs, ALL REFUSED AS EXPECTED$']
 stop_if_exit = [9]
+
+# An honest test, not a lie (cheating-prover/lawful_count.cpp). SUITE.md lists among the things
+# no row tests "that the verifier's lookup routines accept a lawful count at a repeated table
+# row". The library's honest prover always counts a key at the first copy of a repeated row; this
+# program runs the library's own lookup fixture with the counts at the later copy, and split
+# over both. All of them are lawful, so the verifier must accept every one.
+[[step]]
+id = "lawful-count"
+title = "The lookup accepts a lawful count at a repeated table row"
+command = '"$FPAUDIT_REPO/bin-cheating-prover/lawful_count"'
+expect.exit_code = 0
+expect.last_line = '^lookup with a repeated table row: 3 lawful ways of counting tried, 3 accepted; the proofs all differ$'

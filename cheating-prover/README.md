@@ -25,10 +25,22 @@ The deviations are named "cheats", after the stored files:
 | cheat | the lie | where the design should catch it |
 |---|---|---|
 | `seam-false-row` | commit one word to the Merkle tree, run the sumcheck over another | the proximity test: the opened columns do not satisfy the sumcheck's linear claim |
+| `links-seam` | the same, in the first of a chain of linked products | the same check, at the one proximity test that ends the chain |
+| `last-round` | an honest proof whose last-round message is moved within the kernel of the linear form | the last-round check that the message, encoded again, matches the opened columns |
 
-Each cheat commits a word for which the statement is false, then does everything else by the
-book, so the proof is refused — if it is refused — only by the check the design relies on, not by
-a broken hash.
+Each cheat changes one thing and does everything else by the book, so the proof is refused — if
+it is refused — only by the check the design relies on, not by a broken hash. Every forgery is
+also written to a file and given to FlashProve's second verifiers in Python, which must refuse it
+at the same check.
+
+## One program here does not lie
+
+`lawful_count.cpp` is an honest test. `SUITE.md` says no row tests "that the verifier's lookup
+routines accept a lawful count at a repeated table row". The library's honest prover always
+counts a key at the first copy of a repeated row, so its tests never show the verifier any other
+lawful count. This program runs the library's own lookup fixture with the counts at the later
+copy, and split over both, and the verifier must accept. It is here because it is built the same
+way as the lies: on the library, without editing it.
 
 ## If a forgery is accepted
 

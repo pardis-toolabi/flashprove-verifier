@@ -117,10 +117,39 @@ One limit. The second verifiers read only runs whose mask words are as long as t
 and `links_check.py` only runs of three links. So the three files are made at those sizes
 (39,984, 39,600 and 61,760 bytes), not at the sizes of the first table. The lies are the same.
 
+## An honest test: a lawful count at a repeated table row
+
+One of the six untested checks is not about a lie at all. `SUITE.md` says no row tests "that
+the verifier's lookup routines accept a lawful count at a repeated table row".
+
+The lookup argument shows that every key is a row of a public table. The prover sends, for each
+table row, how many keys it counts there. When a row's value stands in the table twice, a key
+with that value may be counted at either copy. FlashProve's honest prover always picks the first
+copy (`lkp_count()`, `blocks/iop/lkp.h`), so no test of the library ever shows the verifier
+another lawful count. A verifier that refused one would turn away an honest prover written
+differently.
+
+`cheating-prover/lawful_count.cpp` runs the library's own lookup fixture "a table laid twice"
+(rows 7, 8, 9, 10, each standing twice) with the library's own honest prover, changing only
+where the counts stand:
+
+| where the counts stand | counts moved | proof | verdict |
+|---|---:|---:|---|
+| at the first copy, as the honest prover does | 0 | 161,872 bytes | ACCEPT |
+| at the later copy | 28 | 161,936 bytes | ACCEPT |
+| split over both copies | 13 | 160,240 bytes | ACCEPT |
+
+All three are true statements with a lawful count, the verifier accepts all three, and the three
+proofs differ. So this untested claim holds on this fixture.
+
+What it does not show: one fixture, one witness, and no unlawful count. A count moved to a row
+with another value would be a lie; that is not tried here.
+
 ## What has not been reached yet, and why
 
-Of the six checks `SUITE.md` names, the last-round re-encoding check is now reached (above).
-The rest remain:
+Of the six checks `SUITE.md` names, three are now covered: the last-round re-encoding check and
+the lawful count at a repeated table row (both above), and the approximate range check's own
+test, built and run in [Phase 4](coverage.md). The rest remain:
 
 - **A word far from the code.** `SUITE.md` lists, among the checks no test exercises, that "a
   commitment to a word far from the code is refused ... the committer here always commits to a

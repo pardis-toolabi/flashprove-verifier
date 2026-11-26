@@ -33,7 +33,9 @@ No rented machine is needed for these.
   - [ ] a commitment to a word far from the code. This needs an engine that commits raw
         columns: the CPU engine always commits a codeword.
   - [ ] the first chain and the shared chain using one set of codes, one shape and one table
-  - [ ] a lawful count at a repeated table row in the lookup routines
+  - [x] a lawful count at a repeated table row in the lookup routines
+        (`cheating-prover/lawful_count.cpp`: counts at the later copy, and split over both, are
+        accepted). This one is an honest test, not a lie.
   - [ ] a prover that retries its nonces against a word mixed from two codewords
   - [x] the approximate range check's own test, `tail_twin_test` (built and run in Phase 4)
 - [ ] **The three families of false claims** the authors saw accepted in their own toy tests

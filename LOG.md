@@ -4398,3 +4398,19 @@ python3 -B tests/new/second/links_check.py docs/format "$W" links --cheats "$W" 
 | wall time | 1.3 s |
 | full output | [results/transcripts/github-hosted-runner/20261126T164041Z-phase8-second-verifier.txt](results/transcripts/github-hosted-runner/20261126T164041Z-phase8-second-verifier.txt) |
 
+
+### Phase 8 · The lookup accepts a lawful count at a repeated table row — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/lawful_count"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:43:35+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `lookup with a repeated table row: 3 lawful ways of counting tried, 3 accepted; the proofs all differ` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/container-on-arm64/20261126T164335Z-phase8-lawful-count.txt](results/transcripts/container-on-arm64/20261126T164335Z-phase8-lawful-count.txt) |
+
