@@ -20,5 +20,7 @@ machine/container.sh bash -c '
   # the ones this program does not call would each give a warning.
   g++ $flags -Wno-unused-function -o /audit/bin-cheating-prover/lawful_count /audit/cheating-prover/lawful_count.cpp
   g++ $flags -o /audit/bin-cheating-prover/far_from_code /audit/cheating-prover/far_from_code.cpp
-  echo "built bin-cheating-prover/: toy, lawful_count, far_from_code"
+  # key_and_leaf.cpp uses fixtures of the library too.
+  g++ $flags -Wno-unused-function -o /audit/bin-cheating-prover/key_and_leaf /audit/cheating-prover/key_and_leaf.cpp
+  echo "built bin-cheating-prover/: toy, lawful_count, far_from_code, key_and_leaf"
 '
