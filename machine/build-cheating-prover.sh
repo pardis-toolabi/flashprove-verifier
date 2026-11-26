@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds the cheating prover (cheating-prover/toy.cpp) in the Machine A container, against the
-# FlashProve library in the container's checkout. The program lands in bin-cheating-prover/.
+# Builds the programs of cheating-prover/ in the Machine A container, against the FlashProve
+# library in the container's checkout. They land in bin-cheating-prover/.
 #
 #   machine/build-cheating-prover.sh
 #
-# The program links against FlashProve's blocks/ headers, so it is built where that checkout is:
+# The programs build on FlashProve's blocks/ headers, so they are built where that checkout is:
 # inside the container, after plans/phase0.toml has cloned FlashProve. Nothing in the checkout is
 # changed. The compile line is the library's own (blocks/Makefile): -std=c++17 -O2 -Wall -Wextra
 # -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HASH=1.
@@ -14,7 +14,10 @@ machine/container.sh bash -c '
   set -e
   mkdir -p /audit/bin-cheating-prover
   cd ~/FlashProve
-  g++ -std=c++17 -O2 -Wall -Wextra -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \
-    -o /audit/bin-cheating-prover/toy /audit/cheating-prover/toy.cpp
-  echo "built bin-cheating-prover/toy"
+  flags="-std=c++17 -O2 -Wall -Wextra -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks"
+  g++ $flags -o /audit/bin-cheating-prover/toy /audit/cheating-prover/toy.cpp
+  # lawful_count.cpp uses a fixture of the library that defines helpers for its own test;
+  # the ones this program does not call would each give a warning.
+  g++ $flags -Wno-unused-function -o /audit/bin-cheating-prover/lawful_count /audit/cheating-prover/lawful_count.cpp
+  echo "built bin-cheating-prover/toy and bin-cheating-prover/lawful_count"
 '
