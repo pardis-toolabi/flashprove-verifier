@@ -75,3 +75,17 @@ command = '"$FPAUDIT_REPO/bin-cheating-prover/far_from_code"'
 expect.exit_code = 0
 expect.last_line = '^far from the code: 2 commitments tried, 2 refused, 0 accepted; honest control accepted$'
 stop_if_exit = [9]
+
+# The same two commitments, written as files and given to FlashProve's second verifier in
+# Python, as the step second-verifier does for the other lies.
+[[step]]
+id = "far-from-the-code-second-verifier"
+title = "The second verifier refuses the far-from-the-code commitments too"
+command = """
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/far_from_code" write "$W" || exit $?
+python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^product: 2 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
+stop_if_exit = [9]

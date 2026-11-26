@@ -4430,3 +4430,104 @@ python3 -B tests/new/second/links_check.py docs/format "$W" links --cheats "$W" 
 | wall time | 0.2 s |
 | full output | [results/transcripts/container-on-arm64/20261126T164743Z-phase8-far-from-the-code.txt](results/transcripts/container-on-arm64/20261126T164743Z-phase8-far-from-the-code.txt) |
 
+
+### Phase 8 · The honest prover aborts rather than assert a false statement — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" can-the-honest-prover-lie
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:51:00+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `  (its sumcheck is sum-binding: blocks/iop/psc.h. So a cheating prover must deviate.)` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64/20261126T165100Z-phase8-honest-prover-cannot-lie.txt](results/transcripts/container-on-arm64/20261126T165100Z-phase8-honest-prover-cannot-lie.txt) |
+
+
+### Phase 8 · Each toy forgery, given to the C++ verifier — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" all
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:51:00+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `cheating prover: 3 lies tried, 3 refused, 0 accepted; honest control accepted` |
+| wall time | 0.3 s |
+| full output | [results/transcripts/container-on-arm64/20261126T165100Z-phase8-toy-cheats.txt](results/transcripts/container-on-arm64/20261126T165100Z-phase8-toy-cheats.txt) |
+
+
+### Phase 8 · The same forgeries, given to FlashProve's second verifiers in Python — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/toy" write "$W" || exit $?
+python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv" &&
+python3 -B tests/new/second/links_check.py docs/format "$W" links --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:51:00+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `links: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 0.8 s |
+| full output | [results/transcripts/container-on-arm64/20261126T165100Z-phase8-second-verifier.txt](results/transcripts/container-on-arm64/20261126T165100Z-phase8-second-verifier.txt) |
+
+
+### Phase 8 · The lookup accepts a lawful count at a repeated table row — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/lawful_count"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:51:01+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `lookup with a repeated table row: 3 lawful ways of counting tried, 3 accepted; the proofs all differ` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/container-on-arm64/20261126T165101Z-phase8-lawful-count.txt](results/transcripts/container-on-arm64/20261126T165101Z-phase8-lawful-count.txt) |
+
+
+### Phase 8 · A commitment to a word far from the code is refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/far_from_code"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:51:01+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `far from the code: 2 commitments tried, 2 refused, 0 accepted; honest control accepted` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64/20261126T165101Z-phase8-far-from-the-code.txt](results/transcripts/container-on-arm64/20261126T165101Z-phase8-far-from-the-code.txt) |
+
+
+### Phase 8 · The second verifier refuses the far-from-the-code commitments too — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/far_from_code" write "$W" || exit $?
+python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:51:02+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `product: 2 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/container-on-arm64/20261126T165102Z-phase8-far-from-the-code-second-verifier.txt](results/transcripts/container-on-arm64/20261126T165102Z-phase8-far-from-the-code-second-verifier.txt) |
+

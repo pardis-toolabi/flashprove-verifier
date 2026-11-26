@@ -98,7 +98,7 @@ call no code of the library `blocks/`: their formulas come from the format's tex
 `--cheats` takes forged proofs as files and checks that both verifiers refuse each one at the
 check named beforehand.
 
-The cheating prover writes its three lies as such files, and the second verifiers say:
+The cheating prover writes the three lies of `toy.cpp` as such files, and the second verifiers say:
 
 | lie | named beforehand | the Python verifier | the C++ verifier |
 |---|---|---|---|
@@ -171,6 +171,9 @@ So a commitment to a word far from the code is refused. It is refused at the end
 proximity test, at the linear check of `base_case.h:225`: the positions drawn on the first word
 hit changed symbols, those enter the claim on the next, shorter word, and that word cannot meet
 it.
+
+FlashProve's second verifier, in Python, refuses both commitments too, at the same check
+(`D4 (BASE: the linear check fails)`), when it is given them as files at the size it reads.
 
 Not tried: a word *near* the code, with a few symbols changed. A proximity test accepts such a
 word by design when no drawn position hits a changed symbol; that would be no false accept, and
