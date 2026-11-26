@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Runs one mode of a coverage copy of the cheating prover and keeps the call the way
+# tools/recording-cp-verify keeps a call of cp_verify, so that refusal-sites can read it:
+# the arguments, the output, a status, and the coverage data of that one call.
+#
+#   tools/record-toy-call <coverage copy of cheating-prover/toy> <mode>
+#
+# The status it writes is the VERIFIER's verdict, not the program's exit code: 0 if the proof
+# was accepted, 1 if it was refused. (The program itself ends with 0 when a lie is refused.)
+# refusal-sites counts a place as refusing only if it never fires in an accepted call, so the
+# honest control has to be recorded as accepted and every refused lie as refused.
+#
+# One setting, set by plans/phase8-coverage.toml:
+#   FPAUDIT_CALLS   the folder that collects the calls
+set -u
+
+program=${1:?usage: record-toy-call <coverage copy of toy> <mode>}
+mode=${2:?usage: record-toy-call <coverage copy of toy> <mode>}
+calls=${FPAUDIT_CALLS:?set it to the folder that collects the calls}
+
+call="$calls/call.$mode"
+mkdir -p "$calls" && mkdir "$call" || exit 2
+printf '%s\0' "$mode" > "$call/argv"
+
+LLVM_PROFILE_FILE="$call/%m.profraw" "$program" "$mode" > "$call/stdout" 2> "$call/stderr"
+exit_code=$?
+cat "$call/stdout"
+
+if grep -q ' REJECT' "$call/stdout"; then
+  echo 1 > "$call/status"
+elif grep -q ' ACCEPT' "$call/stdout"; then
+  echo 0 > "$call/status"
+else
+  echo "record-toy-call: $mode printed no verdict" >&2
+  exit 2
+fi
+exit "$exit_code"

@@ -1,0 +1,71 @@
+# Phase 8, measured: which refusal places do the cheating prover's lies reach?
+#
+# results/cheating-prover.md says where each lie is refused by reading the verifier's message.
+# This plan measures it, the way Phase 4 did for cp_verify: the cheating prover is built with
+# clang's coverage, each lie is run by itself, and the tool refusal-sites reads which places
+# fired. The last step sets that table against Phase 4's: which places refuse a lie here that no
+# test there ever made fire?
+#
+# Run it with WITH_CLANG=1 machine/container.sh ..., after machine/build-tools.sh (for
+# refusal-sites) and plans/phase0.toml. Nothing in the checkout is edited.
+
+phase = "8"
+title = "Which refusal places the lies reach"
+
+[environment]
+FPAUDIT_CALLS = "~/coverage-cheating/calls/{run}"
+
+# The library's compile line with clang (blocks/Makefile; without -fno-ipa-modref, which clang
+# does not have) and the two coverage options. The last line counts changed files in the
+# checkout: it must be 0.
+[[step]]
+id = "lies-coverage-build"
+title = "Build the cheating prover with clang's coverage"
+required = true
+command = """
+mkdir -p ~/coverage-cheating
+clang++ --version | head -1
+clang++ -std=c++17 -O2 -Wall -Wextra -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \\
+  -o ~/coverage-cheating/toy "$FPAUDIT_REPO/cheating-prover/toy.cpp" || exit 1
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'
+capture = ["Ubuntu clang version"]
+
+# The honest control and each lie, one call each, so that each has coverage data of its own.
+# The recorder notes the verifier's verdict: accepted for the control, refused for a lie.
+[[step]]
+id = "lies-recorded"
+title = "The honest control and each lie, one recorded call each"
+command = """
+for mode in honest seam-false-row links-seam last-round; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/toy "$mode" || exit $?
+done
+"""
+expect.exit_code = 0
+expect.last_line = '^  last-round +\d+ bytes  REJECT: BASE: the encoding of the masked message differs from the opened symbols at a listed position$'
+stop_if_exit = [9]
+
+[[step]]
+id = "lies-refusal-sites"
+title = "Work out which refusal place fired in which call"
+command = """
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/toy \\
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-lies-recorded
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'
+
+# Phase 4's table from the same kind of machine stands for "what the tests reach".
+[[step]]
+id = "lies-against-phase-4"
+title = "The places that refuse a lie, set against Phase 4's table"
+command = """
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \\
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \\
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE/sites.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^\d+ places refuse something in the later table; \d+ of them never fired in the earlier one$'
