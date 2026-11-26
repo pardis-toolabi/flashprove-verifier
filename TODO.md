@@ -30,8 +30,8 @@ No rented machine is needed for these.
         (`blocks/iop/base_case.h:243`). Phase 4 found this one reached by nothing. The `last-round`
         lie reaches it: an honest proof whose last-round message is perturbed in the kernel of the
         linear form. First run in the repository to show this check refusing a false proof.
-  - [ ] a commitment to a word far from the code. This needs an engine that commits raw
-        columns: the CPU engine always commits a codeword.
+  - [x] a commitment to a word far from the code (`cheating-prover/far_from_code.cpp`: every
+        second symbol changed after encoding; refused at the BASE linear check).
   - [ ] the first chain and the shared chain using one set of codes, one shape and one table
   - [x] a lawful count at a repeated table row in the lookup routines
         (`cheating-prover/lawful_count.cpp`: counts at the later copy, and split over both, are

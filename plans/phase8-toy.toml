@@ -63,3 +63,15 @@ title = "The lookup accepts a lawful count at a repeated table row"
 command = '"$FPAUDIT_REPO/bin-cheating-prover/lawful_count"'
 expect.exit_code = 0
 expect.last_line = '^lookup with a repeated table row: 3 lawful ways of counting tried, 3 accepted; the proofs all differ$'
+
+# A lie the library's own tests cannot tell (cheating-prover/far_from_code.cpp). SUITE.md: "the
+# committer here always commits to a codeword, so no test can commit to a word that is none."
+# This program commits to a word in which every second symbol was changed after encoding, and
+# proves honestly from there. The proximity test is there to refuse exactly this.
+[[step]]
+id = "far-from-the-code"
+title = "A commitment to a word far from the code is refused"
+command = '"$FPAUDIT_REPO/bin-cheating-prover/far_from_code"'
+expect.exit_code = 0
+expect.last_line = '^far from the code: 2 commitments tried, 2 refused, 0 accepted; honest control accepted$'
+stop_if_exit = [9]

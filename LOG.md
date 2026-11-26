@@ -4414,3 +4414,19 @@ python3 -B tests/new/second/links_check.py docs/format "$W" links --cheats "$W" 
 | wall time | 0.2 s |
 | full output | [results/transcripts/container-on-arm64/20261126T164335Z-phase8-lawful-count.txt](results/transcripts/container-on-arm64/20261126T164335Z-phase8-lawful-count.txt) |
 
+
+### Phase 8 · A commitment to a word far from the code is refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/far_from_code"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:47:43+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `far from the code: 2 commitments tried, 2 refused, 0 accepted; honest control accepted` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/container-on-arm64/20261126T164743Z-phase8-far-from-the-code.txt](results/transcripts/container-on-arm64/20261126T164743Z-phase8-far-from-the-code.txt) |
+

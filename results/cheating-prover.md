@@ -145,30 +145,61 @@ proofs differ. So this untested claim holds on this fixture.
 What it does not show: one fixture, one witness, and no unlawful count. A count moved to a row
 with another value would be a lie; that is not tried here.
 
+## A word far from the code
+
+`SUITE.md` lists among the things no row tests: "That a commitment to a word far from the code
+is refused, which is what the proximity test is for: the committer here always commits to a
+codeword, so no test can commit to a word that is none."
+
+The committer always commits to a codeword because the CPU engine encodes the rows itself.
+`cheating-prover/far_from_code.cpp` lets it encode and then changes every second symbol of the
+word before the Merkle tree is built over it. No hash is broken: the tree, the root and every
+opening are of the changed word. Everything else is FlashProve's honest prover, called
+unchanged, on an honest witness.
+
+The code here has length 8,192 and 1,041 coefficients, so two codewords differ in at least 7,152
+symbols. A changed row differs from its own codeword in 4,096 symbols and from every other
+codeword in at least 3,056. No codeword is near it.
+
+| what was committed | symbols changed | verdict | the check that refused it |
+|---|---:|---|---|
+| codewords (the honest control) | 0 | ACCEPT | |
+| row `a` changed | 4,096 | REJECT | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| rows `a`, `b`, `c` changed | 12,288 | REJECT | the same |
+
+So a commitment to a word far from the code is refused. It is refused at the end of the
+proximity test, at the linear check of `base_case.h:225`: the positions drawn on the first word
+hit changed symbols, those enter the claim on the next, shorter word, and that word cannot meet
+it.
+
+Not tried: a word *near* the code, with a few symbols changed. A proximity test accepts such a
+word by design when no drawn position hits a changed symbol; that would be no false accept, and
+it is not the claim tested here.
+
 ## What has not been reached yet, and why
 
-Of the six checks `SUITE.md` names, three are now covered: the last-round re-encoding check and
-the lawful count at a repeated table row (both above), and the approximate range check's own
-test, built and run in [Phase 4](coverage.md). The rest remain:
+Of the six checks `SUITE.md` names, four are now covered: the last-round re-encoding check, the
+lawful count at a repeated table row and the word far from the code (all above), and the
+approximate range check's own test, built and run in [Phase 4](coverage.md). Two remain:
 
-- **A word far from the code.** `SUITE.md` lists, among the checks no test exercises, that "a
-  commitment to a word far from the code is refused ... the committer here always commits to a
-  codeword, so no test can commit to a word that is none." We confirm the cause: the CPU engine
-  (`blocks/engine/engine_cpu.h`) encodes the message rows into a codeword itself, so a prover
-  that goes through it cannot commit a non-codeword. Reaching the proximity test's distance
-  check needs an engine that commits raw columns, which is a larger change; it is not done here.
-- **The lookup, membership, folding and link checks.** These live in the key-and-entry and links
-  toys, not in `product`. The repository stores forgeries for them (`LKP_WRONG_ROOT`,
-  `MEMBER_OTHER_SUM`, `FOLDEQ_OTHER_ROW`, `LINK_ONE_CELL`, `WF_KEY_OUTSIDE`), each expected to be
-  refused. A runnable cheating prover for those toys is the next step.
+- **One set of codes for a request's first chain and the shared chain.** `SUITE.md` says that
+  without this check "a claim on another matrix was accepted in a test program". It belongs to
+  whole proofs of a request, not to the toy runs, so it needs the files a GPU makes.
+- **A prover that retries its nonces** against a word mixed from two codewords. That is a search
+  for a lucky proof, and it is not built here.
+
+Also open: the lookup, membership, folding and link lies of the key-and-entry toy. The
+repository stores forgeries for them (`LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `FOLDEQ_OTHER_ROW`,
+`LINK_ONE_CELL`, `WF_KEY_OUTSIDE`), each expected to be refused; a cheating prover for that toy
+that a reader can run is not written yet.
 
 ## What this does not show
 
 - **Toy size, synthetic data, CPU.** The `product` run has no model, no key file, no stored
   table. A forgery of `cp_verify` on the real format (Phase 8 at the small model, needing a GPU)
   is a separate, larger task.
-- **Three lies so far,** reaching two different checks. More, reaching more of the 785 checks
-  Phase 4 found unreached, are the point of the phase.
+- **Four lies and one honest test so far,** reaching two different checks. More, reaching more
+  of the 785 checks Phase 4 found unreached, are the point of the phase.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader
   can rebuild.

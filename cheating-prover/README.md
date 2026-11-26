@@ -27,6 +27,7 @@ The deviations are named "cheats", after the stored files:
 | `seam-false-row` | commit one word to the Merkle tree, run the sumcheck over another | the proximity test: the opened columns do not satisfy the sumcheck's linear claim |
 | `links-seam` | the same, in the first of a chain of linked products | the same check, at the one proximity test that ends the chain |
 | `last-round` | an honest proof whose last-round message is moved within the kernel of the linear form | the last-round check that the message, encoded again, matches the opened columns |
+| far from the code (`far_from_code.cpp`) | commit to a word in which every second symbol was changed after encoding, then prove honestly | the proximity test, which exists to refuse exactly this |
 
 Each cheat changes one thing and does everything else by the book, so the proof is refused — if
 it is refused — only by the check the design relies on, not by a broken hash. Every forgery is
