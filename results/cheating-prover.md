@@ -90,6 +90,30 @@ Reaching it needs a message sent from inside `base_prove`, so the cheating prove
 `base_prove` and `iopp_prove` (`blocks/iop/base_case.h`, `blocks/iop/iopp.h`) and changes one
 marked block; a reader can diff the copies against the library to see that nothing else differs.
 
+### Measured, not only read
+
+The lines above come from the verifier's messages. `plans/phase8-coverage.toml` measures the
+same thing the way Phase 4 did: the cheating prover is built with clang's coverage, the honest
+control and each lie run as one call each, and `refusal-sites` reads which places fired. A place
+counts as refusing only if it fires in a refused call and not in the accepted one.
+
+| place | what it is | lies that fire it | in Phase 4's table |
+|---|---|---|---|
+| `blocks/iop/base_case.h:225` | the linear check | `seam-false-row`, `links-seam` | refused there too |
+| `blocks/iop/base_case.h:243` | the last-round re-encoding check | `last-round` | **never fired** |
+| `blocks/chain/session.h:65` | the session's verdict after a rejected chain | all three | **never fired** |
+| `blocks/chain/rounds.h:867`, `:946` | the chain noting and reporting a refusal | all three | refused there too |
+| `blocks/toy/product.h:371`, `blocks/toy/segments.h:270` | the toy verifiers passing the refusal on | by toy | not in `cp_verify` |
+
+Seven places refuse something; two of them never fired in any of Phase 4's 4,803 calls. One is
+the re-encoding check, as read above. The other, `session.h:65`, is not a check of its own: it
+is where a verifier session answers "not accepted" after one of its chains was refused, a line
+`cp_verify`'s calls never passed through.
+
+The table is [`coverage-of-the-lies/`](coverage-of-the-lies/). It covers the three lies of
+`toy.cpp`; the commitments far from the code print the same message as the seam lies and were
+not measured this way.
+
 ## Refused by two verifiers, not one
 
 FlashProve has second verifiers for the toy runs, written in Python

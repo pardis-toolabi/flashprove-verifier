@@ -4531,3 +4531,82 @@ python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" 
 | wall time | 0.4 s |
 | full output | [results/transcripts/container-on-arm64/20261126T165102Z-phase8-far-from-the-code-second-verifier.txt](results/transcripts/container-on-arm64/20261126T165102Z-phase8-far-from-the-code-second-verifier.txt) |
 
+
+### Phase 8 · Build the cheating prover with clang's coverage — as expected
+
+```sh
+mkdir -p ~/coverage-cheating
+clang++ --version | head -1
+clang++ -std=c++17 -O2 -Wall -Wextra -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \
+  -o ~/coverage-cheating/toy "$FPAUDIT_REPO/cheating-prover/toy.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:52:57+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 15.8 s |
+| printed | `Ubuntu clang version 18.1.3 (1ubuntu1)` |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261126T165257Z-phase8-lies-coverage-build.txt](results/transcripts/container-on-arm64-with-clang/20261126T165257Z-phase8-lies-coverage-build.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165257Z-phase8-lies-coverage-build` |
+
+
+### Phase 8 · The honest control and each lie, one recorded call each — as expected
+
+```sh
+for mode in honest seam-false-row links-seam last-round; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/toy "$mode" || exit $?
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:53:13+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `  last-round          39664 bytes  REJECT: BASE: the encoding of the masked message differs from the opened symbols at a listed position` |
+| wall time | 1.0 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261126T165313Z-phase8-lies-recorded.txt](results/transcripts/container-on-arm64-with-clang/20261126T165313Z-phase8-lies-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165313Z-phase8-lies-recorded` |
+
+
+### Phase 8 · Work out which refusal place fired in which call — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/toy \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-lies-recorded
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:53:14+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.5 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261126T165314Z-phase8-lies-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261126T165314Z-phase8-lies-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165314Z-phase8-lies-refusal-sites` |
+
+
+### Phase 8 · The places that refuse a lie, set against Phase 4's table — as expected
+
+```sh
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-26T16:53:14+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `7 places refuse something in the later table; 2 of them never fired in the earlier one` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261126T165314Z-phase8-lies-against-phase-4.txt](results/transcripts/container-on-arm64-with-clang/20261126T165314Z-phase8-lies-against-phase-4.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261126T165314Z-phase8-lies-against-phase-4` |
+

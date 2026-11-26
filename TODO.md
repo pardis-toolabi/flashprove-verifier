@@ -42,9 +42,10 @@ No rented machine is needed for these.
       (`docs/limits-all-rows.tsv`, row RES-51): a public input that is in no query, a public fact
       stated twice, and public parameters under which a test says nothing. No released test puts
       a cheating prover to the rules that closed them (R0.4, R0.5, R13.5, R14.9).
-- [~] **Say which refusal place each lie reaches.** Done by reading: both lies refuse at
-      `blocks/iop/base_case.h:225`, a site the Phase 4 table also reaches. A clang-coverage build
-      of the cheating prover, to place every line it runs, is still open.
+- [x] **Say which refusal place each lie reaches.** Measured with clang's coverage
+      (`plans/phase8-coverage.toml`): the three lies of `toy.cpp` fire seven refusal places, two
+      of which never fired in Phase 4. Not measured this way yet: the far-from-the-code
+      commitments.
 - [x] **Run `plans/phase8-toy.toml` on a GitHub machine** (workflow "Phase 8 on real
       hardware"): both lies refused there too, on an Intel Xeon with the SHA extensions.
 
