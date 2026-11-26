@@ -56,7 +56,7 @@ byte breaks a hash first. A cheating prover reaches it on the first try.
 
 ## Which refusal site each lie reaches
 
-Both lies are refused at the same source line, `blocks/iop/base_case.h:225`:
+The two seam lies are refused at the same source line, `blocks/iop/base_case.h:225`:
 
 ```
 if (left != target_star + lambda * S.target)
