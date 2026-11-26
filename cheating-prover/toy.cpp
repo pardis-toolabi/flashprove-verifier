@@ -9,13 +9,15 @@
 // It changes nothing in the checkout. It only reads the library's headers and runs its
 // prover and verifier on data of its own.
 //
-// Usage: toy-cheating-prover [all | honest | can-the-honest-prover-lie | <cheat name>]
+// Usage: toy-cheating-prover [all | honest | can-the-honest-prover-lie | <cheat name> | write <folder>]
 // Exit code: 0 the honest control was accepted and every forgery refused; 1 the honest
 // control was refused or a run failed; 2 a wrong argument or bad parameters; 9 A FORGERY
 // WAS ACCEPTED (a soundness break: see cheating-prover/README.md, "If a forgery is accepted").
 #include <cstdio>
 #include <cstring>
+#include <iterator>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <sys/wait.h>
@@ -43,6 +45,16 @@ ToyRun small_run() {
   set.target = 32;
   set.set_work(ErrorKind::QUERY, Scope::REQUEST, 8);
   return toy_size(set, 10, 13, 9, {StageChoice{1, 1, 12, 10}, StageChoice{0, 0, 12, 12}});
+}
+
+// The same run with mask words as long as main words. FlashProve's second verifier, in Python,
+// reads only runs of that shape, so the forgeries written for it are made at this size.
+ToyRun run_for_the_second_verifier() {
+  Setting set = setting_goldilocks();
+  set.hash_block_bytes = HASH_BLOCK_BYTES;
+  set.target = 32;
+  set.set_work(ErrorKind::QUERY, Scope::REQUEST, 8);
+  return toy_size(set, 10, 13, 13, {StageChoice{1, 1, 12, 12}, StageChoice{0, 0, 12, 12}});
 }
 
 // The honest witness: three rows a, b, c with c = a * b, from a fixed key.
@@ -130,6 +142,14 @@ std::vector<u8> seam_false_row(const ToyRun &run) {
   ch.finish();
   pr.st.require_all_tested();
   return proof.bytes();
+}
+
+// Writes bytes to a new file. Returns false if it could not, so a caller can stop.
+bool write_file(const std::string &path, const void *bytes, size_t size) {
+  std::FILE *file = std::fopen(path.c_str(), "wbx");  // x: never overwrite
+  if (!file) return false;
+  const bool whole = std::fwrite(bytes, 1, size, file) == size;
+  return std::fclose(file) == 0 && whole;
 }
 
 // Prints one verdict line and returns whether the proof was accepted.
@@ -422,6 +442,44 @@ int main(int argc, char **argv) {
                 tried == 1 ? "lie" : "lies", tried - accepted, accepted, honest_ok ? "accepted" : "REFUSED");
     if (accepted > 0) return EXIT_FORGERY_ACCEPTED;
     return honest_ok ? 0 : 1;
+  }
+  // Writes the product run's forgeries as files, for FlashProve's second verifier
+  // (tests/new/second/toy_check.py --cheats): the run's parameters and public file, each forged
+  // proof, and beside each the C++ verifier's verdict on it.
+  if (mode == "write") {
+    if (argc < 3) {
+      std::printf("usage: toy-cheating-prover write <a new, empty folder>\n");
+      return 2;
+    }
+    const ToyRun run = run_for_the_second_verifier();  // in place of the run above
+    if (run.plan->refused()) {
+      std::printf("bad parameters: %s\n", run.plan->why_not().c_str());
+      return 2;
+    }
+    const std::string stem = std::string(argv[2]) + "/product";
+    Binder binder(TOY_LABEL, run.plan);
+    (void)toy_bind(binder, run.shape, run.stages);
+    bool written = write_file(stem + ".parameters", binder.parameter_bytes().data(), binder.parameter_bytes().size()) &&
+                   write_file(stem + ".configuration", run.shape.text.data(), run.shape.text.size());
+    const std::pair<std::string, std::vector<u8>> lies[] = {{"seam-false-row", seam_false_row(run)}, {"last-round", last_round(run)}};
+    int accepted = 0;
+    for (const auto &[name, proof] : lies) {
+      const char *why = nullptr;
+      const bool ok = toy_verify(run, proof.data(), proof.size(), &why);
+      show(name.c_str(), proof, ok, why);
+      accepted += ok ? 1 : 0;
+      const std::string words = ok ? "ACCEPTED" : why;
+      written = written && write_file(stem + ".cheat-" + name + ".proof", proof.data(), proof.size()) &&
+                write_file(stem + ".cheat-" + name + ".txt", words.data(), words.size());
+    }
+    if (accepted > 0) return EXIT_FORGERY_ACCEPTED;
+    if (!written) {
+      std::printf("could not write every file: the folder must exist and hold none of them yet\n");
+      return 1;
+    }
+    std::printf("written: the product run's parameters and public file, and %zu forged proofs, each with the C++ verifier's verdict\n",
+                std::size(lies));
+    return 0;
   }
   std::printf("unknown mode: %s\n", mode.c_str());
   return 2;
