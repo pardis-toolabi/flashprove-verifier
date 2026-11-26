@@ -27,7 +27,7 @@ Everything here is pinned to FlashProve **0.16.0**, commit
 | 4 | Which check refuses each altered file? | Of 901 places where the verifier can say no, the tests make 101 refuse something. 2,048 more one-bit changes reach nothing new. | [results/coverage.md](results/coverage.md) |
 | 4 | Can an altered proof make the verifier hash more than it planned? | Not one of 2,137 altered copies did. None cost more than the honest proof. | [results/hash-calls.md](results/hash-calls.md) |
 | 6 | Do `cp_verify` and the parser in front of the Lean verifier refuse the same altered proofs? | At the 276 digests that only `cp_verify` reads, yes: 363 altered copies, all refused by both. Four had been tried before. | [results/two-readers.md](results/two-readers.md) |
-| 8 | Does the verifier refuse a proof from a cheating program (not just an altered file)? | At toy size, yes: a runnable cheating prover's forgery is refused at the check the design relies on. The honest prover cannot even make the lie. | [results/cheating-prover.md](results/cheating-prover.md) |
+| 8 | Does the verifier refuse a proof from a cheating program (not just an altered file)? | At toy size, yes. A cheating prover that anyone can build makes five forged proofs; the C++ verifier and FlashProve's Python verifiers refuse every one. One lie fires a check that no test had reached. Three of the six checks the suite calls untested are now tested here. | [results/cheating-prover.md](results/cheating-prover.md) |
 
 Phases 5 to 9 (the Lean verifier, the agreement of the two verifiers, fresh proofs from a GPU,
 a cheating prover) need rented machines and have not been run, apart from the one part of
@@ -45,9 +45,9 @@ by itself on anything smaller.
 | [`results/`](results/) | One report per phase, the journal the log is made from, full outputs, and the tables. |
 | [`plans/`](plans/) | Each phase as a list of commands with what the docs say they must print. |
 | [`fpaudit/`](fpaudit/) | The small Python runner that executes a plan and writes the journal. |
-| [`cheating-prover/`](cheating-prover/) | A cheating prover on FlashProve's own library: forged toy proofs given to the C++ verifier. |
+| [`cheating-prover/`](cheating-prover/) | A cheating prover on FlashProve's own library: forged toy proofs given to the C++ verifier and to FlashProve's Python verifiers, and one honest test of the lookup. |
 | [`crates/`](crates/) | The Rust tools: `refusal-sites` (which check refused what), `byte-sweep` (one-bit copies of a proof), `hash-calls` (hash calls per call, next to the plan), `two-readers` (one altered proof, two readers), and two small libraries they share, `recorded-calls` and `workers`. |
-| [`tools/`](tools/) | `recording-cp-verify`, a stand-in that lets FlashProve's tests run against a copy of the verifier that counts, `counting-cp-verify.cpp`, the one file added to make the copy that counts hash calls, and `twice_opened_digests.py`, which finds the digests only one verifier needs. |
+| [`tools/`](tools/) | `recording-cp-verify`, a stand-in that lets FlashProve's tests run against a copy of the verifier that counts, `counting-cp-verify.cpp`, the one file added to make the copy that counts hash calls, `twice_opened_digests.py`, which finds the digests only one verifier needs, and two small helpers for measuring which refusal places the lies reach. |
 | [`machine/`](machine/) | The test machine as a container, and the script that builds the Rust tools. |
 | [`.github/workflows/`](.github/workflows/) | The same phases on GitHub's x86-64 machines. |
 
@@ -64,6 +64,10 @@ machine/build-tools.sh                                          # the Rust tools
 WITH_CLANG=1 machine/container.sh python3 -m fpaudit run plans/phase4.toml
 machine/container.sh python3 -m fpaudit run plans/phase4-hash-calls.toml
 machine/container.sh python3 -m fpaudit run plans/phase6-two-readers.toml
+
+machine/build-cheating-prover.sh                                 # the cheating prover, for Phase 8
+machine/container.sh python3 -m fpaudit run plans/phase8-toy.toml
+WITH_CLANG=1 machine/container.sh python3 -m fpaudit run plans/phase8-coverage.toml
 ```
 
 Each step prints the command, its output and whether the result is what the docs say. A run
