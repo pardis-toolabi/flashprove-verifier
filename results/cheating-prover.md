@@ -53,6 +53,40 @@ This refusal site is one of the 901 in the [Phase 4 map](coverage.md): `BASE` in
 test. A byte-flip sweep (Phase 4) never reaches a `BASE` *linear-claim* refusal, because a flipped
 byte breaks a hash first. A cheating prover reaches it on the first try.
 
+## Which refusal site each lie reaches
+
+Both lies are refused at the same source line, `blocks/iop/base_case.h:225`:
+
+```
+if (left != target_star + lambda * S.target)
+  return V.ch.refuse("BASE: the masked message in the proof does not satisfy the linear claim");
+```
+
+That line is in the [Phase 4 map](coverage.md) of 901 refusal sites. There it is reached too:
+the full verifier's altered-file tests fired it 223 times. So the cheating prover and the
+released tests meet at one check, from opposite sides -- the tests by damaging a real proof, the
+cheating prover by building a false one.
+
+**The check right below it has never fired.** `base_case.h:243` is the last-round re-encoding
+check:
+
+```
+if (symbol_at(cj, x, m[j].data(), r[j].data()) != masked)
+  return V.ch.refuse("BASE: the encoding of the masked message differs from the opened symbols at a listed position");
+```
+
+It is the first of the six checks `SUITE.md` says no run has shown refusing a false proof
+(`SUITE.md:183`). In the Phase 4 table its reach is **never**: no suite row and no byte-flip in
+the 2,048-copy sweep made it fire. Our two lies do not reach it either: they fail the linear
+check at line 225 first.
+
+To reach line 243 a forgery has to **pass** line 225 and still fail here: send a masked message
+that satisfies the one linear equation but whose re-encoding differs from the committed columns
+at a drawn position. Line 225 is a single equation over many entries, so such a message exists;
+building one means sending a tampered masked message from inside `base_prove`, a deeper cheat
+than the seam. That is the next target, and the one that would turn an untested soundness check
+into a tested one.
+
 ## What has not been reached yet, and why
 
 - **A word far from the code.** `SUITE.md` lists, among the checks no test exercises, that "a

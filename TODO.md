@@ -28,6 +28,10 @@ No rented machine is needed for these.
   - [ ] whole proof: `SEAM_OTHER_MATRIX`, `SEAM_FALSE_ROW`, `SEAM_V_FITTED`
 - [ ] **One lie for each check the suite says nothing tests** (`SUITE.md:183` to `188`):
   - [ ] the last-round check that the re-encoded word matches the opened symbols
+        (`blocks/iop/base_case.h:243`). Phase 4 found this one reached by nothing. A cheat
+        reaches it by passing the linear check at line 225 and failing the re-encoding: send a
+        masked message that satisfies the one linear equation but whose columns do not match the
+        committed tree. This needs a tampered message from inside `base_prove`.
   - [ ] a commitment to a word far from the code. This needs an engine that commits raw
         columns: the CPU engine always commits a codeword.
   - [ ] the first chain and the shared chain using one set of codes, one shape and one table
