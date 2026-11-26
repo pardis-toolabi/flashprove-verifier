@@ -19,5 +19,6 @@ machine/container.sh bash -c '
   # lawful_count.cpp uses a fixture of the library that defines helpers for its own test;
   # the ones this program does not call would each give a warning.
   g++ $flags -Wno-unused-function -o /audit/bin-cheating-prover/lawful_count /audit/cheating-prover/lawful_count.cpp
-  echo "built bin-cheating-prover/toy and bin-cheating-prover/lawful_count"
+  g++ $flags -o /audit/bin-cheating-prover/far_from_code /audit/cheating-prover/far_from_code.cpp
+  echo "built bin-cheating-prover/: toy, lawful_count, far_from_code"
 '
