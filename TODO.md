@@ -14,8 +14,8 @@ No rented machine is needed for these.
       two links gives a 54,072-byte proof, refused at `BASE: the masked message in the proof does
       not satisfy the linear claim`.
 - [x] **Give every forgery to the second verifier too.** FlashProve's Python verifiers
-      (`tests/new/second/toy_check.py` and `links_check.py`, mode `--cheats`) refuse all three
-      lies at the same checks as the C++ verifier.
+      (`tests/new/second/toy_check.py`, `links_check.py` and `files_check.py`, mode `--cheats`)
+      refuse all nine lies at the same checks as the C++ verifier.
 - [~] **Rebuild the stored forgeries.** `examples/protocol-toy-false-files/LIST.tsv` lists 12
       forged files whose makers are not released. Each is rebuilt as one named lie and compared
       with the stored file; nothing is searched for.
@@ -29,7 +29,8 @@ No rented machine is needed for these.
   - [x] key file `FOLDEQ_OTHER_ROW`: `key-fold-other-tail` makes it anew, the same bytes as the
         stored file.
   - [ ] key file: `LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `KEY_ROOT_OF_ANOTHER_TABLE`. Each lies
-        inside one step of the committer.
+        inside one step of the committer. (`key-other-combination` is a lie of our own in the
+        same step as `MEMBER_OTHER_SUM`; it is refused, but it is not that file.)
   - [ ] leaf file `BENT_SWAP`: a rearranged honest file, not a prover's lie.
   - [ ] whole proof: `SEAM_OTHER_MATRIX`, `SEAM_FALSE_ROW`, `SEAM_V_FITTED`.
 - [ ] **One lie for each check the suite says nothing tests** (`SUITE.md:183` to `188`):
@@ -39,11 +40,13 @@ No rented machine is needed for these.
         linear form. First run in the repository to show this check refusing a false proof.
   - [x] a commitment to a word far from the code (`cheating-prover/far_from_code.cpp`: every
         second symbol changed after encoding; refused at the BASE linear check).
-  - [ ] the first chain and the shared chain using one set of codes, one shape and one table
+  - [ ] the first chain and the shared chain using one set of codes, one shape and one table.
+        It belongs to whole proofs of a request, which need the files a GPU makes.
   - [x] a lawful count at a repeated table row in the lookup routines
         (`cheating-prover/lawful_count.cpp`: counts at the later copy, and split over both, are
         accepted). This one is an honest test, not a lie.
-  - [ ] a prover that retries its nonces against a word mixed from two codewords
+  - [ ] a prover that retries its nonces against a word mixed from two codewords. Left out on
+        purpose: it is a search for a proof that passes by luck, not one named lie.
   - [x] the approximate range check's own test, `tail_twin_test` (built and run in Phase 4)
 - [ ] **The three families of false claims** the authors saw accepted in their own toy tests
       (`docs/limits-all-rows.tsv`, row RES-51): a public input that is in no query, a public fact
@@ -54,7 +57,7 @@ No rented machine is needed for these.
       of which never fired in Phase 4. Not measured this way yet: the far-from-the-code
       commitments.
 - [x] **Run `plans/phase8-toy.toml` on a GitHub machine** (workflow "Phase 8 on real
-      hardware"): both lies refused there too, on an Intel Xeon with the SHA extensions.
+      hardware"): every lie is refused there too, and the remade forgeries are the same bytes.
 
 ## Needs a rented machine
 
