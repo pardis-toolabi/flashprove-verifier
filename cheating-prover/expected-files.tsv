@@ -1,0 +1,3 @@
+file	name	prover	lines in the caller	statement	expected	what is false
+key	key-cell-outside	cheating-prover/key_and_leaf.cpp	the committed matrix is not the one the proofs run over	false	refused at D4 of OWN	one cell of the committed matrix is 4, just outside its range
+entry	leaf-one-cell	cheating-prover/key_and_leaf.cpp	the copy is not the first table	false	refused at D4 of LINK	the leaf table differs from the first table in one cell
