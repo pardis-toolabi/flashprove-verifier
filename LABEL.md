@@ -97,9 +97,9 @@ All of this is about `verify`, not about `cp_verify`.
   from the code, one set of codes for the first and the shared chain, a repeated table row, nonce
   retries, and the approximate range check. `SUITE.md:183` to `SUITE.md:188`
 - No list gives, for each kind of false input, the test that tries it. `SUITE.md:181`.
-  **Checked here:** we made that list for the CPU tests that hand `cp_verify` a file. Of 901
-  places where the verifier can say no, those tests make 101 refuse something.
-  [results/coverage.md](results/coverage.md)
+  **Checked here:** we made that list for the CPU tests that hand `cp_verify` a file. Of the 307
+  named refusals that an input could reach, those tests make 26 fire (101 of all 901 places).
+  Unit tests and GPU rows are not counted. [results/coverage.md](results/coverage.md)
 - That the programs hide the weights is expected, not known. `guide/what-is-proved.md:30`
 - Proofs are malleable: some bytes can be altered and the proof is still accepted.
   `lean/THEOREM.md:1286`

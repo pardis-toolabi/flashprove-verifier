@@ -24,7 +24,7 @@ Everything here is pinned to FlashProve **0.16.0**, commit
 | 2 | Does the CPU suite pass on a clean machine? | 84 of 105 rows pass and no test saw anything false accepted. One row fails on GitHub's machines for a reason we tracked down. One needs more cores than GitHub gives; its 89 tests pass by hand on a larger machine. 18 need a GPU or extra packages. | [results/phase2.md](results/phase2.md) |
 | 3 | What stands behind a `YES`? | One page: proved in Lean, tested, trusted, not covered. | [LABEL.md](LABEL.md) |
 | 3 | Which gaps can an outsider attack? | Five, cheapest first. | [results/targets.md](results/targets.md) |
-| 4 | Which check refuses each altered file? | Of 901 places where the verifier can say no, the tests make 101 refuse something. 2,048 more one-bit changes reach nothing new. | [results/coverage.md](results/coverage.md) |
+| 4 | Which check refuses each altered file? | Counted for the CPU tests that hand `cp_verify` a file, on the small model: of the 307 named refusals that an input could reach, 26 fired. (Of all 901 places where the verifier can say no, 101 fired; 258 of the 901 are self-checks that no input is meant to reach.) FlashProve's unit tests and its GPU rows are not in this count, so "never fired" here does not mean "never tested". 2,048 more one-bit changes reach nothing new. | [results/coverage.md](results/coverage.md) |
 | 4 | Can an altered proof make the verifier hash more than it planned? | Not one of 2,137 altered copies did. None cost more than the honest proof. | [results/hash-calls.md](results/hash-calls.md) |
 | 6 | Do `cp_verify` and the parser in front of the Lean verifier refuse the same altered proofs? | At the 276 digests that only `cp_verify` reads, yes: 363 altered copies, all refused by both. Four had been tried before. | [results/two-readers.md](results/two-readers.md) |
 | 8 | Does the verifier refuse a proof from a cheating program (not just an altered file)? | At toy size, yes. A cheating prover that anyone can build makes nine forged files; the verifiers refuse every one. One lie fires a check that no test had reached, and two forged files are, bit for bit, stored forgeries whose maker was never released. Three of the six checks the suite calls untested are now tested here. | [results/cheating-prover.md](results/cheating-prover.md) |
@@ -42,6 +42,7 @@ by itself on anything smaller.
 | [`LOG.md`](LOG.md) | Every command that was run: date, machine, exit code, last line, wall time. Generated. |
 | [`LABEL.md`](LABEL.md) | One page: what is proved in Lean, tested, trusted, and not covered. |
 | [`TODO.md`](TODO.md) | What is left to do, in the order it is worth doing. |
+| [`BUGS.md`](BUGS.md) | The two small tooling faults met on the way: what, how found, how serious, whom to tell. |
 | [`results/`](results/) | One report per phase, the journal the log is made from, full outputs, and the tables. |
 | [`plans/`](plans/) | Each phase as a list of commands with what the docs say they must print. |
 | [`fpaudit/`](fpaudit/) | The small Python runner that executes a plan and writes the journal. |
