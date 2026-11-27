@@ -20,6 +20,12 @@ sumcheck self-check (`blocks/iop/psc.h`), because the sumcheck is sum-binding �
 sends the coefficient that the sum fixes. So a cheating prover cannot simply flip a value and run
 the honest code. It has to deviate from the protocol.
 
+Where a lie has to pass through that self-check, the program uses a copy of the sumcheck without
+it ([`psc_that_goes_on.h`](psc_that_goes_on.h) says how, and why honest files are untouched by
+it). Where the library gives no way in for a lie, a routine is copied with the changed lines
+marked, and the program checks on every run that the copy, when it does not lie, makes the
+library's own files byte for byte.
+
 The deviations are named "cheats", after the stored files:
 
 | cheat | the lie | where the design should catch it |
@@ -29,6 +35,9 @@ The deviations are named "cheats", after the stored files:
 | `last-round` | an honest proof whose last-round message is moved within the kernel of the linear form | the last-round check that the message, encoded again, matches the opened columns |
 | far from the code (`far_from_code.cpp`) | commit to a word in which every second symbol was changed after encoding, then prove honestly | the proximity test, which exists to refuse exactly this |
 | `key-cell-outside`, `key-fold-other-tail`, `key-other-combination`, `leaf-one-cell` (`key_and_leaf.cpp`) | a key file or a leaf file whose committed table differs in one cell from the table its proofs are about; a key whose folded row, or whose combination vector, is sent with one entry changed | `check_key()` and `check_entry()`, which `cp_verify`'s stages call |
+| `key-other-sum`, `key-lookup-wrong-table-root`, `key-lookup-wrong-key-root` (`key_and_leaf.cpp`) | a key whose proof sends one value raised by one: the sum that starts the batching step's sum-check, or a root of a lookup's trees | the same checkers |
+| `key-root-of-another-table`, `leaf-bent-swap` (`key_and_leaf.cpp`) | bytes of honest files moved, by no prover: another table's root and answers over the key's own; the leaf file's two openings swapped | the same checkers: a changed root changes every challenge; an opening must lead to its own root |
+| `proof-false-target`, `proof-on-another-matrix` (`whole_proof.cpp`) | a whole proof file, three hash chains: one claim's target raised by one in one request of a batch; or the whole batch proved on another matrix's table under the honest table's name | `check_proof()`, the blocks' side of what `cp_verify`'s request stage runs |
 
 Each cheat changes one thing and does everything else by the book, so the proof is refused — if
 it is refused — only by the check the design relies on, not by a broken hash. Every forgery is

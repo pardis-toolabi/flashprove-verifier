@@ -27,9 +27,9 @@ log every command, and if something false is ever accepted, stop and report it p
 - [x] **`tools.lean_verify.script` once more, alone, in this container.** A run by hand under
       load had three calls not as expected. Alone, through `plans/phase2-lean-script.toml`, all
       344 calls are as expected: it was the load.
-- [ ] **The three families of false claims** (below, row RES-51) are still untouched. They
-      need cheating provers for the library's lookup and range steps, which is weeks of work,
-      not a sweep. Phase 11 took the cheaper row, PS-52.
+- [~] **The three families of false claims** (below, row RES-51): what they led to at their
+      worst is now tried by lying provers and refused; the ways in that the row names are not.
+      Phase 11 took the cheaper row, PS-52.
 
 ## Then: the cheating prover (Phase 8), on a CPU
 
@@ -42,22 +42,21 @@ No rented machine is needed for these.
       (`tests/new/second/toy_check.py`, `links_check.py` and `files_check.py`, mode `--cheats`)
       refuse all nine lies at the same checks as the C++ verifier.
 - [~] **Rebuild the stored forgeries.** `examples/protocol-toy-false-files/LIST.tsv` lists 12
-      forged files whose makers are not released. Each is rebuilt as one named lie and compared
-      with the stored file; nothing is searched for.
-  - [x] leaf file `LINK_ONE_CELL`: `cheating-prover/key_and_leaf.cpp` makes it anew, the same
-        bytes as the stored file.
-  - [~] key file `WF_KEY_OUTSIDE`: the same kind of lie is made and refused with the same
-        words; not the same bytes (another cell).
+      forged files; the makers of eleven are not released. Each is rebuilt as one named lie and
+      compared with the stored file. The table is in `results/cheating-prover.md`.
+  - [x] the same bytes: leaf file `LINK_ONE_CELL`, key files `FOLDEQ_OTHER_ROW` and
+        `MEMBER_OTHER_SUM`, the whole proof `SEAM_FALSE_ROW` (with its honest neighbour), and
+        the leaf file `BENT_SWAP`, which is a script's and which FlashProve's own script makes
+        too.
+  - [~] the same kind, refused with the same words, other bytes: key files `WF_KEY_OUTSIDE`
+        (another cell), `LKP_WRONG_ROOT` (another wrong root), `KEY_ROOT_OF_ANOTHER_TABLE`
+        (another second table); the whole proof `SEAM_OTHER_MATRIX` (another matrix).
   - [~] product `PSC_FALSE_TARGET`, links `SEGMENTS_OTHER_CHAIN`: our `seam-false-row` and
-        `links-seam` are refused at the same check; they are built differently (the sum-check
-        runs over the honest word), so the files differ.
-  - [x] key file `FOLDEQ_OTHER_ROW`: `key-fold-other-tail` makes it anew, the same bytes as the
-        stored file.
-  - [ ] key file: `LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`, `KEY_ROOT_OF_ANOTHER_TABLE`. Each lies
-        inside one step of the committer. (`key-other-combination` is a lie of our own in the
-        same step as `MEMBER_OTHER_SUM`; it is refused, but it is not that file.)
-  - [ ] leaf file `BENT_SWAP`: a rearranged honest file, not a prover's lie.
-  - [ ] whole proof: `SEAM_OTHER_MATRIX`, `SEAM_FALSE_ROW`, `SEAM_V_FITTED`.
+        `links-seam` are refused at the same check; they are built differently. With
+        `psc_that_goes_on.h` the stored product file can probably be made as it was made: a
+        false product, and a sum-check that goes on. Not tried.
+  - [ ] the whole proof `SEAM_V_FITTED`: the false target of `SEAM_FALSE_ROW` with the end value
+        fitted so that the link's own checks hold. The fitted value has to be worked out.
 - [ ] **One lie for each check the suite says nothing tests** (`SUITE.md:183` to `188`):
   - [x] the last-round check that the re-encoded word matches the opened symbols
         (`blocks/iop/base_case.h:243`). Phase 4 found this one reached by nothing. The `last-round`
@@ -73,14 +72,24 @@ No rented machine is needed for these.
   - [ ] a prover that retries its nonces against a word mixed from two codewords. Left out on
         purpose: it is a search for a proof that passes by luck, not one named lie.
   - [x] the approximate range check's own test, `tail_twin_test` (built and run in Phase 4)
-- [ ] **The three families of false claims** the authors saw accepted in their own toy tests
+- [~] **The three families of false claims** the authors saw accepted in their own toy tests
       (`docs/limits-all-rows.tsv`, row RES-51): a public input that is in no query, a public fact
       stated twice, and public parameters under which a test says nothing. No released test puts
       a cheating prover to the rules that closed them (R0.4, R0.5, R13.5, R14.9).
+      What the families led to at their worst is now tried and refused: a key for a matrix with
+      a cell out of range, a false target of a claim on the table, a claim on another matrix.
+      The ways in that the row names are not: they need test programs in which a public input
+      is left out of a first query or is given twice.
 - [x] **Say which refusal place each lie reaches.** Measured with clang's coverage
       (`plans/phase8-coverage.toml`): the three lies of `toy.cpp` fire seven refusal places, two
       of which never fired in Phase 4. Not measured this way yet: the far-from-the-code
-      commitments.
+      commitments, the nine key and leaf lies and the two whole-proof lies.
+- [ ] **Give the two whole-proof lies to FlashProve's Python verifier**
+      (`tests/new/second/proof_check.py --cheats`, a mode that no script of FlashProve runs). It
+      wants, beside each proof, whether the first chain alone refuses; `check_proof()` can say
+      where it stood.
+- [ ] **The seven lies of 27 November on real hardware** (workflow "Phase 8 on real hardware").
+      They have run in the Mac container only.
 - [x] **Run `plans/phase8-toy.toml` on a GitHub machine** (workflow "Phase 8 on real
       hardware"): every lie is refused there too, and the remade forgeries are the same bytes.
 
