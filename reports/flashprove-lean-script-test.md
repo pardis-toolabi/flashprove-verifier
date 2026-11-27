@@ -33,6 +33,8 @@ timeout: the monitored command dumped core
 
 On the failing machine `kernel.core_pattern` is `|/usr/lib/systemd/systemd-coredump ...` and the
 core file limit is `unlimited`. On the passing one the pattern is `core` and the limit is 0.
+I have not told the two settings apart: raising the limit alone, in a container that runs
+x86-64 code through a translator, did not bring the line about.
 
 **Why, as far as I read it.** `lean_verify.sh:274` starts Lean as
 
