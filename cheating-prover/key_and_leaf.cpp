@@ -59,7 +59,8 @@
 // leaf-one-cell (LINK_ONE_CELL), key-fold-other-tail (FOLDEQ_OTHER_ROW), key-other-sum
 // (MEMBER_OTHER_SUM) and leaf-bent-swap (BENT_SWAP).
 //
-// Usage: key_and_leaf [write <a new, empty folder> | map]
+// Usage: key_and_leaf [write <a new, empty folder> | map | only <name>]
+// `only` makes and judges one file: a lie by its name, or honest-key, or honest-leaf.
 // `map` prints where each part of the honest key file begins: the library's own marks
 // (Writer::keep_list(), blocks/iop/message.h) and the kinds of the items between them. It is
 // how the places named in this file and in the write-up were found. (The library writes a leaf
@@ -561,8 +562,9 @@ constexpr Case CASES[] = {
 int main(int argc, char **argv) {
   const bool writing = argc == 3 && std::string(argv[1]) == "write";
   const bool mapping = argc == 2 && std::string(argv[1]) == "map";
-  if (argc != 1 && !writing && !mapping) {
-    std::printf("usage: key_and_leaf [write <a new, empty folder> | map]\n");
+  const bool only = argc == 3 && std::string(argv[1]) == "only";
+  if (argc != 1 && !writing && !mapping && !only) {
+    std::printf("usage: key_and_leaf [write <a new, empty folder> | map | only <a lie's name, honest-key or honest-leaf>]\n");
     return 2;
   }
   const Configured c = configure({toy_file(), toy_model()}, toy_shapes);
@@ -575,6 +577,24 @@ int main(int argc, char **argv) {
     if (!make(c, Lie::NONE, honest)) return 1;
     print_map("the honest key file", honest.key);
     return 0;
+  }
+  if (only) {
+    // One file made and judged, and nothing else: for measuring which of the checker's places
+    // one lie reaches. The last line has the checker's verdict as one word.
+    const std::string asked = argv[2];
+    for (const Case &one : CASES) {
+      const bool is_it = one.honest ? one.lie == Lie::NONE && asked == (one.is_leaf ? "honest-leaf" : "honest-key") : asked == one.name;
+      if (!is_it) continue;
+      Made made;
+      if (!make(c, one.lie, made)) return 1;
+      const Judged &file = one.is_leaf ? made.leaf : made.key;
+      std::printf("  %-45s %6zu bytes  %s%s\n", one.name, file.bytes.size(), file.accepted ? "" : "NO: ", file.words.c_str());
+      std::printf("the checker's verdict: %s\n", file.accepted ? "ACCEPT" : "REJECT");
+      if (!one.honest && file.accepted) return EXIT_FORGERY_ACCEPTED;
+      return one.honest == file.accepted ? 0 : 1;
+    }
+    std::printf("no file of that name\n");
+    return 2;
   }
   int lies = 0, lies_accepted = 0;
   bool controls_ok = true, written = true, in_lies = false;

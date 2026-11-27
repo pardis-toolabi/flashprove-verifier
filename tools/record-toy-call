@@ -4,6 +4,10 @@
 # the arguments, the output, a status, and the coverage data of that one call.
 #
 #   tools/record-toy-call <coverage copy of cheating-prover/toy> <mode>
+#   tools/record-toy-call <coverage copy of key_and_leaf or whole_proof> <name> only
+#
+# The third word, if given, is put in front of the mode: those two programs take
+# "only <name>" to make and judge one file or one batch.
 #
 # The status it writes is the VERIFIER's verdict, not the program's exit code: 0 if the proof
 # was accepted, 1 if it was refused. (The program itself ends with 0 when a lie is refused.)
@@ -22,7 +26,7 @@ call="$calls/call.$mode"
 mkdir -p "$calls" && mkdir "$call" || exit 2
 printf '%s\0' "$mode" > "$call/argv"
 
-LLVM_PROFILE_FILE="$call/%m.profraw" "$program" "$mode" > "$call/stdout" 2> "$call/stderr"
+LLVM_PROFILE_FILE="$call/%m.profraw" "$program" ${3:+"$3"} "$mode" > "$call/stdout" 2> "$call/stderr"
 exit_code=$?
 cat "$call/stdout"
 

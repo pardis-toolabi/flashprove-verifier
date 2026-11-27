@@ -37,7 +37,8 @@
 // ends the process there; psc_that_goes_on.h says how a lie gets past that, and how the third
 // fits its end value.
 //
-// Usage: whole_proof [write <a new, empty folder>]
+// Usage: whole_proof [write <a new, empty folder> | only <name>]
+// `only` makes and judges one batch: honest, or a lie by its name.
 // Exit code: 0 the honest proofs were accepted and every false proof refused; 1 a control failed
 // or a file was not written; 2 bad parameters or a wrong call; 9 A FALSE PROOF WAS ACCEPTED (see
 // README.md, "If a forgery is accepted").
@@ -385,14 +386,34 @@ constexpr Case CASES[] = {
 
 int main(int argc, char **argv) {
   const bool writing = argc == 3 && std::string(argv[1]) == "write";
-  if (argc != 1 && !writing) {
-    std::printf("usage: whole_proof [write <a new, empty folder>]\n");
+  const bool only = argc == 3 && std::string(argv[1]) == "only";
+  if (argc != 1 && !writing && !only) {
+    std::printf("usage: whole_proof [write <a new, empty folder> | only <honest or a lie's name>]\n");
     return 2;
   }
   std::setvbuf(stdout, nullptr, _IOLBF, 0);  // a line at a time, so that what was printed is seen if the library ends the process
   const Configured c = configure({seam_file(4), toy_model()}, toy_shapes);
   if (!c.refused().empty()) {
     std::printf("the toy instance's public files are not admitted: %s\n", c.refused().c_str());
+    return 2;
+  }
+  if (only) {
+    // One batch made and judged, and nothing else: for measuring which of the checker's places
+    // one lie reaches. The last line has check_proof()'s verdict on request 0 as one word.
+    for (const Case &one : CASES) {
+      if (one.lie == Lie::COPY_OF_THE_PROVER || std::string(argv[2]) != one.name) continue;
+      std::vector<Judged> proofs;
+      if (!make(c, one.lie, proofs)) return 1;
+      bool as_it_must = true;
+      for (unsigned n = 0; n < proofs.size(); n++) {
+        std::printf("  request %u, %-6s %7zu bytes  %s%s\n", n, one.false_proof[n] ? "FALSE:" : "true:", proofs[n].bytes.size(), proofs[n].accepted ? "" : "NO: ", proofs[n].words.c_str());
+        if (one.false_proof[n] && proofs[n].accepted) return EXIT_FORGERY_ACCEPTED;
+        as_it_must = as_it_must && one.false_proof[n] != proofs[n].accepted;
+      }
+      std::printf("the checker's verdict on request 0: %s\n", proofs[0].accepted ? "ACCEPT" : "REJECT");
+      return as_it_must ? 0 : 1;
+    }
+    std::printf("no batch of that name\n");
     return 2;
   }
   int false_proofs = 0, false_accepted = 0;
