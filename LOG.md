@@ -6725,3 +6725,26 @@ python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/
 | expected | exit code 0; last line matching `^9 false files, ALL REFUSED AS EXPECTED$` |
 | full output | [results/transcripts/container-on-arm64/20261127T152858Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/container-on-arm64/20261127T152858Z-phase8-key-and-leaf-second-verifier.txt) |
 
+
+### Phase 8 · The Python verifiers refuse the lying key file and leaf file too — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/honest" "$W/false"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_files.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_files.bin" "$W/honest" | tail -1
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W/false" > /dev/null || exit $?
+for leaf in leaf-one-cell leaf-bent-swap; do
+  python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statement" "$W/false/entry.cheat-$leaf.first-table" || exit 1
+done
+python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T15:29:54+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `9 false files, ALL REFUSED AS EXPECTED` |
+| wall time | 41.4 s |
+| full output | [results/transcripts/container-on-arm64/20261127T152954Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/container-on-arm64/20261127T152954Z-phase8-key-and-leaf-second-verifier.txt) |
+
