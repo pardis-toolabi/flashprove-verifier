@@ -22,5 +22,7 @@ machine/container.sh bash -c '
   g++ $flags -o /audit/bin-cheating-prover/far_from_code /audit/cheating-prover/far_from_code.cpp
   # key_and_leaf.cpp uses fixtures of the library too.
   g++ $flags -Wno-unused-function -o /audit/bin-cheating-prover/key_and_leaf /audit/cheating-prover/key_and_leaf.cpp
-  echo "built bin-cheating-prover/: toy, lawful_count, far_from_code, key_and_leaf"
+  # whole_proof.cpp uses the toy instance's test header, as FlashProve's handover_proof.cpp does.
+  g++ $flags -Wno-unused-function -o /audit/bin-cheating-prover/whole_proof /audit/cheating-prover/whole_proof.cpp
+  echo "built bin-cheating-prover/: toy, lawful_count, far_from_code, key_and_leaf, whole_proof"
 '

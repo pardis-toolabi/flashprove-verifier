@@ -5,7 +5,7 @@ This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Code taken from FlashProve
 
-Three files of cheating-prover/ hold code copied or adapted from FlashProve
+Four files of cheating-prover/ hold code copied or adapted from FlashProve
 (https://github.com/anthropics/FlashProve, version 0.16.0, commit
 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c), Copyright 2026 Anthropic PBC, licensed under the
 Apache License, Version 2.0. Each file says at its head what was taken and what was changed.
@@ -20,6 +20,9 @@ Apache License, Version 2.0. Each file says at its head what was taken and what 
       (blocks/frame/check_key.h), copied and changed in one marked line each.
   cheating-prover/psc_that_goes_on.h
       psc_prove (blocks/iop/psc.h), copied and changed in one marked line.
+  cheating-prover/whole_proof.cpp
+      follows blocks/frame/handover_proof.cpp step by step; holds prove_batch
+      (blocks/frame/tests/seam_world.h), copied and changed in three marked places.
 
 FlashProve's own notice reads:
 
