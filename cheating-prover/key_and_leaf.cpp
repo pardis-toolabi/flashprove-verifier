@@ -1,6 +1,9 @@
 // Copyright 2026 the FlashProve verifier check
 // SPDX-License-Identifier: Apache-2.0
 //
+// This file follows FlashProve 0.16.0's blocks/frame/handover_files.cpp step by step (Copyright
+// 2026 Anthropic PBC, Apache License, Version 2.0) and adds the lies. See NOTICE.
+//
 // A lying committer: key files and leaf files, at toy size, whose committed table is not the
 // table their proofs are about.
 //

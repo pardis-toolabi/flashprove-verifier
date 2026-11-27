@@ -1,6 +1,11 @@
 // Copyright 2026 the FlashProve verifier check
 // SPDX-License-Identifier: Apache-2.0
 //
+// Parts of this file are copied from FlashProve 0.16.0, Copyright 2026 Anthropic PBC, licensed
+// under the Apache License, Version 2.0: toy_prove and toy_prove_preamble (blocks/toy/product.h),
+// segments_prove (blocks/toy/segments.h), base_prove (blocks/iop/base_case.h) and iopp_prove
+// (blocks/iop/iopp.h). They are changed only where a comment marks the lie. See NOTICE.
+//
 // A cheating prover for FlashProve's toy "product" run, built on the library blocks/.
 // For each named lie it makes a complete, well-formed proof whose statement is false and
 // hands it to FlashProve's C++ verifier (toy_verify, blocks/toy/product.h). It prints, per

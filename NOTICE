@@ -1,0 +1,29 @@
+An independent check of FlashProve's verifier
+Copyright 2026 the FlashProve verifier check
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Code taken from FlashProve
+
+Two files of cheating-prover/ hold code copied or adapted from FlashProve
+(https://github.com/anthropics/FlashProve, version 0.16.0, commit
+9e2bdd8ff5bf9c62f18263d7dac189b0400b260c), Copyright 2026 Anthropic PBC, licensed under the
+Apache License, Version 2.0. Each file says at its head what was taken and what was changed.
+
+  cheating-prover/toy.cpp
+      toy_prove and toy_prove_preamble (blocks/toy/product.h), segments_prove
+      (blocks/toy/segments.h), base_prove (blocks/iop/base_case.h) and iopp_prove
+      (blocks/iop/iopp.h), copied and changed where marked.
+  cheating-prover/key_and_leaf.cpp
+      follows blocks/frame/handover_files.cpp step by step, with the lies added.
+
+FlashProve's own notice reads:
+
+  FlashProve
+  Copyright 2026 Anthropic PBC
+
+  This product includes software developed at Anthropic PBC (https://www.anthropic.com/).
+
+The other programs here call FlashProve's library and tools from a checkout of that
+repository and copy none of its code. The files under results/ hold the output of FlashProve's
+programs and tests as they were run.
