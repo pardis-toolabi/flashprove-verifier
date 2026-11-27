@@ -1,5 +1,10 @@
 # Phase 10: does a second implementation give `cp_verify`'s answer?
 
+> **Not for publication yet.** One finding on this page could matter for the safety of someone
+> else's project ([below](#the-port-admits-parameter-files-that-cp_verify-refuses)). Its authors
+> have not been told. Until they have, this page and the files under
+> `results/second-verifier/` stay private.
+
 Four other projects build on `cp_verify` ([neighbours.md](neighbours.md)). Two of them wrote it
 again in another language and trust the copy to say what `cp_verify` says. A copy that parts
 from the original on some input is a second verifier with rules of its own.
@@ -25,12 +30,17 @@ core is what that project compiles into a zkVM guest for an on-chain verifier. I
   different names.
 - **A bad parameter file gets no verdict from the port.** Where the library's reader refuses the
   parameter file, `cp_verify` says `NO` and the port says `NOT CHECKED`. The cause is one test
-  turned round. See [below](#a-bad-parameter-file-gets-no-verdict).
+  turned round, and it is 1,088 of 2,870 altered parameter files. See
+  [below](#a-bad-parameter-file-gets-no-verdict).
+- **The port admits three parameter files that `cp_verify` refuses.** `cp_verify` requires
+  eps < 2^48 so that no term of a norm's equations wraps round the field. The port has no such
+  test. This is the one finding here that could matter for soundness, and only for the port.
+  See [below](#the-port-admits-parameter-files-that-cp_verify-refuses).
 - **At full size the port ran out of memory here.** It was killed at 7.5 GB, all this machine's
   container has. `cp_verify` takes 3.4 GB.
 
-None of this is a false accept, and none of it is about `cp_verify`. It is about how far a copy
-can be trusted to stand in for it.
+No proof was accepted by one and refused by the other, and none of this is about `cp_verify`.
+It is about how far a copy can be trusted to stand in for it.
 
 ## What was done
 
@@ -135,8 +145,87 @@ This is the one difference that reaches a whole call, the kind the zkVM guest ma
 program accepts. But `cp_verify` says the file is bad, and the port says nothing was verified,
 which its own usage text tells the caller may be the machine's fault and worth a second try.
 
-How many parameter files this touches is the next step
-(`plans/phase10-second-verifier-more.toml`): every number of every line altered, to both.
+## Every number of the parameter file
+
+`tools/parameter_file_sweep.py` changes each number of each line of the small example's
+`policy.txt` to ten values (0, 1, one less, one more, twice, 2^16, 2^31, 2^32 - 1, 2^32, 2^40),
+removes each line, doubles each line, and asks both verifiers for `-plan accounting` on every
+file: 2,870 files. `cp_verify` plans 243 of them. On 1,733 the two say the same. On 1,137 they
+differ:
+
+| Files | `cp_verify` | The port | |
+|---:|---|---|---|
+| 1,088 | `NO: parameter-.. (policy)`, exit code 1 | `NOT CHECKED: internal-parameter-name`, exit code 5 | the turned-round test above |
+| 35 | `NO: plan-layout` | `NO: plan-layout-diag l=4 m=0 names=["M3", ..] sizes=[(2731, 1536), ..]` | a refusal name with what looks like debugging output in it |
+| 7 | `NO: plan-layout` | `NO: plan-layout-reqframe` | another name |
+| 2 | `NO: plan-tau`, exit code 1 | exit code 101: `thread 'main' panicked at fp-core/src/verifier/stage_links.rs:332:17: plan-tau` | the port ends in a Rust panic (`sec 127`; `work smallness 1 ..`) |
+| 2 | `NO: no-wrap-ledger-eps` | `NO: policy-norm-F` | another name |
+| **3** | **`NO: no-wrap-ledger-eps`, exit code 1** | **`PLAN ONLY`, exit code 4** | **the port admits what `cp_verify` refuses** |
+
+The 1,088 by `cp_verify`'s name: `parameter-stages-shape` 518, `parameter-group-shape` 278,
+`parameter-range` 140, `parameter-line-order` 63, `parameter-table-shape` 36,
+`parameter-one-mask-code` 28, `parameter-own-code` 24, `parameter-line-missing` 1.
+
+## The port admits parameter files that `cp_verify` refuses
+
+The three files set `eps1_hi`, `eps2_hi` or `epsF_hi` to 65536. Each `eps` is written as two
+32-bit halves, so that makes eps = 2^48 + 1.
+
+`cp_verify` refuses, in a planning call and in a whole call alike:
+
+```
+NO: no-wrap-ledger-eps
+```
+
+It is one of a block of no-overflow conditions in `runStage()`
+(`verifier/src/cp_verify.cpp:1520`):
+
+```cpp
+// With five limbs, eps is in the equation for the square root's low 48 bits (vf_norm_digit_rows.h, E1).
+if (residualStreamLimbs == 5) {
+  for (int n = 0; n < 2; n++) need(h.eps[n] < (1ull << 48), "ledger-eps");
+  need(h.epsF < (1ull << 48), "ledger-eps");
+}
+```
+
+`vf_norm_digit_rows.h:118` says what it is for: "With eps < 2^48 (`no-wrap-ledger-eps`) and
+M <= 47 [...] no term reaches 2^51." The verifier checks equations in a field of about 2^64
+elements. They stand for equations between whole numbers only as long as no term wraps round.
+
+The port plans all three files. Checked afterwards by hand, twice, with two builds of the port:
+
+| `eps1_hi` | eps | `cp_verify` | The port |
+|---:|---|---|---|
+| 65535 | 2^48 - 2^32 + 1 | `PLAN ONLY` | `PLAN ONLY` |
+| 65536 | 2^48 + 1 | `NO: no-wrap-ledger-eps` | `PLAN ONLY` |
+| 134217727 | 2^59 - 2^32 + 1 | `NO: no-wrap-ledger-eps` | `PLAN ONLY` |
+| 134217728 | 2^59 + 1 | `NO: policy-norm` | `NO: policy-norm` |
+
+So for eps from 2^48 up to 2^59 the port goes on where `cp_verify` stops. In a whole call on
+the stored proof with such a config, `cp_verify` ends `NO: no-wrap-ledger-eps` and the port
+goes on to the next test and ends `NO: model-statement`, because the stored proof was made
+under another config.
+
+**Read in the port's source, not run:** the names of that whole block of conditions do not
+occur in it. `ledger-eps`, `ledger`, `linear`, `clamp-keys`, `U-xr`, `W-xr`, `guard-radix-FS`,
+`guard-radix-clamp` and `guard-flag-gate-clamp` are in `cp_verify.cpp` between lines 1484 and
+1523 and nowhere under `rust-verifier/fp-core/src/`. The matching block for the output head
+(`no-wrap-H-..`) is there. Only `ledger-eps` was shown by a run; the others would need files
+that change the model's shape.
+
+**What it means, and what it does not.**
+
+- Nothing was accepted. No proof exists under such a file, and making one needs a prover.
+- Whether a false claim can be proved when eps is that large is not known. The condition
+  exists because the authors' argument needs it. That is a reason to keep it, not a proof that
+  its absence can be used.
+- The one who writes the parameter file is the provider. A provider could publish a commitment
+  whose config `cp_verify` refuses outright and a verifier built on the port takes up.
+- It is a matter for the port alone. `cp_verify` does what its sources say.
+
+**Because of this the page is not public.** The port has no security policy and private
+reporting is switched off on its repository. Its authors should hear of it from the owner of
+this repository, in private, before anything here is published.
 
 ## What this does not show
 
@@ -164,7 +253,10 @@ machine/build-tools.sh
 machine/build-second-verifier.sh
 machine/container.sh python3 -m fpaudit run plans/phase0.toml plans/phase1.toml   # once
 machine/container.sh python3 -m fpaudit run plans/phase10-second-verifier.toml
+machine/container.sh python3 -m fpaudit run plans/phase10-second-verifier-more.toml --only parameter-files
 ```
 
-About an hour and a half on 8 translated cores; the bit sweep is an hour of it. One row per
-call lands in `results/second-verifier/<machine>/calls.tsv`.
+The first plan takes about an hour and a half on 8 translated cores; the bit sweep is an hour
+of it. The parameter files take three minutes. One row per call lands in
+`results/second-verifier/<machine>/calls.tsv`, one row per parameter file in
+`parameter-files.tsv` beside it.
