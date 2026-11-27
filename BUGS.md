@@ -4,6 +4,10 @@ Both were found while repeating FlashProve's own tests (0.16.0, commit `9e2bdd8`
 security problem:** in neither case is anything false accepted. They are small faults in the
 tooling around the verifiers, not in a verifier.
 
+A third matter came up later, in another project's copy of the verifier. It is
+[at the end](#3-later-and-in-someone-elses-code-the-rust-port), and it is the one to handle
+with care.
+
 ## 1. A test of the Lean script fails on machines that dump core
 
 **What happens.** `tools/lean-verify/lean_verify_test.sh` makes 344 calls. On every GitHub
@@ -64,7 +68,44 @@ look in the wrong place. The authors could fairly answer "works as designed".
 **See it again.** `plans/phase6-two-readers.toml`. Details: `results/two-readers.md`. (`TODO.md`
 names `tools/parser/parse_files.py`; the cause sits in `tools/audit/cut.py`, which it uses.)
 
-## Who to tell
+## 3. Later, and in someone else's code: the Rust port
+
+**What happens.** Phase 10 gave the same altered files to `cp_verify` and to a Rust port of it
+(`trustless-ai/flashprove-onchain-verifier`), which another project builds an on-chain verifier
+on. `cp_verify` did what its sources say. The port parts from it in two kinds of way.
+
+**The ordinary kind** (nobody accepts anything): its planning calls `-plan request` and
+`-plan arrays` fail even on the unaltered example; a parameter file that the reader refuses gets
+`NOT CHECKED` where `cp_verify` says `NO` (1,088 of 2,870 altered files, one test turned
+round); two files make it panic; some refusals carry other names.
+
+**The kind to handle with care.** `cp_verify` refuses a parameter file whose eps is 2^48 or
+more (`NO: no-wrap-ledger-eps`): the condition keeps a norm's equations from wrapping round the
+field. The port has no such test and goes on, for eps up to 2^59.
+
+**How it was found.** By changing every number of the parameter file, one at a time, and asking
+both programs (`tools/parameter_file_sweep.py`). Three files of 2,870 came out "one plans, the
+other refuses". Then repeated by hand, twice, with two builds, and read in both sources.
+
+**How serious.** Not known, and that is the honest answer. Nothing was accepted: no proof
+exists under such a file, and making one takes a prover and a GPU. But the provider writes the
+parameter file, the missing test is one the reference's own argument needs, and the port is
+meant to stand under an on-chain verifier. Treat it as a possible soundness fault of the port
+until its authors say otherwise. It is not a fault of FlashProve.
+
+**Whom to tell, and how.** The port's authors, **in private first**. Their repository has no
+security policy and private reporting is off, so `reports/rust-port-private-note.md` gives an
+order: a first line that says only that something was found, then the note. The ordinary
+differences can go into a public issue afterwards (`reports/rust-port-differences.md`).
+
+**What it changes for you.** Do not make this repository public while it holds
+`results/second-verifier.md`, the files beside it and these drafts, until the port's authors
+have had the note and some time. Everything else here can be published as it is.
+
+**See it again.** `plans/phase10-second-verifier.toml` and
+`plans/phase10-second-verifier-more.toml`. Details: `results/second-verifier.md`.
+
+## Who to tell about the first two
 
 - **The authors, as two ordinary issues** at `github.com/anthropics/FlashProve/issues`. Neither
   has been reported there. Do not use the security route: `SECURITY.md` is for false accepts.
@@ -77,7 +118,7 @@ names `tools/parser/parse_files.py`; the cause sits in `tools/audit/cut.py`, whi
 ## Other things to know
 
 - **Each report needs** the version, the exact command and its output. Both plans above give
-  that.
+  that, and `reports/` has a draft for each.
 - **Do not oversell them.** In a grant application they are "two small tooling faults found
   along the way". They say that the repetition was done with care, not that the verifier is
   weak.
