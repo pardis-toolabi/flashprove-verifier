@@ -13,7 +13,7 @@
 // (blocks/frame/check.h), on the blocks' own verifiers and without a model. Its tool for the toy
 // instance (handover_proof.cpp) proves two batches of three requests. This program follows that
 // tool for its second batch, the one on the leaf table, with the same matrix, requests and fixed
-// randomness, and lies in one of two ways:
+// randomness, and lies in one of three ways:
 //
 //   proof-on-another-matrix  the whole batch is proved, honestly in all else, on the stored
 //                          table of another matrix, under the root and the name of the honest
@@ -23,6 +23,9 @@
 //   proof-false-target     in the proof of request 0, second link, the target of one claim on
 //                          the matrix goes out one more than the value. The prover is honest in
 //                          all else, and the other two requests of the batch are honest.
+//   proof-target-fitted    the same false target, and the end value that the link's last
+//                          sum-check shows is fitted so that every claim of the link holds. Only
+//                          the claim handed on to the test on the table is false.
 //
 // The repository stores three forged proofs of this batch (examples/protocol-toy-false-files/,
 // folder false/proofs) and two honest proofs of request 1 from the same batches. The released
@@ -30,8 +33,9 @@
 // `const bool lies = c == 0 && l == 1;`. The plan compares what this program writes with the
 // stored files.
 //
-// The second lie makes a sum-check start from a false claim. The honest sum-check ends the
-// process there; psc_that_goes_on.h says how the lie gets past that.
+// The second and third lies make a sum-check start from a false claim. The honest sum-check
+// ends the process there; psc_that_goes_on.h says how a lie gets past that, and how the third
+// fits its end value.
 //
 // Usage: whole_proof [write <a new, empty folder>]
 // Exit code: 0 the honest proofs were accepted and every false proof refused; 1 a control failed
@@ -41,11 +45,19 @@
 #define BLK_TESTED_TABLE_FOR_A_TEST   // as handover_proof.cpp: a test header needs it
 #include "psc_that_goes_on.h"
 
-// batt_shown.h runs the sum-check that the second lie has to get through. Its own includes are
-// read first, so that only it sees the other name.
+// batt_shown.h runs the sum-check that starts from the false claim, and batt.h the one at the
+// request's end, which the third lie hands a false claim on to. The headers that batt.h includes
+// are read first, so that only these two see the other name.
 #include "base.h"
-#include "iop/batt.h"
+#include "field/field.h"
+#include "field/mle.h"
+#include "iop/mask.h"
+#include "iop/summand.h"
+#include "iop/tensor.h"
+#include "numbers/blocks.h"
+#include "numbers/round_names.h"
 #define psc_prove psc_prove_where_a_lie_may_go_on
+#include "iop/batt.h"
 #include "iop/batt_shown.h"
 #undef psc_prove
 
@@ -69,9 +81,10 @@ namespace {
 constexpr size_t FALSE_CLAIM = 0;  // which of a link's claims on the matrix gets the false target
 
 // prove_batch() (blocks/frame/tests/seam_world.h, lines 154 to 302), copied unchanged but for
-// three things, each marked: the parameter `lying` in front, the line that says when to lie, and
-// the one added line that lies.
-static std::vector<std::vector<u8>> prove_batch_false_target(bool lying, const Configured &w, IndexHolder &index, const IndexName &table, const LinMatrix &M, u32 entry,
+// these, each marked: the parameter `lying` in front (0 honest, 1 the false target, 2 the false
+// target with the end value fitted), the line that says when to lie, the one added line that
+// lies, and two added lines that switch the fitting on and off.
+static std::vector<std::vector<u8>> prove_batch_false_target(int lying, const Configured &w, IndexHolder &index, const IndexName &table, const LinMatrix &M, u32 entry,
                                                 const std::vector<std::vector<u8>> &requests, const std::vector<E> &replies, u64 coin_seed,
                                                 std::vector<PadLook> *pads = nullptr, std::vector<Parts> *parts = nullptr) {
   const LinShape &S = w.fixed().lin;
@@ -149,7 +162,7 @@ static std::vector<std::vector<u8>> prove_batch_false_target(bool lying, const C
       segments_rows(P.st, frame.group(), at, std::move(out));
       if (shape.link[l].moments() > 1) frame.later({further()});
       {  // the segment's claims on the matrix, masked by entries of its own mask row
-        const bool lies = lying && c == 0 && l == 1;  // CHANGED: the library's line is "[[maybe_unused]] const bool lies = c == 0 && l == 1;"
+        const bool lies = lying != 0 && c == 0 && l == 1;  // CHANGED: the library's line is "[[maybe_unused]] const bool lies = c == 0 && l == 1;"
         std::vector<TensorRow> claims;
         std::vector<std::vector<E>> w_of;
         for (size_t j = 0; j < CLAIMS; j++) {
@@ -170,8 +183,10 @@ static std::vector<std::vector<u8>> prove_batch_false_target(bool lying, const C
           std::unique_ptr<SumcheckProver<E>> cpu(new SumcheckCpu<E>(sm, v, w_of));
           return cpu;
         };
+        a_lie_fits_its_end_value = lies && lying == 2;  // ADDED: for the second lie, this one sum-check fits its end value
         BattShown left = batt_shown_prove(*r.ch, std::move(claims), P.st.masks(ids[0]), P.st.masks(frame.at_start()[0]),
                                           [p](u32 oracle, u32 i) { return p->behind[oracle].mask.entry(i); }, over_w);
+        a_lie_fits_its_end_value = false;  // ADDED
         own_row(P.st, frame.group(), left);
         rows.push_back(std::move(left.row));
       }
@@ -222,7 +237,7 @@ static std::vector<std::vector<u8>> prove_batch_false_target(bool lying, const C
   return files;
 }
 
-enum class Lie { NONE, COPY_OF_THE_PROVER, ANOTHER_MATRIX, FALSE_TARGET };
+enum class Lie { NONE, COPY_OF_THE_PROVER, ANOTHER_MATRIX, FALSE_TARGET, TARGET_FITTED };
 
 // The holder of one table that gives its name as another's. Asked for its commitment, its name
 // and its record it answers with the table `named`; asked to fold or to open its rows it does so
@@ -271,6 +286,7 @@ struct Judged {
   std::vector<u8> bytes;
   bool accepted = false;
   std::string words;
+  std::string at;  // for a refusal: where check_proof() stood, which chain and which step
 };
 
 const char *yes_word(ProofVerdict v) { return v == ProofVerdict::YES ? "YES" : "YES; proof of work counted"; }
@@ -313,7 +329,7 @@ bool make(const Configured &c, Lie lie, std::vector<Judged> &proofs) {
   if (lie == Lie::NONE) {
     made = prove_batch(c, further, name, M, 1, requests, replies, 62);
   } else if (lie == Lie::COPY_OF_THE_PROVER) {
-    made = prove_batch_false_target(false, c, further, name, M, 1, requests, replies, 62);
+    made = prove_batch_false_target(0, c, further, name, M, 1, requests, replies, 62);
   } else if (lie == Lie::ANOTHER_MATRIX) {
     // THE LIE: the table that is opened, and the matrix that the claims' values come from, are
     // another matrix's. The name under which the batch is proved is the honest leaf table's.
@@ -323,8 +339,8 @@ bool make(const Configured &c, Lie lie, std::vector<Judged> &proofs) {
     TableUnderAnotherName lying_holder(other, further);
     made = prove_batch(c, lying_holder, name, other_matrix, 1, requests, replies, 62);
   } else {
-    a_lie_goes_on = true;  // the sum-check that starts from the false claim must not end the process
-    made = prove_batch_false_target(true, c, further, name, M, 1, requests, replies, 62);
+    a_lie_goes_on = true;  // a sum-check that starts from a false claim must not end the process
+    made = prove_batch_false_target(lie == Lie::TARGET_FITTED ? 2 : 1, c, further, name, M, 1, requests, replies, 62);
     a_lie_goes_on = false;
   }
   if (made.size() != requests.size()) return false;
@@ -335,11 +351,12 @@ bool make(const Configured &c, Lie lie, std::vector<Judged> &proofs) {
     Judged one;
     one.bytes = made[n];
     Reader file(one.bytes.data(), one.bytes.size());
-    const char *reason = nullptr;
+    const char *reason = nullptr, *at = nullptr;
     ProofFacts facts;
-    const ProofVerdict v = check_proof(c, copy, 1, requests[n], requests[n], replies[n], file, links, nullptr, reason, &facts);
+    const ProofVerdict v = check_proof(c, copy, 1, requests[n], requests[n], replies[n], file, links, nullptr, reason, &facts, &at);
     one.accepted = v != ProofVerdict::NO;
     one.words = one.accepted ? yes_word(v) : (reason ? reason : "refused, with no reason given");
+    one.at = one.accepted || !at ? "" : at;
     proofs.push_back(one);
   }
   return true;
@@ -361,6 +378,7 @@ constexpr Case CASES[] = {
     {Lie::COPY_OF_THE_PROVER, "honest, by the copy of the prover", {false, false, false}},
     {Lie::ANOTHER_MATRIX, "proof-on-another-matrix", {true, true, true}},
     {Lie::FALSE_TARGET, "proof-false-target", {true, false, false}},
+    {Lie::TARGET_FITTED, "proof-target-fitted", {true, false, false}},
 };
 
 }  // namespace
@@ -389,7 +407,8 @@ int main(int argc, char **argv) {
     std::printf("%s:\n", one.name);
     for (unsigned n = 0; n < proofs.size(); n++) {
       const Judged &p = proofs[n];
-      std::printf("  request %u, %-6s %7zu bytes  %s%s\n", n, one.false_proof[n] ? "FALSE:" : "true:", p.bytes.size(), p.accepted ? "" : "NO: ", p.words.c_str());
+      std::printf("  request %u, %-6s %7zu bytes  %s%s%s%s%s\n", n, one.false_proof[n] ? "FALSE:" : "true:", p.bytes.size(), p.accepted ? "" : "NO: ", p.words.c_str(),
+                  p.at.empty() ? "" : " [", p.at.c_str(), p.at.empty() ? "" : "]");
       if (one.false_proof[n]) false_proofs++, false_accepted += p.accepted ? 1 : 0;
       else controls_ok = controls_ok && p.accepted;
     }

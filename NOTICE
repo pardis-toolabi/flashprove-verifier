@@ -19,10 +19,11 @@ Apache License, Version 2.0. Each file says at its head what was taken and what 
       member_first_prove (blocks/iop/member.h) and make_key_under
       (blocks/frame/check_key.h), copied and changed in one marked line each.
   cheating-prover/psc_that_goes_on.h
-      psc_prove (blocks/iop/psc.h), copied and changed in one marked line.
+      psc_prove (blocks/iop/psc.h), copied, with one line left out and three blocks
+      added, each marked.
   cheating-prover/whole_proof.cpp
       follows blocks/frame/handover_proof.cpp step by step; holds prove_batch
-      (blocks/frame/tests/seam_world.h), copied and changed in three marked places.
+      (blocks/frame/tests/seam_world.h), copied and changed in the marked places.
 
 FlashProve's own notice reads:
 
