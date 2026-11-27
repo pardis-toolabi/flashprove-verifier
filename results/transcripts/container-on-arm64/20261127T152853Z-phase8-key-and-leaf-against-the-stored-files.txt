@@ -1,0 +1,9 @@
+key.file: the same bytes as the stored honest/key-and-entry/key.file
+entry.file: the same bytes as the stored honest/key-and-entry/entry.file
+entry.cheat-leaf-one-cell.file: the same bytes as the stored false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+key.cheat-key-fold-other-tail.file: the same bytes as the stored false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file
+key.cheat-key-other-sum.file: the same bytes as the stored false/key-and-entry/key.cheat-MEMBER_OTHER_SUM.file
+entry.cheat-leaf-bent-swap.file: the same bytes as the stored false/key-and-entry/entry.cheat-BENT_SWAP.file
+key.cheat-key-root-of-another-table.file: other bytes than the stored false/key-and-entry/key.cheat-KEY_ROOT_OF_ANOTHER_TABLE.file
+key.cheat-key-lookup-wrong-table-root.file: other bytes than the stored false/key-and-entry/key.cheat-LKP_WRONG_ROOT.file
+key.cheat-key-cell-outside.file: other bytes than the stored false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
