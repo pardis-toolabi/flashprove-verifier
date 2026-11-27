@@ -161,17 +161,22 @@ stop_if_exit = [9]
 
 # A lying prover for whole proofs (cheating-prover/whole_proof.cpp): the second batch of
 # FlashProve's toy instance, three requests, each proof three hash chains, judged by
-# check_proof(). One lie proves the whole batch on another matrix's table; the other raises one
-# claim's target by one in request 0 and leaves requests 1 and 2 honest, so those two must be
-# accepted. The program also checks that its copy of the batch prover, when it does not lie,
+# check_proof(). One lie proves the whole batch on another matrix's table. Two raise one claim's
+# target by one in request 0 and leave requests 1 and 2 honest, so those must be accepted; the
+# second of them also fits the end value that the link shows, and must get as far as the second
+# chain before it is refused. The program also checks that its copy of the batch prover, when it does not lie,
 # makes the library's own three files.
 [[step]]
 id = "whole-proof-lies"
 title = "Whole proofs from a lying prover are refused, and their honest neighbours accepted"
 command = '"$FPAUDIT_REPO/bin-cheating-prover/whole_proof"'
 expect.exit_code = 0
-expect.last_line = '^whole proofs: 4 false proofs tried, 4 refused, 0 accepted; honest controls accepted$'
-expect.some_line = ['^  the copy of the prover, not lying, makes the same three files as the library.s prover$']
+expect.last_line = '^whole proofs: 5 false proofs tried, 5 refused, 0 accepted; honest controls accepted$'
+expect.some_line = [
+  '^  the copy of the prover, not lying, makes the same three files as the library.s prover$',
+  '^  request 0, FALSE: +\d+ bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim \[first chain: the links\]$',
+  '^  request 0, FALSE: +\d+ bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim \[second chain: a proximity test\]$',
+]
 stop_if_exit = [9]
 
 # FlashProve's own tool for these proofs is built and run into a folder of ours, and our files
@@ -191,6 +196,8 @@ compare() { if cmp -s "$W/ours/$1" "$2"; then echo "$1: the same bytes as $3"; e
 for n in 0 1 2; do compare $n.proof "$W/theirs/on-the-copy/$n.proof" "the tool's on-the-copy/$n.proof"; done
 compare 0.cheat-proof-false-target.proof $stored/false/proofs/0.cheat-SEAM_FALSE_ROW.proof "the stored false/proofs/0.cheat-SEAM_FALSE_ROW.proof"
 compare 1.honest-neighbour-of-proof-false-target.proof $stored/honest/proofs/1.honest-neighbour-of-SEAM_FALSE_ROW.proof "the stored honest/proofs/1.honest-neighbour-of-SEAM_FALSE_ROW.proof"
+compare 0.cheat-proof-target-fitted.proof $stored/false/proofs/0.cheat-SEAM_V_FITTED.proof "the stored false/proofs/0.cheat-SEAM_V_FITTED.proof"
+compare 1.honest-neighbour-of-proof-target-fitted.proof $stored/honest/proofs/1.honest-neighbour-of-SEAM_V_FITTED.proof "the stored honest/proofs/1.honest-neighbour-of-SEAM_V_FITTED.proof"
 compare 0.cheat-proof-on-another-matrix.proof $stored/false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof "the stored false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof"
 """
 expect.exit_code = 0
@@ -200,6 +207,8 @@ expect.some_line = [
   '^2\.proof: the same bytes as the tool.s on-the-copy/2\.proof$',
   '^0\.cheat-proof-false-target\.proof: the same bytes as the stored false/proofs/0\.cheat-SEAM_FALSE_ROW\.proof$',
   '^1\.honest-neighbour-of-proof-false-target\.proof: the same bytes as the stored honest/proofs/1\.honest-neighbour-of-SEAM_FALSE_ROW\.proof$',
+  '^0\.cheat-proof-target-fitted\.proof: the same bytes as the stored false/proofs/0\.cheat-SEAM_V_FITTED\.proof$',
+  '^1\.honest-neighbour-of-proof-target-fitted\.proof: the same bytes as the stored honest/proofs/1\.honest-neighbour-of-SEAM_V_FITTED\.proof$',
 ]
 expect.last_line = '^0\.cheat-proof-on-another-matrix\.proof: other bytes than the stored false/proofs/0\.cheat-SEAM_OTHER_MATRIX\.proof$'
 stop_if_exit = [9]
