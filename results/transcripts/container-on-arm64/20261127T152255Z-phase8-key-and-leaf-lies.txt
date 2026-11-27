@@ -1,0 +1,18 @@
+controls:
+  key, honest                                   503744 bytes  YES; proof of work counted
+  leaf, honest                                  131432 bytes  YES; proof of work counted
+  key, honest, through the folded-row wrapper   503744 bytes  YES; proof of work counted
+  key, honest, through the combination wrapper  503744 bytes  YES; proof of work counted
+  leaf, honest, with its openings watched       131432 bytes  YES; proof of work counted
+      an opening of a stored table: bytes 352 to 24184
+      an opening of a stored table: bytes 24184 to 48728
+a lying committer:
+  key-cell-outside                              500848 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+  key-fold-other-tail                           501576 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+  key-other-combination                         503944 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+  key-other-sum                                 499952 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+  key-root-of-another-table                     503744 bytes  NO: a nonce does not give the proof of work that its round asks for
+      written over: bytes 8 to 232
+  leaf-one-cell                                 131792 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+  leaf-bent-swap                                131432 bytes  NO: the opened columns of the table do not lead to its root
+key and leaf files: 7 lies tried, 7 refused, 0 accepted; honest controls accepted

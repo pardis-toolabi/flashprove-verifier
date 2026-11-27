@@ -6591,3 +6591,69 @@ exit $status
 | wall time | 553.5 s |
 | full output | [results/transcripts/container-on-arm64/20261127T113624Z-phase2-lean-script-by-hand.txt](results/transcripts/container-on-arm64/20261127T113624Z-phase2-lean-script-by-hand.txt) |
 
+
+### Phase 8 · A key file and a leaf file from a lying committer are refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T15:22:55+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `key and leaf files: 7 lies tried, 7 refused, 0 accepted; honest controls accepted` |
+| wall time | 4.2 s |
+| full output | [results/transcripts/container-on-arm64/20261127T152255Z-phase8-key-and-leaf-lies.txt](results/transcripts/container-on-arm64/20261127T152255Z-phase8-key-and-leaf-lies.txt) |
+
+
+### Phase 8 · Our key and leaf files, byte for byte against the stored ones — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare key.file honest/key-and-entry/key.file
+compare entry.file honest/key-and-entry/entry.file
+compare entry.cheat-leaf-one-cell.file false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+compare key.cheat-key-fold-other-tail.file false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file
+compare key.cheat-key-other-sum.file false/key-and-entry/key.cheat-MEMBER_OTHER_SUM.file
+compare entry.cheat-leaf-bent-swap.file false/key-and-entry/entry.cheat-BENT_SWAP.file
+compare key.cheat-key-root-of-another-table.file false/key-and-entry/key.cheat-KEY_ROOT_OF_ANOTHER_TABLE.file
+compare key.cheat-key-cell-outside.file false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T15:22:59+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `key.cheat-key-cell-outside.file: other bytes than the stored false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file` |
+| wall time | 4.4 s |
+| full output | [results/transcripts/container-on-arm64/20261127T152259Z-phase8-key-and-leaf-against-the-stored-files.txt](results/transcripts/container-on-arm64/20261127T152259Z-phase8-key-and-leaf-against-the-stored-files.txt) |
+
+
+### Phase 8 · The Python verifiers refuse the lying key file and leaf file too — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/honest" "$W/false"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_files.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_files.bin" "$W/honest" | tail -1
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W/false" > /dev/null || exit $?
+for leaf in leaf-one-cell leaf-bent-swap; do
+  python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statement" "$W/false/entry.cheat-$leaf.first-table" || exit 1
+done
+python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T15:23:03+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `7 false files, ALL REFUSED AS EXPECTED` |
+| wall time | 39.2 s |
+| full output | [results/transcripts/container-on-arm64/20261127T152303Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/container-on-arm64/20261127T152303Z-phase8-key-and-leaf-second-verifier.txt) |
+

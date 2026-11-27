@@ -1,0 +1,11 @@
+24 altered copies, 0 accepted
+the first table's name: 240 bytes
+the first table's name: 240 bytes
+key	key-cell-outside	expected beforehand: refused at D4 of OWN	the second verifier: D4 in OWN	the C++ reader: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+entry	leaf-one-cell	expected beforehand: refused at D4 of LINK	the second verifier: D4 in LINK	the C++ reader: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+key	key-fold-other-tail	expected beforehand: refused at D4 of U	the second verifier: D4 in U	the C++ reader: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+key	key-other-combination	expected beforehand: refused at D4 of OWN	the second verifier: D4 in OWN	the C++ reader: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+key	key-other-sum	expected beforehand: refused at D4 of OWN	the second verifier: D4 in OWN	the C++ reader: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+key	key-root-of-another-table	expected beforehand: refused at D2	the second verifier: D2 in WF	the C++ reader: a nonce does not give the proof of work that its round asks for	as expected
+entry	leaf-bent-swap	expected beforehand: refused at D3, at the FIRST table's opening	the second verifier: D3 in the first table's opening	the C++ reader: the opened columns of the table do not lead to its root	as expected
+7 false files, ALL REFUSED AS EXPECTED
