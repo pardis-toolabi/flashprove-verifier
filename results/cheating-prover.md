@@ -254,7 +254,8 @@ The plan writes our files and compares them with the stored ones, byte for byte:
 | `key-fold-other-tail` | `false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file` | **the same bytes** |
 | `key-cell-outside` | `false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file` | other bytes |
 
-So two of the eleven can now be made anew, bit for bit: our lying leaf file is the stored
+So two of the eleven could be made anew, bit for bit, by 26 November (the table of all twelve
+is further down): our lying leaf file is the stored
 `LINK_ONE_CELL` forgery, and our key with another tail is the stored `FOLDEQ_OTHER_ROW` forgery.
 Nothing was searched for this. Each lie changes the first entry by one, the first thing one
 would try, and the file came out identical. The same holds on the GitHub machine.
@@ -312,10 +313,11 @@ checkout:
 - [`psc_that_goes_on.h`](../cheating-prover/psc_that_goes_on.h): a copy of the sum-check
   without its self-check. Where a routine of the library calls the sum-check by name, that
   routine's header is read with the name standing for a routine of ours, which is the library's
-  own except while a lie is made.
+  own except while a lie is made. For the fitted lie the copy also keeps the running claim as
+  the verifier will have it.
 - A table holder that gives its name as another table's.
 - Copies of three routines with marked changes: `member_first_prove`, `make_key_under` (one line
-  each) and the toy instance's `prove_batch` (three places). Each copy, without its lie, makes
+  each) and the toy instance's `prove_batch` (five places). Each copy, without its lie, makes
   the library's own files byte for byte, and the programs check that on every run.
 
 ## Whole proofs
@@ -332,9 +334,24 @@ That is the blocks' side of what `cp_verify`'s request stage runs, without a mod
 |---|---|---|---|
 | none: the honest batch | | accepted | accepted |
 | `proof-false-target` | in request 0, second link, the target of one claim on the matrix goes out one more than the value; the prover is honest in all else | NO: `BASE: the masked message in the proof does not satisfy the linear claim` | **accepted**: they are honest, and the lie in their neighbour does not touch them |
+| `proof-target-fitted` | the same false target, and the end value that the link's last sum-check shows is fitted so that every claim of the link holds; only the claim handed on to the test on the table is false | NO: the same message, **in the second chain** | **accepted** |
 | `proof-on-another-matrix` | the whole batch is proved on the stored table of another matrix, under the honest leaf table's root and name | NO: `the opened columns of the table do not lead to its root` | NO, the same: the shared chain itself runs on the other table |
 
 Our honest batch is the tool's own batch, byte for byte.
+
+**Where each false target is caught.** `check_proof()` says where it stood when it refused:
+
+| lie | where it is refused |
+|---|---|
+| `proof-false-target` | `first chain: the links` |
+| `proof-target-fitted` | `second chain: a proximity test` |
+| `proof-on-another-matrix` | `shared chain` |
+
+The first lie leaves the link's own closing claim false, and the link's test finds it. The
+fitted lie is built to get past exactly that: it moves the one value that the link shows so
+that the link's closing claim holds for the verifier too. The whole first chain then passes,
+and so does the shared chain. What is false is the claim that the link hands on, and the last
+test, on the table's own rows in the second chain, refuses it. That test is there for this.
 
 **`proof-false-target` is the stored `SEAM_FALSE_ROW`, byte for byte**, and its request 1 is the
 stored `1.honest-neighbour-of-SEAM_FALSE_ROW.proof`. The stored forgery parts from the tool's
@@ -344,6 +361,14 @@ still carries what the lying build hung its lie on, an unused line:
 ```cpp
 [[maybe_unused]] const bool lies = c == 0 && l == 1;
 ```
+
+**`proof-target-fitted` is the stored `SEAM_V_FITTED`, byte for byte**, and its request 1 is
+the stored honest neighbour of that file. The two stored forgeries with a false target are the
+same up to byte 22,396, sixteen scalars behind the target: the place where the sum-check sends
+its end value. The fit has one solution. The sum-check's closing claim reads
+`<masks> = last - eps * end value` (`psc_rows()`, `blocks/iop/psc.h`), so the end value goes
+out moved by (the verifier's last claim less the prover's own) / eps. That the bytes come out
+the same says that this is what the authors' build did.
 
 `proof-on-another-matrix` is refused with the words of the stored `SEAM_OTHER_MATRIX` and is
 not that file: the authors' other matrix is not known. It matters for another reason. Of the
@@ -362,21 +387,18 @@ made anew" from the repository.
 | `key.cheat-MEMBER_OTHER_SUM` | `key-other-sum` | **the same bytes** |
 | `entry.cheat-LINK_ONE_CELL` | `leaf-one-cell` | **the same bytes** |
 | `0.cheat-SEAM_FALSE_ROW` (a whole proof) | `proof-false-target` | **the same bytes** |
+| `0.cheat-SEAM_V_FITTED` (a whole proof) | `proof-target-fitted` | **the same bytes** |
 | `key.cheat-WF_KEY_OUTSIDE` | `key-cell-outside` | the same kind and the same refusal; another cell |
 | `key.cheat-LKP_WRONG_ROOT` | `key-lookup-wrong-table-root` | the same kind and the same refusal; another wrong root |
 | `key.cheat-KEY_ROOT_OF_ANOTHER_TABLE` | `key-root-of-another-table` | the same kind and the same refusal; another second table |
 | `0.cheat-SEAM_OTHER_MATRIX` (a whole proof) | `proof-on-another-matrix` | the same kind and the same refusal; another matrix |
 | `tiny.cheat-PSC_FALSE_TARGET` (product run) | `seam-false-row` | refused at the same check; built another way |
 | `tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0` (links run) | `links-seam` | refused at the same check; built another way |
-| `0.cheat-SEAM_V_FITTED` (a whole proof) | none | not made |
 | `entry.cheat-BENT_SWAP` (the twelfth: a script's) | `leaf-bent-swap` | the same bytes; FlashProve's own script makes it too |
 
-So four of the eleven are made anew bit for bit, six more have a lie of the same kind that
-anyone can build and that is refused with the same words, and one is open.
-
-`SEAM_V_FITTED` is the subtle one: the same false target as `SEAM_FALSE_ROW`, with the end
-value that the proof shows fitted so that every check of the link holds, and only the claim
-handed on to the second chain false. It needs the fitted value worked out, and was not built.
+So five of the eleven are made anew bit for bit, and each of the other six has a lie of the
+same kind here that anyone can build and that is refused with the same words. With the three
+whole proofs come the two honest proofs that FlashProve stores beside them, the same bytes too.
 
 ## What has not been reached yet, and why
 
@@ -393,7 +415,6 @@ approximate range check's own test, built and run in [Phase 4](coverage.md). Two
 
 Also open:
 
-- **`SEAM_V_FITTED`**, above.
 - **The register's three families of false claims (row RES-51).** What the families led to at
   their worst is now tried by provers anyone can run, and refused: a key for a matrix with an
   entry out of range, a false target of a claim on the table, a claim on another matrix. The
@@ -405,14 +426,14 @@ Also open:
 - **Which refusal places the new lies reach** has not been measured with coverage, as it was
   for the three lies of `toy.cpp`.
 - **FlashProve's Python verifier for whole proofs** (`tests/new/second/proof_check.py`) was not
-  given our two whole-proof lies. One of them is byte for byte a stored file.
+  given our three whole-proof lies. Two of them are byte for byte stored files.
 
 ## What this does not show
 
 - **Toy size, synthetic data, CPU.** No model, and at most a toy matrix. A forgery of
   `cp_verify` on the real format (Phase 8 at the small model, needing a GPU) is a separate,
   larger task.
-- **Sixteen lies and one honest test so far.** They are refused with four different messages of
+- **Seventeen lies and one honest test so far.** They are refused with four different messages of
   the checkers. Most end at one of them, the BASE linear check: that is where a false claim
   lands when every hash is right.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
@@ -420,9 +441,10 @@ Also open:
   can rebuild.
 - **Each lie is the first one would try.** A value raised by one, a table swapped for another.
   None is a search for a proof that passes.
-- **Two machines for the first nine lies, one for the rest.** The lies of 26 November ran in
-  the Mac's translated container and on a GitHub machine with real x86-64 hardware. The seven
-  of 27 November have run in the Mac container only.
+- **Machines.** The nine lies of 26 November and the five new key and leaf lies have run in the
+  Mac's translated container and on a GitHub machine with real x86-64 hardware, with the same
+  verdicts and the same bytes. The three whole-proof lies have run in the Mac container; their
+  run on a GitHub machine is in the log if it has been made.
 
 ## Repeat it
 

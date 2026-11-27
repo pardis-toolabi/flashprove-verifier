@@ -45,9 +45,9 @@ No rented machine is needed for these.
       forged files; the makers of eleven are not released. Each is rebuilt as one named lie and
       compared with the stored file. The table is in `results/cheating-prover.md`.
   - [x] the same bytes: leaf file `LINK_ONE_CELL`, key files `FOLDEQ_OTHER_ROW` and
-        `MEMBER_OTHER_SUM`, the whole proof `SEAM_FALSE_ROW` (with its honest neighbour), and
-        the leaf file `BENT_SWAP`, which is a script's and which FlashProve's own script makes
-        too.
+        `MEMBER_OTHER_SUM`, the whole proofs `SEAM_FALSE_ROW` and `SEAM_V_FITTED` (each with
+        its honest neighbour), and the leaf file `BENT_SWAP`, which is a script's and which
+        FlashProve's own script makes too.
   - [~] the same kind, refused with the same words, other bytes: key files `WF_KEY_OUTSIDE`
         (another cell), `LKP_WRONG_ROOT` (another wrong root), `KEY_ROOT_OF_ANOTHER_TABLE`
         (another second table); the whole proof `SEAM_OTHER_MATRIX` (another matrix).
@@ -55,8 +55,6 @@ No rented machine is needed for these.
         `links-seam` are refused at the same check; they are built differently. With
         `psc_that_goes_on.h` the stored product file can probably be made as it was made: a
         false product, and a sum-check that goes on. Not tried.
-  - [ ] the whole proof `SEAM_V_FITTED`: the false target of `SEAM_FALSE_ROW` with the end value
-        fitted so that the link's own checks hold. The fitted value has to be worked out.
 - [ ] **One lie for each check the suite says nothing tests** (`SUITE.md:183` to `188`):
   - [x] the last-round check that the re-encoded word matches the opened symbols
         (`blocks/iop/base_case.h:243`). Phase 4 found this one reached by nothing. The `last-round`
@@ -83,8 +81,8 @@ No rented machine is needed for these.
 - [x] **Say which refusal place each lie reaches.** Measured with clang's coverage
       (`plans/phase8-coverage.toml`): the three lies of `toy.cpp` fire seven refusal places, two
       of which never fired in Phase 4. Not measured this way yet: the far-from-the-code
-      commitments, the nine key and leaf lies and the two whole-proof lies.
-- [ ] **Give the two whole-proof lies to FlashProve's Python verifier**
+      commitments, the nine key and leaf lies and the three whole-proof lies.
+- [ ] **Give the three whole-proof lies to FlashProve's Python verifier**
       (`tests/new/second/proof_check.py --cheats`, a mode that no script of FlashProve runs). It
       wants, beside each proof, whether the first chain alone refuses; `check_proof()` can say
       where it stood.
