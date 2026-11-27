@@ -30,7 +30,12 @@ stock GitHub machine, which sends a newcomer looking for a fault in the verifier
 there.
 
 **Not known yet.** We saw two machines, one of each outcome. The core-file limit and the core
-pattern were not varied apart.
+pattern were not varied apart. One try on 27 November, in the Mac container: with the core-file
+limit raised to `unlimited` and the pattern left at `core`, no line was added and `lean.err`
+ended at the bound. So the limit alone does not bring the fault about there, on a translated
+machine. Which of the two settings does it on real hardware is still open, and the report should
+say so. (That try ran by hand while other runs loaded the machine, and three other calls were
+not as expected under both limits. It is not a result; the row must be run again alone.)
 
 **See it again.** `plans/phase2-lean-script.toml`. Details: `results/phase2.md`, "One row fails
 on every GitHub machine".
