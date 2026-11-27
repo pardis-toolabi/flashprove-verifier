@@ -6445,3 +6445,78 @@ python3 "$FPAUDIT_REPO/tools/two_verifiers_table.py" --out "$FPAUDIT_REPO/result
 | set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T110519Z-phase10-two-verifiers-table` |
 | set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
 
+
+### Phase 10 · Every number of the parameter file altered, planning calls, to both — DIFFERS FROM THE DOCS
+
+```sh
+W=$(mktemp -d)/work
+python3 "$FPAUDIT_REPO/tools/parameter_file_sweep.py" --verifier bin/cp_verify --second ~/second/fp-host \
+  --config examples/accepted-proof/config --work ${W:?} --jobs 6 \
+  --out "$FPAUDIT_REPO/results/second-verifier/$FPAUDIT_MACHINE/parameter-files.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:08:39+00:00 |
+| machine | container-on-arm64 |
+| exit code | 3 |
+| last line | `2870 parameter files: the first verifier plans 243; the two differ on 1137; on 3 one plans and the other does not` |
+| wall time | 186.9 s |
+| expected | exit code 0; last line matching `^\d+ parameter files: the first verifier plans \d+; the two differ on 0; on 0 one plans and the other does not$` |
+| full output | [results/transcripts/container-on-arm64/20261127T110839Z-phase10-parameter-files.txt](results/transcripts/container-on-arm64/20261127T110839Z-phase10-parameter-files.txt) |
+
+
+### Phase 11 · Build FlashProve's planning tool, outside the checkout — as expected
+
+```sh
+mkdir -p ~/params && g++ -std=c++17 -O2 -Wall -Wextra -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks blocks/frame/cp_frame.cpp -o ~/params/cp_frame || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:11:48+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 22.3 s |
+| full output | [results/transcripts/container-on-arm64/20261127T111148Z-phase11-frame-build.txt](results/transcripts/container-on-arm64/20261127T111148Z-phase11-frame-build.txt) |
+
+
+### Phase 11 · Planning calls on the released full-size parameter file — as expected
+
+```sh
+C=examples/full-size/config
+~/params/cp_frame -plan request $C/policy.txt | grep -E '^(table|hiding):'; echo "cp_frame: exit code ${PIPESTATUS[0]}"
+bin/cp_verify -plan accounting $C 128 | tail -n 1; echo "cp_verify: exit code ${PIPESTATUS[0]}"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:12:10+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `cp_verify: exit code 4` |
+| wall time | 4.4 s |
+| full output | [results/transcripts/container-on-arm64/20261127T111210Z-phase11-released-files.txt](results/transcripts/container-on-arm64/20261127T111210Z-phase11-released-files.txt) |
+
+
+### Phase 11 · A table of one row, and tables with room for no batch — as expected
+
+```sh
+W=$(mktemp -d)
+second=(); if [ -x ~/second/fp-host ]; then second=(--second ~/second/fp-host); fi
+python3 "$FPAUDIT_REPO/tools/table_line_forms.py" --checkout . --frame ~/params/cp_frame --verifier bin/cp_verify \
+  "${second[@]}" --work ${W:?} --out "$FPAUDIT_KEEP/forms.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:12:14+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `166 files: cp_verify plans 2 with a table of one row and 61 whose table bears no batch; the second verifier differs from cp_verify on 5` |
+| wall time | 979.1 s |
+| full output | [results/transcripts/container-on-arm64/20261127T111214Z-phase11-table-line-forms.txt](results/transcripts/container-on-arm64/20261127T111214Z-phase11-table-line-forms.txt) |
+| kept files | [results/kept/container-on-arm64/20261127T111214Z-phase11-table-line-forms](results/kept/container-on-arm64/20261127T111214Z-phase11-table-line-forms) |
+
