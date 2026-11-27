@@ -6748,3 +6748,45 @@ python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/
 | wall time | 41.4 s |
 | full output | [results/transcripts/container-on-arm64/20261127T152954Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/container-on-arm64/20261127T152954Z-phase8-key-and-leaf-second-verifier.txt) |
 
+
+### Phase 8 · Whole proofs from a lying prover are refused, and their honest neighbours accepted — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/whole_proof"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T15:40:06+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `whole proofs: 4 false proofs tried, 4 refused, 0 accepted; honest controls accepted` |
+| wall time | 4.0 s |
+| full output | [results/transcripts/container-on-arm64/20261127T154006Z-phase8-whole-proof-lies.txt](results/transcripts/container-on-arm64/20261127T154006Z-phase8-whole-proof-lies.txt) |
+
+
+### Phase 8 · Our proofs, byte for byte against FlashProve's tool and the stored files — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/ours" "$W/theirs" "$W/theirs/on-the-first-table" "$W/theirs/on-the-copy"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_proof.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_proof.bin" "$W/theirs" > "$W/theirs.log" 2>&1
+[ -s "$W/theirs/on-the-copy/2.proof" ] || { echo "FlashProve's tool wrote no proofs"; tail -3 "$W/theirs.log"; exit 1; }
+"$FPAUDIT_REPO/bin-cheating-prover/whole_proof" write "$W/ours" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/ours/$1" "$2"; then echo "$1: the same bytes as $3"; else echo "$1: other bytes than $3"; fi; }
+for n in 0 1 2; do compare $n.proof "$W/theirs/on-the-copy/$n.proof" "the tool's on-the-copy/$n.proof"; done
+compare 0.cheat-proof-false-target.proof $stored/false/proofs/0.cheat-SEAM_FALSE_ROW.proof "the stored false/proofs/0.cheat-SEAM_FALSE_ROW.proof"
+compare 1.honest-neighbour-of-proof-false-target.proof $stored/honest/proofs/1.honest-neighbour-of-SEAM_FALSE_ROW.proof "the stored honest/proofs/1.honest-neighbour-of-SEAM_FALSE_ROW.proof"
+compare 0.cheat-proof-on-another-matrix.proof $stored/false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof "the stored false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T15:40:10+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0.cheat-proof-on-another-matrix.proof: other bytes than the stored false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof` |
+| wall time | 37.8 s |
+| full output | [results/transcripts/container-on-arm64/20261127T154010Z-phase8-whole-proofs-against-the-stored-files.txt](results/transcripts/container-on-arm64/20261127T154010Z-phase8-whole-proofs-against-the-stored-files.txt) |
+

@@ -1,0 +1,18 @@
+honest:
+  request 0, true:   577340 bytes  YES; proof of work counted
+  request 1, true:   577764 bytes  YES; proof of work counted
+  request 2, true:   577388 bytes  YES; proof of work counted
+honest, by the copy of the prover:
+  request 0, true:   577340 bytes  YES; proof of work counted
+  request 1, true:   577764 bytes  YES; proof of work counted
+  request 2, true:   577388 bytes  YES; proof of work counted
+  the copy of the prover, not lying, makes the same three files as the library's prover
+proof-on-another-matrix:
+  request 0, FALSE:  580340 bytes  NO: the opened columns of the table do not lead to its root
+  request 1, FALSE:  578636 bytes  NO: the opened columns of the table do not lead to its root
+  request 2, FALSE:  578036 bytes  NO: the opened columns of the table do not lead to its root
+proof-false-target:
+  request 0, FALSE:  579540 bytes  NO: BASE: the masked message in the proof does not satisfy the linear claim
+  request 1, true:   577556 bytes  YES; proof of work counted
+  request 2, true:   578596 bytes  YES; proof of work counted
+whole proofs: 4 false proofs tried, 4 refused, 0 accepted; honest controls accepted

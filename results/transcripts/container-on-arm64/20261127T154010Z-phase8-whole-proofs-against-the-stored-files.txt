@@ -1,0 +1,6 @@
+0.proof: the same bytes as the tool's on-the-copy/0.proof
+1.proof: the same bytes as the tool's on-the-copy/1.proof
+2.proof: the same bytes as the tool's on-the-copy/2.proof
+0.cheat-proof-false-target.proof: the same bytes as the stored false/proofs/0.cheat-SEAM_FALSE_ROW.proof
+1.honest-neighbour-of-proof-false-target.proof: the same bytes as the stored honest/proofs/1.honest-neighbour-of-SEAM_FALSE_ROW.proof
+0.cheat-proof-on-another-matrix.proof: other bytes than the stored false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof
