@@ -16,8 +16,9 @@ Apache License, Version 2.0. Each file says at its head what was taken and what 
       (blocks/iop/iopp.h), copied and changed where marked.
   cheating-prover/key_and_leaf.cpp
       follows blocks/frame/handover_files.cpp step by step, with the lies added; holds
-      member_first_prove (blocks/iop/member.h) and make_key_under
-      (blocks/frame/check_key.h), copied and changed in one marked line each.
+      member_first_prove (blocks/iop/member.h), make_key_under
+      (blocks/frame/check_key.h) and psc_prove (blocks/iop/psc.h), copied and changed in
+      one marked line each.
 
 FlashProve's own notice reads:
 
