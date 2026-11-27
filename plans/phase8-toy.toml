@@ -98,7 +98,7 @@ id = "key-and-leaf-lies"
 title = "A key file and a leaf file from a lying committer are refused"
 command = '"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"'
 expect.exit_code = 0
-expect.last_line = '^key and leaf files: 7 lies tried, 7 refused, 0 accepted; honest controls accepted$'
+expect.last_line = '^key and leaf files: 9 lies tried, 9 refused, 0 accepted; honest controls accepted$'
 stop_if_exit = [9]
 
 # The repository stores honest and forged key and leaf files of the same toy instance
@@ -120,6 +120,7 @@ compare key.cheat-key-fold-other-tail.file false/key-and-entry/key.cheat-FOLDEQ_
 compare key.cheat-key-other-sum.file false/key-and-entry/key.cheat-MEMBER_OTHER_SUM.file
 compare entry.cheat-leaf-bent-swap.file false/key-and-entry/entry.cheat-BENT_SWAP.file
 compare key.cheat-key-root-of-another-table.file false/key-and-entry/key.cheat-KEY_ROOT_OF_ANOTHER_TABLE.file
+compare key.cheat-key-lookup-wrong-table-root.file false/key-and-entry/key.cheat-LKP_WRONG_ROOT.file
 compare key.cheat-key-cell-outside.file false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
 """
 expect.exit_code = 0
@@ -131,6 +132,7 @@ expect.some_line = [
   '^key\.cheat-key-other-sum\.file: the same bytes as the stored false/key-and-entry/key\.cheat-MEMBER_OTHER_SUM\.file$',
   '^entry\.cheat-leaf-bent-swap\.file: the same bytes as the stored false/key-and-entry/entry\.cheat-BENT_SWAP\.file$',
   '^key\.cheat-key-root-of-another-table\.file: other bytes than the stored false/key-and-entry/key\.cheat-KEY_ROOT_OF_ANOTHER_TABLE\.file$',
+  '^key\.cheat-key-lookup-wrong-table-root\.file: other bytes than the stored false/key-and-entry/key\.cheat-LKP_WRONG_ROOT\.file$',
 ]
 expect.last_line = '^key\.cheat-key-cell-outside\.file: other bytes than the stored false/key-and-entry/key\.cheat-WF_KEY_OUTSIDE\.file$'
 stop_if_exit = [9]
@@ -154,5 +156,5 @@ done
 python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
 """
 expect.exit_code = 0
-expect.last_line = '^7 false files, ALL REFUSED AS EXPECTED$'
+expect.last_line = '^9 false files, ALL REFUSED AS EXPECTED$'
 stop_if_exit = [9]
