@@ -1,0 +1,56 @@
+# Phase 11: two forms of the parameter file that nobody ran.
+#
+# FlashProve's register of limits, row PS-52 (docs/limits-all-rows.tsv), names two forms of the
+# parameter file's line `table` that cp_verify admits: a weight table whose matrix has one row,
+# and a table with room for the key's test or a link but for no batch. The row says: "Both
+# forms were read, not on the released programs, and no such file was run", and "does it hold
+# of the released programs? not known".
+#
+# This plan writes such files and makes planning calls on them with the released programs. A
+# planning call reads the public files alone and checks no proof, so this shows what the
+# programs admit, not what a proof under such a file would be worth.
+#
+# cp_frame is FlashProve's own planning tool for the library. It is built here with the
+# library's compile line (blocks/Makefile), outside the checkout.
+# If the Rust port of Phase 10 is at ~/second/fp-host, it is asked too.
+
+phase = "11"
+title = "Two forms of the parameter file that nobody ran"
+
+[[step]]
+id = "frame-build"
+title = "Build FlashProve's planning tool, outside the checkout"
+required = true
+command = """
+mkdir -p ~/params && g++ -std=c++17 -O2 -Wall -Wextra -fno-ipa-modref -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks blocks/frame/cp_frame.cpp -o ~/params/cp_frame || exit 1
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'
+
+# The released files first, as a control: cp_frame's exit code 4 and cp_verify's are both
+# "PLAN ONLY", every round meets the target.
+[[step]]
+id = "released-files"
+title = "Planning calls on the released full-size parameter file"
+command = """
+C=examples/full-size/config
+~/params/cp_frame -plan request $C/policy.txt | grep -E '^(table|hiding):'; echo "cp_frame: exit code ${PIPESTATUS[0]}"
+bin/cp_verify -plan accounting $C 128 | tail -n 1; echo "cp_verify: exit code ${PIPESTATUS[0]}"
+"""
+expect.exit_code = 0
+expect.last_line = '^cp_verify: exit code 4$'
+expect.some_line = ['^cp_frame: exit code 4$', '^table: 64 columns a batch; a stored copy bears 688127 batches']
+
+# What row PS-52 says of the released programs' sources: cp_verify admits both forms.
+[[step]]
+id = "table-line-forms"
+title = "A table of one row, and tables with room for no batch"
+command = """
+W=$(mktemp -d)
+second=(); if [ -x ~/second/fp-host ]; then second=(--second ~/second/fp-host); fi
+python3 "$FPAUDIT_REPO/tools/table_line_forms.py" --checkout . --frame ~/params/cp_frame --verifier bin/cp_verify \\
+  "${second[@]}" --work ${W:?} --out "$FPAUDIT_KEEP/forms.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^\d+ files: cp_verify plans [1-9]\d* with a table of one row and [1-9]\d* whose table bears no batch; the second verifier differs from cp_verify on \d+$'
