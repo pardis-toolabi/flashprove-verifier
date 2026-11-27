@@ -86,8 +86,8 @@ No rented machine is needed for these.
       (`tests/new/second/proof_check.py --cheats`, a mode that no script of FlashProve runs). It
       wants, beside each proof, whether the first chain alone refuses; `check_proof()` can say
       where it stood.
-- [ ] **The seven lies of 27 November on real hardware** (workflow "Phase 8 on real hardware").
-      They have run in the Mac container only.
+- [x] **The eight lies of 27 November on real hardware** (workflow "Phase 8 on real hardware"):
+      eleven steps, all as expected, the same bytes as on the Mac.
 - [x] **Run `plans/phase8-toy.toml` on a GitHub machine** (workflow "Phase 8 on real
       hardware"): every lie is refused there too, and the remade forgeries are the same bytes.
 

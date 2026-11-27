@@ -441,10 +441,11 @@ Also open:
   can rebuild.
 - **Each lie is the first one would try.** A value raised by one, a table swapped for another.
   None is a search for a proof that passes.
-- **Machines.** The nine lies of 26 November and the five new key and leaf lies have run in the
-  Mac's translated container and on a GitHub machine with real x86-64 hardware, with the same
-  verdicts and the same bytes. The three whole-proof lies have run in the Mac container; their
-  run on a GitHub machine is in the log if it has been made.
+- **Two machines.** All seventeen lies have run in the Mac's translated container and on a
+  GitHub machine with real x86-64 hardware and the SHA extensions: the same verdicts, and the
+  same bytes wherever a file is compared with a stored one. The first run on the GitHub machine
+  found a fault of ours, not of the library's: a comment with an apostrophe in the build script
+  kept the newest program from being built. The log has both runs.
 
 ## Repeat it
 
