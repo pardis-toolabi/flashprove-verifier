@@ -1,0 +1,7 @@
+table: 62 columns in the one-time test
+table: 62 columns of the first table and 62 of the further one in a link
+table: 64 columns a batch; a stored copy bears 688127 batches
+hiding: the file misses none of the conditions that are tested on it here; not looked at: the range checks, whose numbers a planning call has not
+cp_frame: exit code 4
+PLAN ONLY: no proof was checked
+cp_verify: exit code 4
