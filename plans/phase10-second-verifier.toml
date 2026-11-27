@@ -1,0 +1,173 @@
+# Phase 10: does a second implementation give cp_verify's answer on every altered file?
+#
+# Other projects have written cp_verify again in another language and trust the copy to say
+# what cp_verify says. One of them, trustless-ai/flashprove-onchain-verifier, has a Rust port
+# whose core runs inside a zkVM for an on-chain verifier. Its program fp-host takes cp_verify's
+# command line, and its README says it matches the C++ reference byte for byte. Its own
+# negative tests are a few dozen cases.
+#
+# This plan gives it the altered files we already have: FlashProve's own test scripts and our
+# bit sweep, about 4,800 calls. Each script is given tools/recording-cp-verify as its
+# cp_verify. That stand-in runs the released cp_verify, hands its answer to the script, and
+# then gives the same arguments to the port and keeps what it said. The last step lays the two
+# answers side by side.
+#
+# Nothing in either checkout is edited. Build the port first: machine/build-second-verifier.sh.
+# The sweep also needs machine/build-tools.sh.
+
+phase = "10"
+title = "A second implementation: the Rust port"
+
+[environment]
+FPAUDIT_VERIFIER_COPY = "~/FlashProve/bin/cp_verify"
+FPAUDIT_CALLS = "~/second/calls/{run}"
+FPAUDIT_SECOND_VERIFIER = "~/second/fp-host"
+
+# The digest is the one machine/build-second-verifier.sh gave twice on the first machine.
+[[step]]
+id = "second-verifier"
+title = "Put the port where the plan expects it, and set earlier calls aside"
+required = true
+command = """
+mkdir -p ~/second && if [ -d ~/second/calls ]; then mv ~/second/calls ~/second/calls.before.$(date +%s); fi
+cp "$FPAUDIT_REPO/target/neighbours/fp-host" ~/second/fp-host && sha256sum ~/second/fp-host | cut -c1-64
+"""
+expect.exit_code = 0
+expect.last_line = '^da9fc6c95c42215a678696a6f441706d8e9419501748d43a9b6212ae70550d87$'
+
+[[step]]
+id = "honest-small"
+title = "The small stored proof, to both"
+required = true
+command = """
+E=examples/accepted-proof
+"$FPAUDIT_REPO/tools/recording-cp-verify" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)"
+echo "the port: exit code $(cat "$FPAUDIT_CALLS"/call.*/second.status), last line: $(tail -n 1 "$FPAUDIT_CALLS"/call.*/second.stdout)"
+"""
+commitment_id = "examples/accepted-proof/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^the port: exit code 0, last line: YES$'
+expect.lines = [{ from_end = 2, match = '^YES$' }]
+
+[[step]]
+id = "honest-small-clipped-gap"
+title = "The small stored proof under the clipped-gap policy, to both"
+command = """
+E=examples/accepted-proof-clipped-gap
+"$FPAUDIT_REPO/tools/recording-cp-verify" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \\
+  -policy clipped-gap,9244130,323343,1,16,8 -q
+echo "the port: exit code $(cat "$FPAUDIT_CALLS"/call.*/second.status), last line: $(tail -n 1 "$FPAUDIT_CALLS"/call.*/second.stdout)"
+"""
+commitment_id = "examples/accepted-proof-clipped-gap/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^the port: exit code 0, last line: WITHIN LIMITS: clipped-gap C=9244130 theta=323343 cap=1 s=16 sh=8$'
+
+[[step]]
+id = "wrong-id"
+title = "The small stored proof under a wrong commitment ID, to both"
+command = """
+E=examples/accepted-proof
+"$FPAUDIT_REPO/tools/recording-cp-verify" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id 0000000000000000000000000000000000000000000000000000000000000000
+echo "the port: exit code $(cat "$FPAUDIT_CALLS"/call.*/second.status), last line: $(tail -n 1 "$FPAUDIT_CALLS"/call.*/second.stdout)"
+"""
+expect.exit_code = 0
+expect.last_line = '^the port: exit code 1, last line: NO: model-statement$'
+
+# SUITE.md, row build.verifier.unit: two of the test scripts need the verifier compiled as an
+# object file. They use it to make their files, not to judge them.
+[[step]]
+id = "unit-object"
+title = "Build the verifier as a unit, as the row build.verifier.unit does"
+command = """
+S=~/second
+mkdir -p ${S:?}/verifier-unit-f2 && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST='"0000000000000000000000000000000000000000000000000000000000000000"' -DCP_VERIFY_AS_A_UNIT -c cp_verify.cpp -o ${S:?}/verifier-unit-f2/unit.o
+"""
+expect.exit_code = 0
+
+[[step]]
+id = "altered-copies-10"
+title = "Ten altered copies, to both"
+command = """
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}"
+"""
+expect.exit_code = 0
+expect.last_line = '^10 altered sets: all rejected$'
+
+[[step]]
+id = "altered-copies-79"
+title = "79 altered copies, one per kind of item, to both"
+command = """
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}" examples/rejected-proofs/every_kind_of_item.tsv
+"""
+expect.exit_code = 0
+expect.last_line = '^79 altered sets: all rejected$'
+
+# SUITE.md, row verifier.hostile_leaf_files.
+[[step]]
+id = "hostile-leaf-files"
+title = "186 hostile leaf files, to both"
+command = """
+T=$PWD && S=~/second && W=$(mktemp -d)
+python3 -B verifier/tests/hostile_leaf_files_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+"""
+expect.exit_code = 0
+expect.last_line = '^hostile_leaf_files_test\.py: 186 changed sets, 372 calls: 186 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes$'
+
+# SUITE.md, row verifier.openings_left_out.
+[[step]]
+id = "openings-left-out"
+title = "117 proofs with openings left out, to both"
+command = """
+T=$PWD && S=~/second && W=$(mktemp -d)
+python3 -B verifier/tests/openings_left_out_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+"""
+expect.exit_code = 0
+expect.last_line = '^openings_left_out_test\.py: 117 changed sets, 117 calls: 117 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes$'
+
+# SUITE.md, row verifier.record_altered_sets.example.
+[[step]]
+id = "record-altered-sets"
+title = "23 sets with altered records, to both"
+command = """
+W=$(mktemp -d)
+D=examples/accepted-proof && python3 -B verifier/tests/record_altered_sets_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" $D/config $D/ivk $D/example.req $D/example.y $D/example.proof $(cat $D/ID.txt) ${W:?}/play
+"""
+expect.exit_code = 0
+expect.last_line = '^record_altered_sets_test\.py: 7 calls on the honest set and its unaltered copy, 23 altered sets: all as expected$'
+
+# SUITE.md, row verifier.extreme_files: planning calls on altered KL.bin, layout.txt, request
+# and token files. No proof is read. The script stops a call after 300 s; with two verifiers
+# behind one call that limit is shared.
+[[step]]
+id = "extreme-files"
+title = "Extreme public files, planning calls, to both"
+command = """
+W=$(mktemp -d)/work
+python3 -B verifier/tests/extreme_files_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" ${W:?} prover/tests/configurations/pinned_no_proof_of_work --jobs 8
+"""
+expect.exit_code = 0
+expect.last_line = '^extreme_files_test\.py: [1-9]\d* calls on [1-9]\d* files: planned [1-9]\d*, refused [1-9]\d*, usage \d+; fault 0, not-checked 0, slow 0, honest calls not as expected 0$'
+
+# Our own test, built by machine/build-tools.sh: 2,048 copies of the small stored proof, each
+# with one bit turned, at places spread evenly over the file.
+[[step]]
+id = "byte-sweep"
+title = "One bit turned at 2,048 places of the small stored proof, to both"
+command = """
+"$FPAUDIT_REPO/target/linux/release/byte-sweep" --verifier "$FPAUDIT_REPO/tools/recording-cp-verify" \\
+  --set examples/accepted-proof --count 2048 --out "$FPAUDIT_KEEP/sweep.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^2048 altered copies: 2048 refused, 0 accepted, 0 otherwise$'
+
+# What the port's README leads one to expect: every call the same, byte for byte.
+[[step]]
+id = "two-verifiers-table"
+title = "Lay the two verifiers' answers side by side"
+command = """
+python3 "$FPAUDIT_REPO/tools/two_verifiers_table.py" --out "$FPAUDIT_REPO/results/second-verifier/$FPAUDIT_MACHINE/calls.tsv" ~/second/calls/*
+"""
+expect.exit_code = 0
+expect.last_line = '^\d+ calls: \d+ the same output, 0 the same verdict with other lines, 0 differ, 0 without an answer; in 0 one verifier accepted and the other did not$'
