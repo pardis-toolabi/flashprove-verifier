@@ -299,6 +299,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### container-on-arm64, from 2026-11-27T09:26:28+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 6.10.14-linuxkit, x86_64 |
+| CPU | x86_64, 8 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | no |
+| translated | no |
+| account | tester (uid 501), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -5939,4 +5952,229 @@ python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/
 | last line | `4 false files, ALL REFUSED AS EXPECTED` |
 | wall time | 44.8 s |
 | full output | [results/transcripts/github-hosted-runner/20261126T172044Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/github-hosted-runner/20261126T172044Z-phase8-key-and-leaf-second-verifier.txt) |
+
+
+### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
+
+```sh
+grep -m1 -o -w sha_ni /proc/cpuinfo
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:26:28+00:00 |
+| machine | container-on-arm64 |
+| exit code | 1 |
+| last line | (empty) |
+| wall time | 0.0 s |
+| expected | exit code 0; last line matching `^sha_ni$` |
+| full output | [results/transcripts/container-on-arm64/20261127T092628Z-phase0-sha-extensions.txt](results/transcripts/container-on-arm64/20261127T092628Z-phase0-sha-extensions.txt) |
+ (run in `..`)
+
+### Phase 0 · Versions of the installed packages — as expected
+
+```sh
+dpkg-query --show g++ make python3 unzip git curl ca-certificates
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:26:28+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `unzip	6.0-28ubuntu4.1` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/container-on-arm64/20261127T092628Z-phase0-packages.txt](results/transcripts/container-on-arm64/20261127T092628Z-phase0-packages.txt) |
+ (run in `..`)
+
+### Phase 0 · g++ is version 13 or later — as expected
+
+```sh
+g++ --version
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:26:28+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/container-on-arm64/20261127T092628Z-phase0-compiler.txt](results/transcripts/container-on-arm64/20261127T092628Z-phase0-compiler.txt) |
+ (run in `..`)
+
+### Phase 0 · Clone FlashProve and check out the pinned commit — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git && cd FlashProve
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+cat VERSION
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:26:28+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0.16.0` |
+| wall time | 10.5 s |
+| full output | [results/transcripts/container-on-arm64/20261127T092628Z-phase0-clone.txt](results/transcripts/container-on-arm64/20261127T092628Z-phase0-clone.txt) |
+ (run in `..`)
+
+### Phase 0 · The checkout is at the pinned commit, with no local changes — as expected
+
+```sh
+git rev-parse HEAD && git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:26:38+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/container-on-arm64/20261127T092638Z-phase0-commit.txt](results/transcripts/container-on-arm64/20261127T092638Z-phase0-commit.txt) |
+
+
+### Phase 1 · Build cp_verify — as expected
+
+```sh
+verifier/build.sh
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:26:38+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `THE VERIFIER IS BUILT: /home/tester/FlashProve/bin/cp_verify` |
+| wall time | 55.3 s |
+| printed | `build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595 dw=8` |
+| full output | [results/transcripts/container-on-arm64/20261127T092638Z-phase1-build.txt](results/transcripts/container-on-arm64/20261127T092638Z-phase1-build.txt) |
+
+
+### Phase 1 · Small stored proof (4 MB), exact match — as expected
+
+```sh
+E=examples/accepted-proof
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:27:34+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 1.5 s |
+| commitment ID passed | `79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183` |
+| printed | `covered: r=60 e=64 T=64 C=256 theta=256 cap=0 s=16 sh=8 positions=60..63 tokens=61..63 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261127T092734Z-phase1-small-proof.txt](results/transcripts/container-on-arm64/20261127T092734Z-phase1-small-proof.txt) |
+
+
+### Phase 1 · Full-size stored proof (19 MB), exact match — as expected
+
+```sh
+E=examples/full-size
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:27:35+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 21.6 s |
+| commitment ID passed | `7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe` |
+| printed | `covered: r=23 e=1024 T=1024 C=256 theta=256 cap=0 s=15 sh=8 positions=23..1023 tokens=24..1023 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 86 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 71 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=exact-match id=7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe bits=128 work=32 work-rounds=71 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=86 record=1 r=23 e=1024 T=1024 tokens=24..1023 y=yes policy=exact-match C=256 theta=256 cap=0 s=15 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261127T092735Z-phase1-full-size-proof.txt](results/transcripts/container-on-arm64/20261127T092735Z-phase1-full-size-proof.txt) |
+
+
+### Phase 1 · Small stored proof under the clipped-gap policy — as expected
+
+```sh
+E=examples/accepted-proof-clipped-gap
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \
+  -policy clipped-gap,9244130,323343,1,16,8 -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:27:57+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `WITHIN LIMITS: clipped-gap C=9244130 theta=323343 cap=1 s=16 sh=8` |
+| wall time | 1.5 s |
+| commitment ID passed | `8df714349b76202d6f302bb80b33d6d0798bd81d987b9e387038b7fd24c55ae6` |
+| printed | `covered: r=15 e=47 T=64 C=9244130 theta=323343 cap=1 s=16 sh=8 positions=15..46 tokens=16..47 y=no next-token=no policy=clipped-gap above-clip=1 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=policy id=8df714349b76202d6f302bb80b33d6d0798bd81d987b9e387038b7fd24c55ae6 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=15 e=47 T=64 tokens=16..47 y=no policy=clipped-gap C=9244130 theta=323343 cap=1 s=16 sh=8 sT=4 F=24 above-clip=1 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261127T092757Z-phase1-small-proof-clipped-gap.txt](results/transcripts/container-on-arm64/20261127T092757Z-phase1-small-proof-clipped-gap.txt) |
+
+
+### Phase 1 · Full-size stored proof under the clipped-gap policy — as expected
+
+```sh
+E=examples/full-size-clipped-gap
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \
+  -policy clipped-gap,25856,512,1,15,8 -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:27:58+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `WITHIN LIMITS: clipped-gap C=25856 theta=512 cap=1 s=15 sh=8` |
+| wall time | 24.6 s |
+| commitment ID passed | `d62a9c1f6542db1e8ca422d0f50b2b9b40bf505c6bbfa87ec003bcae69c49191` |
+| printed | `covered: r=23 e=1024 T=1024 C=25856 theta=512 cap=1 s=15 sh=8 positions=23..1023 tokens=24..1023 y=yes next-token=no policy=clipped-gap above-clip=1 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 86 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 71 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=policy id=d62a9c1f6542db1e8ca422d0f50b2b9b40bf505c6bbfa87ec003bcae69c49191 bits=128 work=32 work-rounds=71 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=86 record=1 r=23 e=1024 T=1024 tokens=24..1023 y=yes policy=clipped-gap C=25856 theta=512 cap=1 s=15 sh=8 sT=4 F=24 above-clip=1 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/container-on-arm64/20261127T092758Z-phase1-full-size-proof-clipped-gap.txt](results/transcripts/container-on-arm64/20261127T092758Z-phase1-full-size-proof-clipped-gap.txt) |
+
+
+### Phase 1 · The small stored proof with a wrong commitment ID is refused — as expected
+
+```sh
+E=examples/accepted-proof
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(printf '%064d' 0)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:28:23+00:00 |
+| machine | container-on-arm64 |
+| exit code | 1 |
+| last line | `NO: model-statement` |
+| wall time | 0.6 s |
+| commitment ID passed | `0000000000000000000000000000000000000000000000000000000000000000` |
+| full output | [results/transcripts/container-on-arm64/20261127T092823Z-phase1-wrong-id.txt](results/transcripts/container-on-arm64/20261127T092823Z-phase1-wrong-id.txt) |
+
+
+### Phase 1 · SHA-256 of the built cp_verify — as expected
+
+```sh
+sha256sum bin/cp_verify
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:28:24+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `7f9efc1e86a848a3715c6cc870e465ac2a1c5e8fd1eac09e4809023de7604394  bin/cp_verify` |
+| wall time | 0.1 s |
+| printed | `7f9efc1e86a848a3715c6cc870e465ac2a1c5e8fd1eac09e4809023de7604394  bin/cp_verify` |
+| full output | [results/transcripts/container-on-arm64/20261127T092824Z-phase1-binary-digest.txt](results/transcripts/container-on-arm64/20261127T092824Z-phase1-binary-digest.txt) |
 
