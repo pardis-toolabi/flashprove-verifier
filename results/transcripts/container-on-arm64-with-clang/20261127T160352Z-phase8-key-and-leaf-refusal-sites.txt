@@ -1,0 +1,22 @@
+970 refusal sites in the sources
+11 calls to read
+blocks/chain/chain.h:194:38	returns-false	earlier: refused	if (!has_work(first, work_bits)) return false;
+blocks/chain/rounds.h:516:7	chain-check	earlier: refused	a nonce does not give the proof of work that its round asks for
+blocks/chain/rounds.h:867:5	chain-check	earlier: refused	r_.ok() ? why : unnamed()
+blocks/chain/rounds.h:946:8	plan-check	earlier: refused	
+blocks/frame/check_key.h:176:5	proof-check	earlier: refused	ch.why() ? ch.why() : where, false;
+blocks/frame/check_key.h:195:59	proof-check	earlier: refused	first_ch, "one-time chain: the ranges"
+blocks/frame/check_key.h:213:61	proof-check	earlier: refused	shared_ch, "shared chain: a proximity test"
+blocks/frame/check_key.h:226:58	proof-check	earlier: refused	second_ch, "second chain: a proximity test"
+blocks/iop/base_case.h:225:60	plan-check	earlier: refused	BASE: the masked message in the proof does not satisfy the linear claim
+blocks/iop/cs.h:699:19	returns-false	earlier: refused	if (!V.ch.ok()) return false;
+blocks/iop/cs.h:724:56	returns-false	earlier: refused	if (!switch_verify(V, in, T, to, with, &theta, out)) return false;
+blocks/iop/foldeq.h:345:103	returns-false	earlier: refused	if (!read_opening(file, tree, at, o) || !check_opening(root, tree, at, o, &session.record(
+blocks/iop/foldeq.h:778:17	plan-check	earlier: refused	the opened columns of the table do not lead to its root
+blocks/iop/iopp.h:283:7	returns-false	earlier: refused	return false;
+blocks/iop/lin.h:567:74	returns-false	earlier: refused	if (!iopp_verify(V, x.group_u, S.test_u, S.choice, std::move(x.mask))) return false;
+blocks/iop/lin.h:649:80	returns-false	earlier: refused	if (!iopp_verify(V, first.own, S.test_own, S.choice, std::move(first.mask))) return false;
+blocks/iop/link.h:373:14	proof-check	earlier: refused	LINK_REFUSED_STEPS
+blocks/iop/link.h:374:55	proof-check	earlier: refused	LINK_REFUSED_TEST
+blocks/iop/link.h:449:154	returns-false	earlier: refused	if (!foldeq_columns_verify(V, first_table, TableTest::LINK, TableStanding::ALREADY_TESTED,
+19 places refuse something in the later table; 0 of them never fired in the earlier one

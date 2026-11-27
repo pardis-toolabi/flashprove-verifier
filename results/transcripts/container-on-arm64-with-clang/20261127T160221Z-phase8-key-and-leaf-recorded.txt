@@ -1,0 +1,1 @@
+/audit/tools/record-toy-call: line 31: unexpected EOF while looking for matching `"'

@@ -115,6 +115,33 @@ once from a GitHub machine; the two agree on every place. It covers the three li
 `toy.cpp`; the commitments far from the code print the same message as the seam lies and were
 not measured this way.
 
+### The later lies, measured the same way
+
+The nine lies about key and leaf files and the three about whole proofs (below) were measured
+on 27 November, each in a call of its own (`plans/phase8-coverage.toml`).
+
+| lies | places that refuse | of them never fired in Phase 4 |
+|---|---:|---:|
+| the nine about key and leaf files | 19 | 0 |
+| the three about whole proofs | 10 | 0 |
+
+So these twelve reach no place that Phase 4's tests had not reached. They end where a damaged
+file ends too: at the top-level check of a chain (`check_key.h:195`, "one-time chain: the
+ranges"; `check.h:173`, "first chain: the links"; `check.h:209`, "second chain: a proximity
+test"), at the BASE linear check (`base_case.h:225`), at an opening (`foldeq.h:778`) or at a
+round's work (`rounds.h:516`). What they add is not a new place but another way of coming to
+it: a file in which every hash is right and the statement is false. Phase 4's files came there
+by damage.
+
+It also says where toy lies stop. All 29 places are in the library `blocks/`. The checks that
+Phase 4 found unreached lie mostly in `cp_verify`'s own files, on the model's layers, attention
+and range checks, and no toy run enters those. Reaching them takes a lying prover for the real
+format.
+
+The tables are in [`coverage-of-the-lies/key-and-leaf/`](coverage-of-the-lies/key-and-leaf/)
+and [`coverage-of-the-lies/whole-proof/`](coverage-of-the-lies/whole-proof/), from the Mac
+container.
+
 ## Refused by two verifiers, not one
 
 FlashProve has second verifiers for the toy runs, written in Python
@@ -423,8 +450,6 @@ Also open:
   programs in which a public input is left out of a chain's first query or is given twice, and
   none was written. So the register's own words still hold: no test here puts a cheating prover
   to the rules R0.4, R0.5, R13.5 and R14.9 as such.
-- **Which refusal places the new lies reach** has not been measured with coverage, as it was
-  for the three lies of `toy.cpp`.
 - **FlashProve's Python verifier for whole proofs** (`tests/new/second/proof_check.py`) was not
   given our three whole-proof lies. Two of them are byte for byte stored files.
 

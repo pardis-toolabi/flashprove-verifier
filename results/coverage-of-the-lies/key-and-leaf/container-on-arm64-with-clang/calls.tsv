@@ -1,0 +1,12 @@
+test	call	exit code	last line	named sites that fired	bare return-false sites that fired	arguments
+key-and-leaf-recorded	call.honest-key	0	the checker's verdict: ACCEPT		6	honest-key
+key-and-leaf-recorded	call.honest-leaf	0	the checker's verdict: ACCEPT		6	honest-leaf
+key-and-leaf-recorded	call.key-cell-outside	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check_key.h:176:5 blocks/frame/check_key.h:226:58 blocks/iop/base_case.h:225:60	7	key-cell-outside
+key-and-leaf-recorded	call.key-fold-other-tail	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check_key.h:176:5 blocks/frame/check_key.h:213:61 blocks/iop/base_case.h:225:60	7	key-fold-other-tail
+key-and-leaf-recorded	call.key-lookup-wrong-key-root	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check_key.h:176:5 blocks/frame/check_key.h:195:59 blocks/iop/base_case.h:225:60	6	key-lookup-wrong-key-root
+key-and-leaf-recorded	call.key-lookup-wrong-table-root	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check_key.h:176:5 blocks/frame/check_key.h:195:59 blocks/iop/base_case.h:225:60	6	key-lookup-wrong-table-root
+key-and-leaf-recorded	call.key-other-combination	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check_key.h:176:5 blocks/frame/check_key.h:226:58 blocks/iop/base_case.h:225:60	7	key-other-combination
+key-and-leaf-recorded	call.key-other-sum	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check_key.h:176:5 blocks/frame/check_key.h:226:58 blocks/iop/base_case.h:225:60	7	key-other-sum
+key-and-leaf-recorded	call.key-root-of-another-table	1	the checker's verdict: REJECT	blocks/chain/rounds.h:516:7 blocks/chain/rounds.h:946:8 blocks/frame/check_key.h:176:5 blocks/frame/check_key.h:195:59	10	key-root-of-another-table
+key-and-leaf-recorded	call.leaf-bent-swap	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/iop/foldeq.h:778:17 blocks/iop/link.h:373:14	8	leaf-bent-swap
+key-and-leaf-recorded	call.leaf-one-cell	1	the checker's verdict: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/iop/base_case.h:225:60 blocks/iop/link.h:374:55	6	leaf-one-cell

@@ -80,8 +80,9 @@ No rented machine is needed for these.
       is left out of a first query or is given twice.
 - [x] **Say which refusal place each lie reaches.** Measured with clang's coverage
       (`plans/phase8-coverage.toml`): the three lies of `toy.cpp` fire seven refusal places, two
-      of which never fired in Phase 4. Not measured this way yet: the far-from-the-code
-      commitments, the nine key and leaf lies and the three whole-proof lies.
+      of which never fired in Phase 4. The nine key and leaf lies fire 19 and the three
+      whole-proof lies 10, none of them new. Not measured this way yet: the far-from-the-code
+      commitments.
 - [ ] **Give the three whole-proof lies to FlashProve's Python verifier**
       (`tests/new/second/proof_check.py --cheats`, a mode that no script of FlashProve runs). It
       wants, beside each proof, whether the first chain alone refuses; `check_proof()` can say

@@ -338,6 +338,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### container-on-arm64-with-clang, from 2026-11-27T16:01:22+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 6.10.14-linuxkit, x86_64 |
+| CPU | x86_64, 8 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | no |
+| translated | no |
+| account | tester (uid 501), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -7447,4 +7460,151 @@ compare 0.cheat-proof-on-another-matrix.proof $stored/false/proofs/0.cheat-SEAM_
 | last line | `0.cheat-proof-on-another-matrix.proof: other bytes than the stored false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof` |
 | wall time | 38.5 s |
 | full output | [results/transcripts/github-hosted-runner/20261127T155855Z-phase8-whole-proofs-against-the-stored-files.txt](results/transcripts/github-hosted-runner/20261127T155855Z-phase8-whole-proofs-against-the-stored-files.txt) |
+
+
+### Phase 8 · Build the two later lying programs with clang's coverage — as expected
+
+```sh
+mkdir -p ~/coverage-cheating
+flags="-std=c++17 -O2 -Wall -Wextra -Wno-unused-function -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks"
+clang++ $flags -o ~/coverage-cheating/key_and_leaf "$FPAUDIT_REPO/cheating-prover/key_and_leaf.cpp" || exit 1
+clang++ $flags -o ~/coverage-cheating/whole_proof "$FPAUDIT_REPO/cheating-prover/whole_proof.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T16:01:22+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 58.5 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261127T160122Z-phase8-more-lies-coverage-build.txt](results/transcripts/container-on-arm64-with-clang/20261127T160122Z-phase8-more-lies-coverage-build.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160122Z-phase8-more-lies-coverage-build` |
+
+
+### Phase 8 · The honest key and leaf file and each of the nine lies, one recorded call each — DIFFERS FROM THE DOCS
+
+```sh
+for name in honest-key honest-leaf key-cell-outside key-fold-other-tail key-other-combination key-other-sum \
+            key-lookup-wrong-table-root key-lookup-wrong-key-root key-root-of-another-table leaf-one-cell leaf-bent-swap; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/key_and_leaf "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T16:02:21+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 1 |
+| last line | ``/audit/tools/record-toy-call: line 31: unexpected EOF while looking for matching `"'`` |
+| wall time | 1.1 s |
+| expected | exit code 0; last line matching `^leaf-bent-swap: the checker.s verdict: REJECT$` |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261127T160221Z-phase8-key-and-leaf-recorded.txt](results/transcripts/container-on-arm64-with-clang/20261127T160221Z-phase8-key-and-leaf-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160221Z-phase8-key-and-leaf-recorded` |
+
+
+### Phase 8 · Which refusal place fired for which key or leaf file — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/key_and_leaf \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-key-and-leaf-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T16:02:22+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `6 places refuse something in the later table; 0 of them never fired in the earlier one` |
+| wall time | 0.5 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261127T160222Z-phase8-key-and-leaf-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261127T160222Z-phase8-key-and-leaf-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160222Z-phase8-key-and-leaf-refusal-sites` |
+
+
+### Phase 8 · The honest batch and each of the three whole-proof lies, one recorded call each — as expected
+
+```sh
+for name in honest proof-false-target proof-target-fitted proof-on-another-matrix; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/whole_proof "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T16:02:23+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `proof-on-another-matrix: the checker's verdict on request 0: REJECT` |
+| wall time | 8.0 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261127T160223Z-phase8-whole-proofs-recorded.txt](results/transcripts/container-on-arm64-with-clang/20261127T160223Z-phase8-whole-proofs-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160223Z-phase8-whole-proofs-recorded` |
+
+
+### Phase 8 · Which refusal place fired for which batch — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/whole_proof \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/whole-proof/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-whole-proofs-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/whole-proof/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T16:02:31+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `10 places refuse something in the later table; 0 of them never fired in the earlier one` |
+| wall time | 0.5 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261127T160231Z-phase8-whole-proofs-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261127T160231Z-phase8-whole-proofs-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160231Z-phase8-whole-proofs-refusal-sites` |
+
+
+### Phase 8 · The honest key and leaf file and each of the nine lies, one recorded call each — as expected
+
+```sh
+for name in honest-key honest-leaf key-cell-outside key-fold-other-tail key-other-combination key-other-sum \
+            key-lookup-wrong-table-root key-lookup-wrong-key-root key-root-of-another-table leaf-one-cell leaf-bent-swap; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/key_and_leaf "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T16:03:41+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `leaf-bent-swap: the checker's verdict: REJECT` |
+| wall time | 11.6 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261127T160341Z-phase8-key-and-leaf-recorded.txt](results/transcripts/container-on-arm64-with-clang/20261127T160341Z-phase8-key-and-leaf-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160341Z-phase8-key-and-leaf-recorded` |
+
+
+### Phase 8 · Which refusal place fired for which key or leaf file — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/key_and_leaf \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-key-and-leaf-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T16:03:52+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `19 places refuse something in the later table; 0 of them never fired in the earlier one` |
+| wall time | 0.9 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261127T160352Z-phase8-key-and-leaf-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261127T160352Z-phase8-key-and-leaf-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160352Z-phase8-key-and-leaf-refusal-sites` |
 

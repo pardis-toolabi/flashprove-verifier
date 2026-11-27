@@ -1,0 +1,9 @@
+970 refusal sites in the sources
+1 calls to read
+blocks/chain/rounds.h:446:48	returns-false	earlier: also when accepted	virtual bool messages_stay_outside() const { return false; }
+blocks/frame/files.h:273:26	returns-false	earlier: also when accepted	if (z.refused.empty()) return false;
+blocks/iop/lkp.h:297:3	returns-false	earlier: also when accepted	return false;
+blocks/iop/tensor.h:278:5	returns-false	earlier: also when accepted	return false;
+blocks/iop/tensor.h:518:5	returns-false	earlier: also when accepted	return false;
+blocks/numbers/real.h:56:5	returns-false	earlier: also when accepted	return false;
+6 places refuse something in the later table; 0 of them never fired in the earlier one

@@ -1,0 +1,4 @@
+honest: the checker's verdict on request 0: ACCEPT
+proof-false-target: the checker's verdict on request 0: REJECT
+proof-target-fitted: the checker's verdict on request 0: REJECT
+proof-on-another-matrix: the checker's verdict on request 0: REJECT

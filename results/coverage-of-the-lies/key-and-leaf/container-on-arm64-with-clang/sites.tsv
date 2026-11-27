@@ -1,0 +1,971 @@
+file	line	column	kind	reason	reach	calls that fired it	accepted calls among them	key-and-leaf-recorded
+blocks/chain/chain.h	114	46	returns-false	if (!taken || (nonzero && x == E::zero())) return false;	never	0	0	0
+blocks/chain/chain.h	194	38	returns-false	if (!has_work(first, work_bits)) return false;	refused	1	0	1
+blocks/chain/closed.h	173	5	returns-false	return false;	never	0	0	0
+blocks/chain/closed.h	180	48	plan-check	"a block's verifier has refused without giving its reason"	never	0	0	0
+blocks/chain/closed.h	198	5	returns-false	return false;	no code	0	0	0
+blocks/chain/closed.h	205	53	plan-check	"a block's verifier has refused without giving its reason"	no code	0	0	0
+blocks/chain/rounds.h	398	7	chain-check	"a chain's run's value is the digest of zeros"	never	0	0	0
+blocks/chain/rounds.h	446	48	returns-false	virtual bool messages_stay_outside() const { return false; }	also when accepted	11	2	11
+blocks/chain/rounds.h	514	7	chain-check	"a nonce is missing"	never	0	0	0
+blocks/chain/rounds.h	516	7	chain-check	"a nonce does not give the proof of work that its round asks for"	refused	1	0	1
+blocks/chain/rounds.h	843	7	chain-check	"the chain's salt is missing"	never	0	0	0
+blocks/chain/rounds.h	850	30	chain-check	"an earlier chain of this proof was refused"	never	0	0	0
+blocks/chain/rounds.h	867	5	chain-check	r_.ok() ? why : unnamed()	refused	8	0	8
+blocks/chain/rounds.h	870	48	chain-check	why	never	0	0	0
+blocks/chain/rounds.h	877	16	returns-false	if (!ok()) return false;	never	0	0	0
+blocks/chain/rounds.h	880	7	chain-check	"a value that the prover sends is missing"	never	0	0	0
+blocks/chain/rounds.h	881	7	returns-false	return false;	never	0	0	0
+blocks/chain/rounds.h	891	19	returns-false	if (!take(d)) return false;	never	0	0	0
+blocks/chain/rounds.h	911	25	chain-check	"bytes are left over at the end of the proof"	never	0	0	0
+blocks/chain/rounds.h	925	16	returns-false	if (!ok()) return false;	never	0	0	0
+blocks/chain/rounds.h	928	7	chain-check	"a value that the prover sends is missing or not in canonical form"	never	0	0	0
+blocks/chain/rounds.h	929	7	returns-false	return false;	never	0	0	0
+blocks/chain/rounds.h	936	13	returns-false	if (!q) return false;	never	0	0	0
+blocks/chain/rounds.h	946	8	plan-check		refused	9	0	9
+blocks/chain/session.h	65	65	returns-false	if (c.fate->refused || (c.still_good && !c.still_good())) return false;	never	0	0	0
+blocks/code/code.h	88	62	returns-false	if (c.log_n < 1 || c.log_n > CODE_MOST_LOG_N || c.ell < 1) return false;	never	0	0	0
+blocks/code/code.h	89	56	returns-false	if (c.ell > c.n() || c.r > c.n() || c.dim() > c.n()) return false;	never	0	0	0
+blocks/code/code.h	90	57	returns-false	if (c.dim() > ((u64)1 << gl64_subgroup_log(c.log_n))) return false;	never	0	0	0
+blocks/code/code.h	266	32	returns-false	if (again[i] != word[i]) return false;	no code	0	0	0
+blocks/frame/check.h	151	29	proof-check	"the public files are not admitted"	no code	0	0	0
+blocks/frame/check.h	155	31	proof-check	"the table has passed no check: its key or entry was refused, or was never checked"	no code	0	0	0
+blocks/frame/check.h	163	25	proof-check	"the proof was made on another stored copy of the table"	no code	0	0	0
+blocks/frame/check.h	173	30	proof-check	first_ch, "first chain: the links"	no code	0	0	0
+blocks/frame/check.h	179	89	proof-check	first_ch, "first chain: the rows on the table"	no code	0	0	0
+blocks/frame/check.h	181	73	proof-check	first_ch, "first chain: its end"	no code	0	0	0
+blocks/frame/check.h	190	112	proof-check	"the request's place in its batch"	no code	0	0	0
+blocks/frame/check.h	197	81	proof-check	shared_ch, "shared chain"	no code	0	0	0
+blocks/frame/check.h	198	61	proof-check	shared_ch, "shared chain: a proximity test"	no code	0	0	0
+blocks/frame/check.h	200	82	proof-check	shared_ch, "shared chain: its end"	no code	0	0	0
+blocks/frame/check.h	208	70	proof-check	second_ch, "second chain"	no code	0	0	0
+blocks/frame/check.h	209	58	proof-check	second_ch, "second chain: a proximity test"	no code	0	0	0
+blocks/frame/check.h	210	28	proof-check	second_ch, "second chain: its end"	no code	0	0	0
+blocks/frame/check.h	213	28	proof-check	"a chain of the proof was refused"	no code	0	0	0
+blocks/frame/check_entry.h	115	116	returns-false	if (!link_prove(plan, fixed.configuration, fixed.codes, fixed.link, first, further, engine, coins, out, search)) return false;	never	0	0	0
+blocks/frame/check_entry.h	131	43	returns-false	if ((why = read_head(file, TAG_ENTRY))) return false;	never	0	0	0
+blocks/frame/check_entry.h	134	29	proof-check	"the copy's root"	never	0	0	0
+blocks/frame/check_entry.h	137	23	proof-check	"the record's answers"	never	0	0	0
+blocks/frame/check_entry.h	138	38	returns-false	if ((why = index_key_fault(read))) return false;	never	0	0	0
+blocks/frame/check_entry.h	168	41	returns-false	if ((why = entry_fault(plan, fixed))) return false;	never	0	0	0
+blocks/frame/check_entry.h	169	23	proof-check	"check_entry"	never	0	0	0
+blocks/frame/check_entry.h	172	30	proof-check	"the first table has passed no check: its key was refused, or was never checked"	never	0	0	0
+blocks/frame/check_entry.h	177	59	returns-false	if (!read_entry_table_unproved(fixed, file, read, why)) return false;	never	0	0	0
+blocks/frame/check_entry.h	206	29	proof-check	"the public files are not admitted"	never	0	0	0
+blocks/frame/check_entry.h	208	68	returns-false	if (!read_entry_table_unproved(entry_fixed(c), file, read, why)) return false;	never	0	0	0
+blocks/frame/check_entry.h	215	29	proof-check	"the public files are not admitted"	never	0	0	0
+blocks/frame/check_key.h	91	44	returns-false	if (!lin_begin(table, fixed.lin, begun)) return false;	never	0	0	0
+blocks/frame/check_key.h	154	41	returns-false	if ((why = read_head(file, TAG_KEY))) return false;	never	0	0	0
+blocks/frame/check_key.h	157	29	proof-check	"the table's root"	never	0	0	0
+blocks/frame/check_key.h	160	23	proof-check	"the record's answers"	never	0	0	0
+blocks/frame/check_key.h	161	38	returns-false	if ((why = index_key_fault(read))) return false;	never	0	0	0
+blocks/frame/check_key.h	176	5	proof-check	ch.why() ? ch.why() : where, false;	refused	7	0	7
+blocks/frame/check_key.h	178	33	returns-false	if ((why = key_fault(fixed))) return false;	never	0	0	0
+blocks/frame/check_key.h	180	25	proof-check	"check_key"	never	0	0	0
+blocks/frame/check_key.h	183	57	returns-false	if (!read_key_table_unproved(fixed, file, read, why)) return false;	never	0	0	0
+blocks/frame/check_key.h	193	91	proof-check	first_ch, "one-time chain: the index-mask message"	never	0	0	0
+blocks/frame/check_key.h	195	59	proof-check	first_ch, "one-time chain: the ranges"	refused	3	0	3
+blocks/frame/check_key.h	197	81	proof-check	first_ch, "one-time chain: the rows on the table"	never	0	0	0
+blocks/frame/check_key.h	199	73	proof-check	first_ch, "one-time chain: its end"	never	0	0	0
+blocks/frame/check_key.h	203	112	proof-check	"the seal's place"	never	0	0	0
+blocks/frame/check_key.h	212	82	proof-check	shared_ch, "shared chain"	never	0	0	0
+blocks/frame/check_key.h	213	61	proof-check	shared_ch, "shared chain: a proximity test"	refused	1	0	1
+blocks/frame/check_key.h	215	82	proof-check	shared_ch, "shared chain: its end"	never	0	0	0
+blocks/frame/check_key.h	225	70	proof-check	second_ch, "second chain"	never	0	0	0
+blocks/frame/check_key.h	226	58	proof-check	second_ch, "second chain: a proximity test"	refused	3	0	3
+blocks/frame/check_key.h	227	28	proof-check	second_ch, "second chain: its end"	never	0	0	0
+blocks/frame/check_key.h	230	28	proof-check	"a chain of the key has refused"	never	0	0	0
+blocks/frame/check_key.h	259	29	proof-check	"the public files are not admitted"	never	0	0	0
+blocks/frame/check_key.h	261	64	returns-false	if (!read_key_table_unproved(key_fixed(c), file, read, why)) return false;	never	0	0	0
+blocks/frame/check_key.h	278	29	proof-check	"the public files are not admitted"	never	0	0	0
+blocks/frame/derive.h	90	67	proof-check	": message and random coordinates exceed the code's length"	never	0	0	0
+blocks/frame/derive.h	97	7	proof-check	": "	never	0	0	0
+blocks/frame/derive.h	98	13	proof-check	": no number of positions reaches the target"	never	0	0	0
+blocks/frame/derive.h	102	3	proof-check	": positions and random coordinates do not settle"	never	0	0	0
+blocks/frame/files.h	273	26	returns-false	if (z.refused.empty()) return false;	also when accepted	11	2	11
+blocks/frame/files.h	276	7	plan-check	z.refused	never	0	0	0
+blocks/frame/heads.h	39	11	returns-false	if (!b) return false;	never	0	0	0
+blocks/frame/heads.h	50	14	plan-check		never	0	0	0
+blocks/frame/lin_frame.h	86	73	proof-check	"own: a request's group has Omega's main code"	never	0	0	0
+blocks/frame/lin_frame.h	88	5	proof-check	"omega: a split's mask message joins the folded row's group and Omega's: they have one mask code"	never	0	0	0
+blocks/frame/lin_frame.h	92	35	proof-check	"table: data and random coordinates exceed the code's length"	never	0	0	0
+blocks/frame/lin_frame.h	94	30	proof-check	"table: the distances are not admitted"	never	0	0	0
+blocks/frame/lin_frame.h	97	24	proof-check	"table: no number of columns reaches the target"	never	0	0	0
+blocks/frame/lin_frame.h	107	23	proof-check	"table: "	never	0	0	0
+blocks/frame/lin_frame.h	154	67	proof-check	": message and random coordinates exceed the code's length"	never	0	0	0
+blocks/frame/lin_frame.h	163	16	proof-check	": no distance under its rule, or no number of positions, holds the group's rounds at the target"	never	0	0	0
+blocks/frame/lin_frame.h	174	21	proof-check	"positions and random coordinates do not settle"	never	0	0	0
+blocks/frame/lin_frame.h	177	46	proof-check	": no distance under its rule holds the group's rounds at the target"	never	0	0	0
+blocks/frame/lin_frame.h	190	44	proof-check	"LIN: "	never	0	0	0
+blocks/frame/lin_frame.h	193	64	proof-check	"a proximity test of LIN: "	never	0	0	0
+blocks/frame/link_frame.h	79	5	proof-check	"table: the distances belong to another table"	never	0	0	0
+blocks/frame/link_frame.h	80	35	proof-check	"table: data and random coordinates exceed the code's length"	never	0	0	0
+blocks/frame/link_frame.h	82	30	proof-check	"table: the distances are not admitted"	never	0	0	0
+blocks/frame/link_frame.h	85	47	proof-check	"table: no number of columns reaches the target"	never	0	0	0
+blocks/frame/link_frame.h	90	23	proof-check	"table: "	never	0	0	0
+blocks/frame/parameters.h	121	72	plan-check	"parameter-number-spelling"	never	0	0	0
+blocks/frame/parameters.h	123	33	plan-check	"parameter-number-spelling"	never	0	0	0
+blocks/frame/parameters.h	136	51	plan-check	"parameter-line-missing: " + head	never	0	0	0
+blocks/frame/parameters.h	139	64	plan-check	"parameter-line-order: " + head	never	0	0	0
+blocks/frame/parameters.h	143	36	plan-check	"parameter-line-blanks: " + head	never	0	0	0
+blocks/frame/parameters.h	147	50	plan-check	"parameter-line-values: " + head	never	0	0	0
+blocks/frame/parameters.h	168	95	plan-check	"parameter-group-shape: " + name	never	0	0	0
+blocks/frame/parameters.h	170	48	plan-check	"parameter-stages-count: " + name	never	0	0	0
+blocks/frame/parameters.h	174	17	plan-check	"parameter-stages-shape: " + name	never	0	0	0
+blocks/frame/parameters.h	186	49	plan-check	version_refusal(p.version)	never	0	0	0
+blocks/frame/parameters.h	189	30	plan-check	std::string("parameter-range: ") + name	never	0	0	0
+blocks/frame/parameters.h	196	35	plan-check	"parameter-range: slots"	never	0	0	0
+blocks/frame/parameters.h	204	58	plan-check	std::string("parameter-range: ") + kind[k]	never	0	0	0
+blocks/frame/parameters.h	208	22	plan-check	"parameter-range: salt"	never	0	0	0
+blocks/frame/parameters.h	221	8	plan-check	"parameter-own-code"	never	0	0	0
+blocks/frame/parameters.h	224	8	plan-check	"parameter-one-mask-code"	never	0	0	0
+blocks/frame/parameters.h	231	8	plan-check	"parameter-table-shape"	never	0	0	0
+blocks/frame/wf_frame.h	186	16	proof-check	"ranges: "	never	0	0	0
+blocks/frame/wf_frame.h	190	26	proof-check	"ranges: no look-up"	never	0	0	0
+blocks/frame/wf_frame.h	192	98	proof-check	"ranges: a look-up's table, planes or parts are not admitted"	never	0	0	0
+blocks/frame/wf_frame.h	199	35	proof-check	"once-ranges: a block of planes is longer than a main row"	never	0	0	0
+blocks/frame/wf_frame.h	201	28	proof-check	"once-ranges: a mask row is shorter than the pad"	never	0	0	0
+blocks/frame/wf_frame.h	203	21	proof-check	"once-ranges: no number of mask rows has room for the look-ups' masks"	never	0	0	0
+blocks/frame/wf_frame.h	215	46	proof-check	"ranges: "	never	0	0	0
+blocks/frame/wf_frame.h	233	86	plan-check	std::string("ranges: ") + fault	never	0	0	0
+blocks/iop/base_case.h	200	97	returns-false	if (!receive_oracles(V, {base_mask_notice(S.code, S.mask_code, S.masks, leaf_class)}, got)) return false;	never	0	0	0
+blocks/iop/base_case.h	206	32	returns-false	if (!V.ch.recv(target_star)) return false;	never	0	0	0
+blocks/iop/base_case.h	217	26	returns-false	if (!V.ch.recv(x)) return false;	never	0	0	0
+blocks/iop/base_case.h	220	26	returns-false	if (!V.ch.recv(x)) return false;	never	0	0	0
+blocks/iop/base_case.h	225	60	plan-check	"BASE: the masked message in the proof does not satisfy the linear claim"	refused	7	0	7
+blocks/iop/base_case.h	229	19	returns-false	if (!V.ch.ok()) return false;	never	0	0	0
+blocks/iop/base_case.h	234	41	returns-false	if (!read_opened(V, ids, at, opened)) return false;	never	0	0	0
+blocks/iop/base_case.h	243	21	plan-check	"BASE: the encoding of the masked message differs from the opened symbols at a listed position"	never	0	0	0
+blocks/iop/batt.h	166	93	returns-false	if (!psc_verify<E>(ch, std::move(b.claim), b.summand, ledger.take(batt_masks(k_col)), o)) return false;	never	0	0	0
+blocks/iop/batt_shown.h	183	115	returns-false	if (!psc_verify<E>(ch, std::move(b.claim), batt_shown_summand(), batt_shown_slots(k_col, own, index_masks), o)) return false;	no code	0	0	0
+blocks/iop/context.h	323	64	returns-false	if (std::find(ids.begin(), ids.end(), o) == ids.end()) return false;	never	0	0	0
+blocks/iop/context.h	542	32	returns-false	if (!V.ch.recv_root(root)) return false;	never	0	0	0
+blocks/iop/context.h	550	19	returns-false	if (!V.ch.ok()) return false;	never	0	0	0
+blocks/iop/context.h	558	67	returns-false	if (!receive_opening(V.ch, t.sent, t.shape, own, opening[j])) return false;	never	0	0	0
+blocks/iop/cs.h	692	65	returns-false	if (!send_verify(V, notices, ids, AnswersRound::THE_CALLERS)) return false;	never	0	0	0
+blocks/iop/cs.h	699	19	returns-false	if (!V.ch.ok()) return false;	refused	1	0	1
+blocks/iop/cs.h	701	44	returns-false	if (!single_rows_read(V, in, out.at, y)) return false;	never	0	0	0
+blocks/iop/cs.h	724	56	returns-false	if (!switch_verify(V, in, T, to, with, &theta, out)) return false;	refused	1	0	1
+blocks/iop/fold.h	448	58	returns-false	if (!receive_oracles(V, {fold_mask_notice(S)}, ids)) return false;	never	0	0	0
+blocks/iop/fold.h	470	43	returns-false	if (!V.ch.recv(c0) || !V.ch.recv(c2)) return false;	never	0	0	0
+blocks/iop/fold.h	489	53	returns-false	if (!fold_start_verify(V, S, std::move(mask), s)) return false;	never	0	0	0
+blocks/iop/foldeq.h	345	103	returns-false	if (!read_opening(file, tree, at, o) || !check_opening(root, tree, at, o, &session.record(root))) return false;	refused	1	0	1
+blocks/iop/foldeq.h	774	19	returns-false	if (!V.ch.ok()) return false;	never	0	0	0
+blocks/iop/foldeq.h	778	17	plan-check	"the opened columns of the table do not lead to its root"	refused	1	0	1
+blocks/iop/foldeq.h	843	38	returns-false	if (!send_verify(V, notices, ids)) return false;	never	0	0	0
+blocks/iop/index_cpu.h	65	59	returns-false	if (columns > hiding_positions(shape_.code) - spent_) return false;	never	0	0	0
+blocks/iop/iopp.h	262	35	returns-false	if (!bat_verify(V, g, row, &L)) return false;	never	0	0	0
+blocks/iop/iopp.h	270	97	returns-false	if (!fold_verify(V, iopp_fold_shape(st[i], L), std::move(row), std::move(fold_mask), rows)) return false;	never	0	0	0
+blocks/iop/iopp.h	283	7	returns-false	return false;	refused	1	0	1
+blocks/iop/laid.h	79	64	returns-false	if (!laid_block_ok(b, table_row_bits, table_place_bits)) return false;	never	0	0	0
+blocks/iop/laid.h	80	103	returns-false	if (b.first_i + (u64(1) << b.bits_i) > m.size_i || b.first_c + (u64(1) << b.bits_c) > m.size_c) return false;	never	0	0	0
+blocks/iop/laid.h	83	11	returns-false	return false;	never	0	0	0
+blocks/iop/laid.h	87	47	returns-false	if (covered != (u128)m.size_i * m.size_c) return false;	never	0	0	0
+blocks/iop/laid.h	93	9	returns-false	return false;	never	0	0	0
+blocks/iop/lin.h	386	47	returns-false	if (!send_verify(V, lin_message_w(S), ids)) return false;	never	0	0	0
+blocks/iop/lin.h	466	37	returns-false	if (!index.begin(S.fold.columns)) return false;	never	0	0	0
+blocks/iop/lin.h	533	109	returns-false	if (!foldeq_verify(V, table, S.fold, test, out.psi.data() + S.k_lo, out.group_u, out.u, with, &with_ids)) return false;	never	0	0	0
+blocks/iop/lin.h	537	51	returns-false	if (!send_verify(V, lin_message_omega(S), ids)) return false;	never	0	0	0
+blocks/iop/lin.h	567	74	returns-false	if (!iopp_verify(V, x.group_u, S.test_u, S.choice, std::move(x.mask))) return false;	refused	1	0	1
+blocks/iop/lin.h	649	80	returns-false	if (!iopp_verify(V, first.own, S.test_own, S.choice, std::move(first.mask))) return false;	refused	3	0	3
+blocks/iop/lin.h	875	67	plan-check		never	0	0	0
+blocks/iop/lin.h	877	14	returns-false	if (!salt) return false;	never	0	0	0
+blocks/iop/lin.h	881	26	returns-false	if (!r.get(sibling)) return false;	never	0	0	0
+blocks/iop/link.h	325	77	returns-false	if (!further.begin(S.columns_further) || !first.begin(S.columns_first)) return false;	never	0	0	0
+blocks/iop/link.h	373	14	proof-check	LINK_REFUSED_STEPS	refused	1	0	1
+blocks/iop/link.h	374	55	proof-check	LINK_REFUSED_TEST	refused	1	0	1
+blocks/iop/link.h	375	30	proof-check	LINK_REFUSED_END	never	0	0	0
+blocks/iop/link.h	434	57	returns-false	if (!send_verify(V, link_message(S, samples), ids)) return false;	never	0	0	0
+blocks/iop/link.h	444	21	returns-false	if (!V.ch.ok()) return false;	never	0	0	0
+blocks/iop/link.h	449	154	returns-false	if (!foldeq_columns_verify(V, first_table, TableTest::LINK, TableStanding::ALREADY_TESTED, side_first, eq_gamma, lists.first, out.first, out.group)) return false;	refused	1	0	1
+blocks/iop/link.h	450	152	returns-false	if (!foldeq_columns_verify(V, further, TableTest::LINK, TableStanding::UNDER_TEST, side_further, eq_gamma, lists.further, out.further, out.group)) return false;	never	0	0	0
+blocks/iop/lkp.h	297	3	returns-false	return false;	also when accepted	11	2	11
+blocks/iop/lkp.h	416	3	returns-false	return false;	never	0	0	0
+blocks/iop/lkp.h	701	86	returns-false	if (!side.psc(std::move(sum), product, step, part, l, order, last_of_keys, out)) return false;	never	0	0	0
+blocks/iop/lkp.h	751	73	returns-false	if (!side.tie(std::move(sum), lkp_summand_tie(j == 0, a), j, step)) return false;	never	0	0	0
+blocks/iop/lkp.h	764	101	returns-false	if (!side.split(SumClaim<E>::at_point(std::move(on_root), {}), lkp_summand_product(), i, step)) return false;	never	0	0	0
+blocks/iop/lkp.h	792	102	returns-false	if (!lkp_level_chain(side, LkpStep::KEYS, part, S.part_bits[part], 0, S, on_roots[part], leave)) return false;	never	0	0	0
+blocks/iop/lkp.h	793	81	returns-false	if (!lkp_level_chain(side, LkpStep::TABLE, 0, S.d, S.mu, S, on_table, leave)) return false;	never	0	0	0
+blocks/iop/lkp.h	806	118	returns-false	if (!side.psc(std::move(sum), lkp_summand_leaves(S, alpha, order), LkpStep::LEAVES, 0, 0, order, false, leaves)) return false;	never	0	0	0
+blocks/iop/lkp.h	823	97	returns-false	if (!side.psc(std::move(sum), lkp_summand_bits(), LkpStep::BITS, 0, 0, order, false, bits)) return false;	never	0	0	0
+blocks/iop/member.h	174	79	returns-false	if (!batt_verify(V.ch, std::move(pending), V.st.masks(index_masks), one)) return false;	never	0	0	0
+blocks/iop/message.h	108	13	returns-false	if (!q) return false;	never	0	0	0
+blocks/iop/message.h	115	13	returns-false	if (!q) return false;	never	0	0	0
+blocks/iop/message.h	120	13	returns-false	if (!q) return false;	never	0	0	0
+blocks/iop/message.h	125	13	returns-false	if (!q) return false;	never	0	0	0
+blocks/iop/psc.h	168	32	returns-false	if (!ch.recv_hiding_sum(mu)) return false;	never	0	0	0
+blocks/iop/psc.h	176	49	returns-false	if (t != vars[j].fixed && !ch.recv(q[t])) return false;	never	0	0	0
+blocks/iop/psc.h	184	22	returns-false	if (!ch.recv(v)) return false;	never	0	0	0
+blocks/iop/req.h	670	27	returns-false	if (!V_.ch.recv(x)) return false;	never	0	0	0
+blocks/iop/req.h	673	40	returns-false	if (!send_verify(V_, with, ids)) return false;	never	0	0	0
+blocks/iop/req.h	676	80	returns-false	if (!cs_sigma_verify(V_, rows_, groups_[link_].target, group_, with, s)) return false;	never	0	0	0
+blocks/iop/req.h	692	46	returns-false	if (!send_verify(V_, notices(own), ids)) return false;	never	0	0	0
+blocks/iop/req.h	706	71	returns-false	if (!fold_verify(V_, F, std::move(row), std::move(mask_), rows_)) return false;	never	0	0	0
+blocks/iop/req.h	718	126	returns-false	if (!cs_sigma_verify(V_, rows_, groups_[link_].target, group_, {fold_mask_notice(fold_shape(link_, GroupLayout()))}, s)) return false;	never	0	0	0
+blocks/iop/req.h	785	60	returns-false	if (!frame.first(sent) || !sub.run(V, frame, 0, sent)) return false;	never	0	0	0
+blocks/iop/req.h	787	67	returns-false	if (!frame.later(sent) || !sub.run(V, frame, moment, sent)) return false;	never	0	0	0
+blocks/iop/req.h	788	25	returns-false	if (!frame.close()) return false;	never	0	0	0
+blocks/iop/rng.h	251	63	returns-false	if (b.first_row + (u64(1) << b.row_bits) > s.main_rows) return false;	no code	0	0	0
+blocks/iop/rng.h	536	35	returns-false	if (psi < -D || psi >= D) return false;	no code	0	0	0
+blocks/iop/rng.h	581	84	returns-false	if (!send_verify(V, std::vector<OracleNotice>{S.digits, S.multiplicities}, ids)) return false;	no code	0	0	0
+blocks/iop/rng.h	587	83	returns-false	if (!lkp_verify(V, look, rng_planes_at(V.st, S, L), S.masks_from, group, left)) return false;	no code	0	0	0
+blocks/iop/send.h	562	43	returns-false	if (!receive_oracles(vf, notices, ids)) return false;	never	0	0	0
+blocks/iop/single_rows.h	138	19	returns-false	if (!V.ch.ok()) return false;	never	0	0	0
+blocks/iop/single_rows.h	140	60	returns-false	if (!read_opened(V, single_rows_oracles(s), at, opened)) return false;	never	0	0	0
+blocks/iop/tensor.h	278	5	returns-false	return false;	also when accepted	11	2	11
+blocks/iop/tensor.h	518	5	returns-false	return false;	also when accepted	11	2	11
+blocks/iop/tensor.h	746	34	returns-false	if (!frozen_fits(p, vars)) return false;	never	0	0	0
+blocks/iop/tensor.h	748	52	returns-false	if (vars < 64 && t.choice_mask >> vars != 0) return false;	never	0	0	0
+blocks/iop/tensor.h	750	29	returns-false	if (v.vars() != vars) return false;	never	0	0	0
+blocks/iop/tensor.h	752	46	returns-false	if (vars < 64 && e.first >> vars != 0) return false;	never	0	0	0
+blocks/iop/wf.h	259	71	returns-false	if (l.digit_weight.size() != 1 || !(l.digit_weight[0] == F::one())) return false;	never	0	0	0
+blocks/iop/wf.h	266	25	returns-false	if (s.first > upto) return false;	never	0	0	0
+blocks/iop/wf.h	522	47	returns-false	if (!heavy.multiplicities(i, count[i])) return false;	never	0	0	0
+blocks/iop/wf.h	526	26	returns-false	if (c >> planes) return false;	never	0	0	0
+blocks/iop/wf.h	569	92	returns-false	if (!wf_rows_prove(WfRowsAlone(), P, fixed, table, index_masks, heavy, out, first_mask)) return false;	never	0	0	0
+blocks/iop/wf.h	584	44	returns-false	if (!send_verify(V, wf_message(x), ids)) return false;	never	0	0	0
+blocks/iop/wf.h	594	123	returns-false	if (!lkp_verify(V, element(lookups, i), wf_planes_at(x, V.st.codes(), i), out.message, out.group, left, index_masks)) return false;	never	0	0	0
+blocks/iop/wf.h	603	86	returns-false	if (!wf_rows_verify(WfRowsAlone(), V, fixed, table, index_masks, out, first_mask)) return false;	never	0	0	0
+blocks/iop/wf.h	642	40	returns-false	if (row >> x_.lookups[lookup].d) return false;	never	0	0	0
+blocks/numbers/accounting.h	90	5	returns-false	return false;	never	0	0	0
+blocks/numbers/blocks.h	195	16	returns-false	if (a.bad()) return false;	never	0	0	0
+blocks/numbers/blocks.h	251	18	plan-check	where + ": " + (a.fault ? a.fault : "the group's codes have no admissible distance under its rule")	never	0	0	0
+blocks/numbers/blocks.h	430	34	plan-check	where + ": the tree " + tr.name + " holds the mask of one step and is read in another chain"	never	0	0	0
+blocks/numbers/blocks.h	431	58	plan-check	where + ": the tree " + tr.name + " holds the mask of one step and is opened at a second list"	never	0	0	0
+blocks/numbers/blocks.h	675	14	plan-check	where + ": the look-up's sizes are not admitted"	never	0	0	0
+blocks/numbers/blocks.h	714	51	plan-check	where + ": so many columns that the number of drawn entries does not fit 64 bits"	never	0	0	0
+blocks/numbers/blocks.h	759	13	plan-check	where + ": no number of positions reaches the target"	never	0	0	0
+blocks/numbers/blocks.h	791	13	plan-check	where + ": no number of positions reaches the target"	never	0	0	0
+blocks/numbers/blocks.h	815	13	plan-check	where + ": no number of positions reaches the target"	never	0	0	0
+blocks/numbers/blocks.h	860	41	plan-check	first.name + ": a proximity test folds at its first stage and has a last stage"	never	0	0	0
+blocks/numbers/blocks.h	867	9	plan-check	n.g.name + ": a middle stage has 1 <= k and h <= k, the last stage k = h = 0"	never	0	0	0
+blocks/numbers/blocks.h	873	51	plan-check	n.g.name + ": the folded row cannot be cut into 2^k rows"	never	0	0	0
+blocks/numbers/blocks.h	882	11	plan-check	n.g.name + ": positions and random coordinates do not settle"	never	0	0	0
+blocks/numbers/blocks.h	887	11	plan-check	n.g.name + ": message and randomness do not fit the code's length"	never	0	0	0
+blocks/numbers/blocks.h	901	11	plan-check	n.g.name + ": " + (a.fault ? a.fault : "no distance under its rule holds the stage's rounds at the target")	never	0	0	0
+blocks/numbers/blocks.h	923	31	plan-check	where + ": a proximity test has at least two stages"	never	0	0	0
+blocks/numbers/blocks.h	928	20	plan-check	where + ": a list is longer than the stage's random coordinates were sized for"	never	0	0	0
+blocks/numbers/blocks.h	1010	21	returns-false	if (a.once.bad()) return false;	never	0	0	0
+blocks/numbers/blocks.h	1011	36	returns-false	if (a.later.bad() || !T.answers) return false;	never	0	0	0
+blocks/numbers/blocks.h	1018	32	plan-check	where + ": the table's distances are not admitted"	never	0	0	0
+blocks/numbers/blocks.h	1041	20	returns-false	if (x.bad()) return false;	never	0	0	0
+blocks/numbers/blocks.h	1048	17	returns-false	if (!m_later) return false;	never	0	0	0
+blocks/numbers/blocks.h	1126	14	plan-check	where + ": no number of columns reaches the target"	never	0	0	0
+blocks/numbers/blocks.h	1164	35	plan-check	where + ": no number of columns reaches the target"	never	0	0	0
+blocks/numbers/cp_plan.cpp	58	56	chain-check	l, "not a number: '" + s + "'"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	61	53	chain-check	l, "not a number: " + s	no code	0	0	0
+blocks/numbers/cp_plan.cpp	69	30	chain-check	l, "number too large: " + s	no code	0	0	0
+blocks/numbers/cp_plan.cpp	72	17	chain-check	l, "not a number: " + s	no code	0	0	0
+blocks/numbers/cp_plan.cpp	77	52	chain-check	l, "only powers 2^a with a < 63: " + s	no code	0	0	0
+blocks/numbers/cp_plan.cpp	80	51	chain-check	l, "number too large or below 0: " + s	no code	0	0	0
+blocks/numbers/cp_plan.cpp	126	26	chain-check	l, std::string("needs ") + k + "="	no code	0	0	0
+blocks/numbers/cp_plan.cpp	140	19	chain-check	l, "number too large here: " + std::to_string(x)	no code	0	0	0
+blocks/numbers/cp_plan.cpp	146	29	chain-check	l, "a word is missing after " + l.word	no code	0	0	0
+blocks/numbers/cp_plan.cpp	153	35	chain-check	l, "this line takes no key " + kv.first	no code	0	0	0
+blocks/numbers/cp_plan.cpp	154	37	chain-check	l, "a word too many: " + l.bare[bare_asked]	no code	0	0	0
+blocks/numbers/cp_plan.cpp	159	23	chain-check	l, "unknown name " + name	no code	0	0	0
+blocks/numbers/cp_plan.cpp	165	23	chain-check	l, "unknown name " + name	no code	0	0	0
+blocks/numbers/cp_plan.cpp	172	5	chain-check	l, "scope is request, shared or once"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	181	24	chain-check	l, "a sample is group:cube_bits"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	188	44	chain-check	l, "a fraction is a/b"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	225	46	chain-check	l, "the setting's lines stand before all others"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	227	41	chain-check	l, w + " " + a + " | " + b	no code	0	0	0
+blocks/numbers/cp_plan.cpp	231	36	chain-check	l, "field goldilocks"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	234	50	chain-check	l, "at least one instance"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	236	62	chain-check	l, "at least one answer"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	242	55	chain-check	l, "a width of 0"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	247	47	chain-check	l, "a second line for this kind of work"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	255	73	chain-check	l, "message and randomness exceed the length, or there is no message"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	262	21	chain-check	l, "at least one slot"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	272	12	chain-check	l, "a rule for the distance is johnson, m:N or delta:a/b"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	284	28	chain-check	l, "answers must be from 1 to 8"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	291	7	returns-false	return false;	no code	0	0	0
+blocks/numbers/cp_plan.cpp	322	20	chain-check	l, "repeat without end"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	324	17	chain-check	l, "repeat at least once"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	332	9	chain-check	l, "end without repeat"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	355	49	chain-check	l, "a round polynomial has degree below 'degree', at least 2"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	378	28	chain-check	l, "a stage is k:h:log_n:mask_log_n"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	405	25	chain-check	l, "at least one instance"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	428	7	chain-check	l, "unknown word"	no code	0	0	0
+blocks/numbers/cp_plan.cpp	573	71	chain-check	l, "a key twice: " + x	no code	0	0	0
+blocks/numbers/plan.h	57	3	returns-false	return false;	never	0	0	0
+blocks/numbers/plan.h	346	43	returns-false	if (!kind_of_round(r.name, kind)) return false;	never	0	0	0
+blocks/numbers/plan.h	485	13	plan-check	"a repeat of 0 times"	never	0	0	0
+blocks/numbers/plan.h	486	31	plan-check	"repeats of 2^64 times or more"	never	0	0	0
+blocks/numbers/plan.h	502	41	returns-false	if (work[i][j] != b.work[i][j]) return false;	never	0	0	0
+blocks/numbers/plan.h	551	22	plan-check	"round " + name + ": a root stands in the query of the next verifier's message that is not empty"	never	0	0	0
+blocks/numbers/plan.h	563	20	plan-check	"round " + name + ": a formula was asked outside its range"	never	0	0	0
+blocks/numbers/plan.h	570	7	plan-check	"round " + name + ": more work bits than the target or the nonce has room for"	never	0	0	0
+blocks/numbers/plan.h	594	39	plan-check	o->why_not()	never	0	0	0
+blocks/numbers/plan.h	595	37	plan-check	"rounds that were priced under another setting are appended"	never	0	0	0
+blocks/numbers/plan.h	597	39	plan-check	"repeats of 2^64 times or more"	never	0	0	0
+blocks/numbers/plan.h	599	39	plan-check	"repeats of 2^64 times or more"	never	0	0	0
+blocks/numbers/real.h	56	5	returns-false	return false;	also when accepted	11	2	11
+blocks/toy/product.h	61	5	returns-false	return false;	never	0	0	0
+blocks/toy/product.h	74	35	returns-false	if (end == std::string::npos) return false;	never	0	0	0
+blocks/toy/product.h	78	37	returns-false	if (space == std::string::npos) return false;	never	0	0	0
+blocks/toy/product.h	90	64	returns-false	if (i == first || (i < rest.size() && rest[i] != ' ')) return false;	never	0	0	0
+blocks/toy/product.h	99	9	returns-false	return false;	never	0	0	0
+blocks/toy/product.h	108	23	returns-false	if (!n.has(name)) return false;	never	0	0	0
+blocks/toy/product.h	109	129	returns-false	if (n.format != version_text(SERVED_VERSION) || n["target"] > 256 || n["work-on-positions"] > 40 || n["position-bytes"] != 0) return false;	never	0	0	0
+blocks/toy/product.h	262	79	returns-false	if (!send_verify(vf, toy_first_message(notice, vf.ch.get(in.stages)), ids)) return false;	never	0	0	0
+blocks/toy/product.h	274	80	returns-false	if (!psc_verify<E>(vf.ch, std::move(claim), summand, std::move(fresh), out)) return false;	never	0	0	0
+blocks/toy/product.h	318	12	plan-check	"no slack holds the first stage's rounds at the target"	never	0	0	0
+blocks/toy/product.h	328	94	plan-check	fault	never	0	0	0
+blocks/toy/product.h	357	5	returns-false	return false;	never	0	0	0
+blocks/toy/product.h	371	108	returns-false	if (!toy_verify_preamble(vf, in, g, mask) || !iopp_verify(vf, g, in.stages, in.choice, std::move(mask))) return false;	never	0	0	0
+blocks/toy/segments.h	106	12	plan-check	"no slack holds the links' rounds at the target"	never	0	0	0
+blocks/toy/segments.h	122	10	plan-check	fault	never	0	0	0
+blocks/toy/segments.h	241	5	returns-false	return false;	never	0	0	0
+blocks/toy/segments.h	256	28	returns-false	if (!frame.first(ids)) return false;	never	0	0	0
+blocks/toy/segments.h	266	79	returns-false	if (!psc_verify<E>(ch, std::move(claim), summand, std::move(fresh), out)) return false;	never	0	0	0
+blocks/toy/segments.h	268	25	returns-false	if (!frame.close()) return false;	never	0	0	0
+blocks/toy/segments.h	270	24	returns-false	if (!frame.finish()) return false;	never	0	0	0
+blocks/tree/opening.h	75	53	returns-false	if (main_symbols.size() != mask_symbols.size()) return false;	never	0	0	0
+blocks/tree/opening.h	76	37	returns-false	if (!has_main() && !has_mask()) return false;	never	0	0	0
+blocks/tree/opening.h	77	41	returns-false	if (has_mask() && log_n_zk > log_n) return false;	never	0	0	0
+blocks/tree/opening.h	78	43	returns-false	if (!has_main() && log_n != log_n_zk) return false;	never	0	0	0
+blocks/tree/opening.h	79	57	returns-false	if (!salt_length_fits(salt_bytes) || width() >> 24) return false;	never	0	0	0
+blocks/tree/opening.h	80	65	returns-false	if (parameters == Digest{} || (!stored && run == Digest{})) return false;	never	0	0	0
+blocks/tree/opening.h	151	16	returns-false	if (!r.ok()) return false;	never	0	0	0
+blocks/tree/opening.h	154	49	returns-false	if (!r.get(o.columns[i * s.width() + j])) return false;	never	0	0	0
+blocks/tree/opening.h	156	13	returns-false	if (!q) return false;	never	0	0	0
+blocks/tree/opening.h	160	20	returns-false	if (!r.get(d)) return false;	never	0	0	0
+blocks/tree/opening.h	172	100	returns-false	if (o.columns.size() != list.size() * s.width() || o.salts.size() != list.size() * s.salt_bytes) return false;	never	0	0	0
+blocks/tree/opening.h	204	5	returns-false	return false;	never	0	0	0
+blocks/tree/opening.h	208	8	plan-check	clash ? "a vertex of a tree gets two values under one root" : "an opening does not lead to its root"	never	0	0	0
+blocks/tree/opening.h	209	5	returns-false	return false;	never	0	0	0
+blocks/tree/tree.h	116	47	returns-false	if (!side.given(d, place ^ 1, other)) return false;	never	0	0	0
+blocks/tree/tree.h	155	37	returns-false	if (leaves.size() != list.size()) return false;	never	0	0	0
+blocks/tree/tree.h	171	38	returns-false	if (used == from_proof.size()) return false;	never	0	0	0
+verifier/src/cp_verify.cpp	99	38	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/cp_verify.cpp	103	7	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/cp_verify.cpp	113	27	refuse	name	no code	0	0	0
+verifier/src/cp_verify.cpp	120	24	refuse	name	no code	0	0	0
+verifier/src/cp_verify.cpp	123	19	refuse	name	no code	0	0	0
+verifier/src/cp_verify.cpp	147	5	refuse	"internal-segment-" + n	no code	0	0	0
+verifier/src/cp_verify.cpp	264	51	refuse	"w-list-token-factor"	no code	0	0	0
+verifier/src/cp_verify.cpp	266	17	refuse	"w-list-token-factor"	no code	0	0	0
+verifier/src/cp_verify.cpp	285	52	returns-false	if (!framed && !whole.compare(0, 8, "version ")) return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	293	31	returns-false	if (e - a - L - 1 > 10) return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	295	43	returns-false	if (pol[i] < '0' || pol[i] > '9') return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	302	3	returns-false	return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	317	31	refuse	"statement-required"	no code	0	0	0
+verifier/src/cp_verify.cpp	318	43	refuse	"statement-range"	no code	0	0	0
+verifier/src/cp_verify.cpp	324	60	refuse	"statement-range"	no code	0	0	0
+verifier/src/cp_verify.cpp	330	22	refuse	"statement-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	340	28	refuse	"header-magic"	no code	0	0	0
+verifier/src/cp_verify.cpp	345	26	refuse	"header-version"	no code	0	0	0
+verifier/src/cp_verify.cpp	349	25	refuse	"policy-profile"	no code	0	0	0
+verifier/src/cp_verify.cpp	351	44	refuse	"statement-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	445	23	refuse	"internal-header-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	475	5	refuse	"internal-tensor-" + n	no code	0	0	0
+verifier/src/cp_verify.cpp	482	25	refuse	"plan-groups-base"	no code	0	0	0
+verifier/src/cp_verify.cpp	489	20	refuse	"policy-profile"	no code	0	0	0
+verifier/src/cp_verify.cpp	494	5	refuse	"shape-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	498	28	refuse	"shape-L"	no code	0	0	0
+verifier/src/cp_verify.cpp	503	38	refuse	"shape-groups"	no code	0	0	0
+verifier/src/cp_verify.cpp	511	34	refuse	"shape-la"	no code	0	0	0
+verifier/src/cp_verify.cpp	514	50	refuse	"shape-la"	no code	0	0	0
+verifier/src/cp_verify.cpp	519	51	refuse	"policy-norm"	no code	0	0	0
+verifier/src/cp_verify.cpp	521	5	refuse	"shape-heads"	no code	0	0	0
+verifier/src/cp_verify.cpp	526	37	refuse	"shape-la"	no code	0	0	0
+verifier/src/cp_verify.cpp	527	19	refuse	"policy-cs"	no code	0	0	0
+verifier/src/cp_verify.cpp	539	22	refuse	"header-absent-class"	no code	0	0	0
+verifier/src/cp_verify.cpp	542	24	refuse	"policy-forms"	no code	0	0	0
+verifier/src/cp_verify.cpp	544	20	refuse	"policy-ut"	no code	0	0	0
+verifier/src/cp_verify.cpp	546	51	refuse	"shape-D"	no code	0	0	0
+verifier/src/cp_verify.cpp	553	49	refuse	"shape-NE"	no code	0	0	0
+verifier/src/cp_verify.cpp	562	19	refuse	"policy-gcl"	no code	0	0	0
+verifier/src/cp_verify.cpp	594	19	refuse	"policy-rcl"	no code	0	0	0
+verifier/src/cp_verify.cpp	605	21	refuse	"shape-la"	no code	0	0	0
+verifier/src/cp_verify.cpp	607	61	refuse	"shape-request-matrix"	no code	0	0	0
+verifier/src/cp_verify.cpp	615	22	refuse	"shape-la"	no code	0	0	0
+verifier/src/cp_verify.cpp	616	35	refuse	"shape-request-matrix"	no code	0	0	0
+verifier/src/cp_verify.cpp	723	23	refuse	"policy-call-list"	no code	0	0	0
+verifier/src/cp_verify.cpp	727	24	refuse	"policy-call-list"	no code	0	0	0
+verifier/src/cp_verify.cpp	732	30	refuse	"policy-call-list"	no code	0	0	0
+verifier/src/cp_verify.cpp	736	25	refuse	"policy-call-list"	no code	0	0	0
+verifier/src/cp_verify.cpp	740	61	refuse	"policy-call-list"	no code	0	0	0
+verifier/src/cp_verify.cpp	751	13	refuse	"policy-call-list"	no code	0	0	0
+verifier/src/cp_verify.cpp	774	19	refuse	"shape-lmb"	no code	0	0	0
+verifier/src/cp_verify.cpp	778	20	refuse	"shape-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	794	21	refuse	"shape-call-" + c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	795	68	refuse	"shape-call-" + c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	796	19	refuse	"hid-call-floor"	no code	0	0	0
+verifier/src/cp_verify.cpp	799	42	refuse	"shape-call-" + c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	810	28	refuse	"forest-depth-G"	no code	0	0	0
+verifier/src/cp_verify.cpp	813	44	refuse	"shape-call-" + y.calls[q].c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	824	34	refuse	"internal-forest-pub"	no code	0	0	0
+verifier/src/cp_verify.cpp	831	20	refuse	"header-absent-call"	no code	0	0	0
+verifier/src/cp_verify.cpp	832	59	refuse	"internal-layout-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	847	23	refuse	"KL-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	875	54	refuse	"internal-statement-cover"	no code	0	0	0
+verifier/src/cp_verify.cpp	877	33	refuse	"internal-statement-twice"	no code	0	0	0
+verifier/src/cp_verify.cpp	892	40	refuse	"internal-parameter-name"	no code	0	0	0
+verifier/src/cp_verify.cpp	893	7	refuse	name + " (policy)"	no code	0	0	0
+verifier/src/cp_verify.cpp	903	63	refuse	"statement-required"	no code	0	0	0
+verifier/src/cp_verify.cpp	915	33	refuse	"header-version"	no code	0	0	0
+verifier/src/cp_verify.cpp	986	25	refuse	"parameter-table-shape (policy)"	no code	0	0	0
+verifier/src/cp_verify.cpp	990	38	refuse	"policy-work-most"	no code	0	0	0
+verifier/src/cp_verify.cpp	992	22	refuse	"policy-leafd"	no code	0	0	0
+verifier/src/cp_verify.cpp	1003	32	refuse	"policy-line-form"	no code	0	0	0
+verifier/src/cp_verify.cpp	1009	35	refuse	"policy-line-form"	no code	0	0	0
+verifier/src/cp_verify.cpp	1013	20	refuse	"policy-line-long"	no code	0	0	0
+verifier/src/cp_verify.cpp	1014	20	refuse	"policy-zero-byte"	no code	0	0	0
+verifier/src/cp_verify.cpp	1018	48	refuse	"policy-line-" + std::to_string(i)	no code	0	0	0
+verifier/src/cp_verify.cpp	1019	28	refuse	"policy-name-" + nm[i]	no code	0	0	0
+verifier/src/cp_verify.cpp	1030	9	refuse	"policy-cert-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	1036	11	refuse	"policy-lidb"	no code	0	0	0
+verifier/src/cp_verify.cpp	1038	38	refuse	"policy-lidb"	no code	0	0	0
+verifier/src/cp_verify.cpp	1039	34	refuse	"plan-identity-cap"	no code	0	0	0
+verifier/src/cp_verify.cpp	1050	11	refuse	"policy-nminH"	no code	0	0	0
+verifier/src/cp_verify.cpp	1052	46	refuse	"policy-nminH"	no code	0	0	0
+verifier/src/cp_verify.cpp	1063	11	refuse	"policy-gate-table"	no code	0	0	0
+verifier/src/cp_verify.cpp	1066	11	refuse	"policy-gate-table"	no code	0	0	0
+verifier/src/cp_verify.cpp	1075	11	refuse	"policy-rcl"	no code	0	0	0
+verifier/src/cp_verify.cpp	1084	11	refuse	"policy-gcl"	no code	0	0	0
+verifier/src/cp_verify.cpp	1094	11	refuse	"policy-xl"	no code	0	0	0
+verifier/src/cp_verify.cpp	1096	23	refuse	"policy-xl"	no code	0	0	0
+verifier/src/cp_verify.cpp	1111	11	refuse	"policy-tables"	no code	0	0	0
+verifier/src/cp_verify.cpp	1113	74	refuse	"policy-tables"	no code	0	0	0
+verifier/src/cp_verify.cpp	1120	42	refuse	"policy-call-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	1128	24	refuse	"policy-call-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	1134	13	refuse	"policy-call-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	1140	48	refuse	"policy-call-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	1144	9	refuse	"policy-call-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	1160	52	refuse	"policy-line-form"	no code	0	0	0
+verifier/src/cp_verify.cpp	1164	25	refuse	"policy-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	1165	38	refuse	"policy-tables"	no code	0	0	0
+verifier/src/cp_verify.cpp	1181	5	refuse	"internal-statement-prescan"	no code	0	0	0
+verifier/src/cp_verify.cpp	1183	5	refuse	"policy-nminH"	no code	0	0	0
+verifier/src/cp_verify.cpp	1184	26	refuse	"hid-tau"	no code	0	0	0
+verifier/src/cp_verify.cpp	1187	54	refuse	"hid-hb"	no code	0	0	0
+verifier/src/cp_verify.cpp	1189	35	refuse	"policy-tau-hb"	no code	0	0	0
+verifier/src/cp_verify.cpp	1191	25	refuse	"hid-planes-" + c.c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	1194	26	refuse	"policy-tables"	no code	0	0	0
+verifier/src/cp_verify.cpp	1199	62	refuse	"internal-asked-bits"	no code	0	0	0
+verifier/src/cp_verify.cpp	1215	25	refuse	"internal-shapes-order"	no code	0	0	0
+verifier/src/cp_verify.cpp	1240	31	refuse	"internal-sealed-request"	no code	0	0	0
+verifier/src/cp_verify.cpp	1271	31	refuse	"internal-cp-cut"	no code	0	0	0
+verifier/src/cp_verify.cpp	1275	39	refuse	"internal-build-word"	no code	0	0	0
+verifier/src/cp_verify.cpp	1277	66	refuse	"internal-build-word"	no code	0	0	0
+verifier/src/cp_verify.cpp	1302	59	refuse	refusal	no code	0	0	0
+verifier/src/cp_verify.cpp	1322	17	refuse	"policy-name-lt"	no code	0	0	0
+verifier/src/cp_verify.cpp	1324	36	refuse	"shape-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	1329	69	refuse	"internal-version-word"	no code	0	0	0
+verifier/src/cp_verify.cpp	1364	49	refuse	"KL-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	1391	67	refuse	"KL-shift-range"	no code	0	0	0
+verifier/src/cp_verify.cpp	1400	75	refuse	"KL-kq-kk"	no code	0	0	0
+verifier/src/cp_verify.cpp	1403	63	refuse	"KL-norm"	no code	0	0	0
+verifier/src/cp_verify.cpp	1405	22	refuse	"KL-rp"	no code	0	0	0
+verifier/src/cp_verify.cpp	1420	29	refuse	"header-absent-hash"	no code	0	0	0
+verifier/src/cp_verify.cpp	1442	16	refuse	"no-wrap-" + n	no code	0	0	0
+verifier/src/cp_verify.cpp	1539	36	refuse	"internal-par-digests"	no code	0	0	0
+verifier/src/cp_verify.cpp	1546	20	refuse	"header-absent-kind"	no code	0	0	0
+verifier/src/cp_verify.cpp	1549	39	refuse	"policy-weight-kind"	no code	0	0	0
+verifier/src/cp_verify.cpp	1554	36	refuse	"shape-V"	no code	0	0	0
+verifier/src/cp_verify.cpp	1555	73	refuse	"policy-weight-kind"	no code	0	0	0
+verifier/src/cp_verify.cpp	1560	23	refuse	"policy-weight-width-emb"	no code	0	0	0
+verifier/src/cp_verify.cpp	1581	32	refuse	"hid-vocab-cols"	no code	0	0	0
+verifier/src/cp_verify.cpp	1582	38	refuse	"w-list-token-factor"	no code	0	0	0
+verifier/src/cp_verify.cpp	1591	18	refuse	"shape-theta0"	no code	0	0	0
+verifier/src/cp_verify.cpp	1661	53	refuse	"policy-norm-F"	no code	0	0	0
+verifier/src/cp_verify.cpp	1662	73	refuse	"policy-norm-F"	no code	0	0	0
+verifier/src/cp_verify.cpp	1663	24	refuse	"policy-toksrc"	no code	0	0	0
+verifier/src/cp_verify.cpp	1667	64	refuse	"policy-gap-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	1674	38	refuse	"policy-gap-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	1676	7	refuse	"policy-gap-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	1690	50	refuse	"policy-gap-words"	no code	0	0	0
+verifier/src/cp_verify.cpp	1693	7	refuse	"shape-request-matrix-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1733	24	refuse	"policy-call-list-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1752	26	refuse	"policy-call-list-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1757	32	refuse	"policy-call-list-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1761	63	refuse	"policy-call-list-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1771	15	refuse	"policy-call-list-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1805	38	refuse	"internal-table-FE"	no code	0	0	0
+verifier/src/cp_verify.cpp	1807	48	refuse	"shape-call-H-" + c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	1808	35	refuse	"shape-call-H-" + c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	1819	23	refuse	"forest-depth-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1822	49	refuse	"shape-call-H-" + L.calls[q].c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	1832	51	refuse	"internal-forest-place"	no code	0	0	0
+verifier/src/cp_verify.cpp	1844	23	refuse	"header-absent-call-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	1854	18	refuse	string("no-wrap-H-") + n	no code	0	0	0
+verifier/src/cp_verify.cpp	1892	27	refuse	"hid-planes-" + c.c.name	no code	0	0	0
+verifier/src/cp_verify.cpp	1904	32	refuse	"policy-call-list-A"	no code	0	0	0
+verifier/src/cp_verify.cpp	1909	83	refuse	"policy-call-list-A"	no code	0	0	0
+verifier/src/cp_verify.cpp	1911	31	refuse	"policy-call-list-A"	no code	0	0	0
+verifier/src/cp_verify.cpp	1914	29	refuse	"policy-call-list-A"	no code	0	0	0
+verifier/src/cp_verify.cpp	1919	24	refuse	"policy-call-list-A"	no code	0	0	0
+verifier/src/cp_verify.cpp	1934	28	refuse	"af-shape-heads"	no code	0	0	0
+verifier/src/cp_verify.cpp	1936	7	refuse	"shape-request-matrix-A"	no code	0	0	0
+verifier/src/cp_verify.cpp	1947	23	refuse	"af-policy-wd"	no code	0	0	0
+verifier/src/cp_verify.cpp	1968	21	refuse	"policy-call-list-A"	no code	0	0	0
+verifier/src/cp_verify.cpp	1983	49	refuse	"policy-iotaA"	no code	0	0	0
+verifier/src/cp_verify.cpp	1985	65	refuse	"internal-qa-layout"	no code	0	0	0
+verifier/src/cp_verify.cpp	1995	13	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/cp_verify.cpp	1999	13	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/cp_verify.cpp	2061	7	returns-false	return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	2088	47	refuse	"shape-product-layer"	no code	0	0	0
+verifier/src/cp_verify.cpp	2107	68	refuse	"internal-border-count"	no code	0	0	0
+verifier/src/cp_verify.cpp	2125	72	refuse	"policy-sym-readers"	no code	0	0	0
+verifier/src/cp_verify.cpp	2128	11	refuse	"policy-sym-readers"	no code	0	0	0
+verifier/src/cp_verify.cpp	2131	32	refuse	"policy-sym-readers"	no code	0	0	0
+verifier/src/cp_verify.cpp	2132	32	refuse	"policy-sym-readers"	no code	0	0	0
+verifier/src/cp_verify.cpp	2135	37	refuse	"policy-sym-readers"	no code	0	0	0
+verifier/src/cp_verify.cpp	2136	37	refuse	"policy-sym-readers"	no code	0	0	0
+verifier/src/cp_verify.cpp	2146	40	refuse	"internal-fold-columns"	no code	0	0	0
+verifier/src/cp_verify.cpp	2154	32	refuse	"internal-nmlab"	no code	0	0	0
+verifier/src/cp_verify.cpp	2159	11	refuse	"internal-nmlab"	no code	0	0	0
+verifier/src/cp_verify.cpp	2166	28	refuse	"internal-nmlab"	no code	0	0	0
+verifier/src/cp_verify.cpp	2170	41	refuse	"internal-nmlab"	no code	0	0	0
+verifier/src/cp_verify.cpp	2173	17	refuse	"shape-product-layer-H"	no code	0	0	0
+verifier/src/cp_verify.cpp	2213	7	refuse	"security-bits"	no code	0	0	0
+verifier/src/cp_verify.cpp	2244	7	refuse	"key-refused"	no code	0	0	0
+verifier/src/cp_verify.cpp	2253	7	refuse	"model-statement"	no code	0	0	0
+verifier/src/cp_verify.cpp	2260	43	refuse	"internal-work-two-ways"	no code	0	0	0
+verifier/src/cp_verify.cpp	2265	47	refuse	"internal-cp-cut"	no code	0	0	0
+verifier/src/cp_verify.cpp	2271	82	refuse	"internal-cp-cut"	no code	0	0	0
+verifier/src/cp_verify.cpp	2288	7	refuse	isKey ? "key-refused" : "entry-refused"	no code	0	0	0
+verifier/src/cp_verify.cpp	2298	32	refuse	"internal-cp-cut"	no code	0	0	0
+verifier/src/cp_verify.cpp	2302	27	refuse	"statement-required"	no code	0	0	0
+verifier/src/cp_verify.cpp	2307	25	refuse	"internal-statement-prescan"	no code	0	0	0
+verifier/src/cp_verify.cpp	2309	21	refuse	"token-range"	no code	0	0	0
+verifier/src/cp_verify.cpp	2310	23	refuse	"header-y"	no code	0	0	0
+verifier/src/cp_verify.cpp	2314	35	refuse	"token-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	2322	20	refuse	"token-range"	no code	0	0	0
+verifier/src/cp_verify.cpp	2325	35	refuse	"statement-range"	no code	0	0	0
+verifier/src/cp_verify.cpp	2340	37	refuse	"internal-cp-cut"	no code	0	0	0
+verifier/src/cp_verify.cpp	2345	9	refuse	"entry-refused"	no code	0	0	0
+verifier/src/cp_verify.cpp	2354	22	refuse	"internal-statement-cover"	no code	0	0	0
+verifier/src/cp_verify.cpp	2381	7	returns-false	return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	2386	9	returns-false	return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	2435	86	refuse	"security-bits"	no code	0	0	0
+verifier/src/cp_verify.cpp	2484	7	refuse	why && !strcmp(why, "the proof is about another reply") ? "reply-differs" : "proof-refused"	no code	0	0	0
+verifier/src/cp_verify.cpp	2492	22	refuse	"internal-fork-not-finished"	no code	0	0	0
+verifier/src/cp_verify.cpp	2522	71	refuse	"internal-version-word"	no code	0	0	0
+verifier/src/cp_verify.cpp	2532	7	refuse	"internal-last-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	2561	12	no-verdict	const string &how, const string &name = "internal-stage"	no code	0	0	0
+verifier/src/cp_verify.cpp	2865	31	no-verdict	failed, failedName	no code	0	0	0
+verifier/src/cp_verify.cpp	2869	12	no-verdict	"the line on the covered positions could not be formed", "internal-covered-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	2871	42	no-verdict	"a stage's record of its accounting is missing", "internal-sums-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	2879	36	no-verdict	"the first stage printed no ID", "internal-id-two-ways"	no code	0	0	0
+verifier/src/cp_verify.cpp	2881	71	no-verdict	"two stages formed two IDs", "internal-id-two-ways"	no code	0	0	0
+verifier/src/cp_verify.cpp	2883	75	no-verdict	"the stages' lines on work and the call's record disagree", "internal-sums-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	2885	80	no-verdict	"the stages passed under another ID than the caller's", "internal-id-two-ways"	no code	0	0	0
+verifier/src/cp_verify.cpp	2935	46	no-verdict	"a stage's status and its line on work disagree", "internal-sums-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	2939	12	no-verdict	"the stages' lines on work and the call's record disagree", "internal-sums-line"	no code	0	0	0
+verifier/src/cp_verify.cpp	2942	50	no-verdict	"a call without -policy came as far as WITHIN LIMITS", "internal-policy-not-given"	no code	0	0	0
+verifier/src/cp_verify.cpp	2944	43	no-verdict	"the parameter file's policy is neither exact-match nor clipped-gap, and no earlier check refused it", "internal-policy-kind"	no code	0	0	0
+verifier/src/cp_verify.cpp	2976	29	returns-false	if (at == string::npos) return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	3173	34	returns-false	if (into || i + 1 >= argc) return false;	no code	0	0	0
+verifier/src/cp_verify.cpp	3208	12	refuse	"KL-length"	no code	0	0	0
+verifier/src/cp_verify.cpp	3233	3	refuse	!sb.st_size || sb.st_size % 4 ? "statement-required" : "statement-range"	no code	0	0	0
+verifier/src/cp_verify.cpp	3237	3	refuse	"policy"	no code	0	0	0
+verifier/src/cp_verify.cpp	3248	3	refuse	string("a result under the named policy would mean nothing: ") + why[kind] +	no code	0	0	0
+verifier/src/cp_verify.cpp	3261	5	refuse	string("the parameter file sets the kind of policy ") + policyKind(C, theta, cap, s, sh, sT) + "; this program takes exact-match and clipped-gap"	no code	0	0	0
+verifier/src/cp_verify.cpp	3263	5	refuse	"the option -policy names another kind of policy or another C, theta, cap, s or sh than the parameter file sets"	no code	0	0	0
+verifier/src/cp_verify.cpp	3269	5	refuse	"the request covers more than the output token, the parameter file sets another policy than exact-match, and the call has no -policy"	no code	0	0	0
+verifier/src/cp_verify.cpp	3321	33	refuse	"cp-bits-above-digest"	no code	0	0	0
+verifier/src/cp_verify.cpp	3353	7	refuse	"cp-entry-missing"	no code	0	0	0
+verifier/src/cp_verify.cpp	3393	15	refuse	"internal-configured-twice"	no code	0	0	0
+verifier/src/cp_verify.cpp	3423	41	no-verdict	"core dumps of this process could not be switched off (prctl)"	no code	0	0	0
+verifier/src/cp_verify.cpp	3428	12	no-verdict	"no memory"	no code	0	0	0
+verifier/src/cp_verify.cpp	3430	12	no-verdict	"a thread could not be started (a limit on threads or on memory)"	no code	0	0	0
+verifier/src/vf_accounting_record.h	96	146	returns-false	if (sscanf(s.c_str(), "%lf %u %llu %d %n", &g.bits, &g.work, &r, &list, &used) != 4 || !r || !std::isfinite(g.bits) || list < 0 || list > 1) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	106	9	returns-false	return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	112	24	returns-false	if (!(w >> y)) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	114	85	returns-false	if (rests || (w >> more) || x[0] > 512 || x[1] > 512 || x[2] > 1 || x[5] > 1) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	119	28	returns-false	if (x[6 + i] > 64) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	127	24	returns-false	if (!(w >> y)) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	129	61	returns-false	if (near || (w >> more) || x[1] + x[2] + x[3] > x[0]) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	133	39	returns-false	if (worst || line.size() == 12) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	136	54	returns-false	if (lists || !group(line.substr(12), a.lists)) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	140	39	returns-false	if (!group(line.substr(12), g)) return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	146	9	returns-false	return false;	no code	0	0	0
+verifier/src/vf_accounting_record.h	148	39	returns-false	if (a.small_union.name.empty()) return false;	no code	0	0	0
+verifier/src/vf_attention_check.h	39	54	refuse	"forest-depth-A"	no code	0	0	0
+verifier/src/vf_attention_check.h	64	9	refuse	"hid-a-weight-matrix"	no code	0	0	0
+verifier/src/vf_attention_check.h	66	29	refuse	"internal-a-TX-place"	no code	0	0	0
+verifier/src/vf_attention_check.h	93	57	refuse	"internal-a-tree-list"	no code	0	0	0
+verifier/src/vf_attention_check.h	168	17	refuse	"hid-hb"	no code	0	0	0
+verifier/src/vf_attention_check.h	169	17	refuse	"hid-a-owner-uses"	no code	0	0	0
+verifier/src/vf_attention_check.h	170	44	refuse	"internal-a-Ty"	no code	0	0	0
+verifier/src/vf_attention_check.h	196	26	refuse	"hid-a-fold-list"	no code	0	0	0
+verifier/src/vf_attention_check.h	236	36	refuse	"internal-a-claim-count"	no code	0	0	0
+verifier/src/vf_attention_check.h	259	30	refuse	"hid-a-slots"	no code	0	0	0
+verifier/src/vf_attention_check.h	305	48	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_attention_check.h	461	30	refuse	"internal-af-calls"	no code	0	0	0
+verifier/src/vf_attention_check.h	463	67	refuse	"internal-af-calls"	no code	0	0	0
+verifier/src/vf_attention_check.h	572	9	refuse	G_ + "internal-a-table-length"	no code	0	0	0
+verifier/src/vf_attention_check.h	606	82	refuse	G_ + "internal-a-merged-point"	no code	0	0	0
+verifier/src/vf_attention_check.h	624	44	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_attention_check.h	631	9	refuse	G_ + "internal-a-merged-point"	no code	0	0	0
+verifier/src/vf_attention_check.h	660	18	refuse	"internal-af-W-length"	no code	0	0	0
+verifier/src/vf_attention_check.h	668	23	refuse	G_ + "internal-slot-count"	no code	0	0	0
+verifier/src/vf_attention_check.h	683	52	refuse	G_ + "internal-a-table-index"	no code	0	0	0
+verifier/src/vf_attention_check.h	856	21	refuse	G_ + "af-unclosed-call"	no code	0	0	0
+verifier/src/vf_attention_check.h	864	58	refuse	G_ + "internal-af-padding-key"	no code	0	0	0
+verifier/src/vf_attention_check.h	956	27	refuse	G_ + "internal-a-free-slot"	no code	0	0	0
+verifier/src/vf_attention_check.h	962	36	refuse	G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_attention_check.h	966	25	refuse	G_ + "internal-a-claim-count"	no code	0	0	0
+verifier/src/vf_attention_check.h	968	33	refuse	G_ + "internal-af-rows-booked"	no code	0	0	0
+verifier/src/vf_attention_check.h	970	39	refuse	G_ + "internal-a-calls-booked"	no code	0	0	0
+verifier/src/vf_attention_shape.h	52	23	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_attention_shape.h	68	22	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_attention_shape.h	73	42	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_attention_shape.h	185	59	refuse	"af-shape-tiles"	no code	0	0	0
+verifier/src/vf_attention_shape.h	192	28	refuse	"af-shape-heads"	no code	0	0	0
+verifier/src/vf_attention_shape.h	198	30	refuse	"af-shape-sh"	no code	0	0	0
+verifier/src/vf_attention_shape.h	200	46	refuse	"af-shape-la"	no code	0	0	0
+verifier/src/vf_attention_shape.h	202	81	refuse	"af-policy-softmax"	no code	0	0	0
+verifier/src/vf_attention_shape.h	212	27	refuse	"af-policy-softmax"	no code	0	0	0
+verifier/src/vf_attention_shape.h	217	36	refuse	"af-shape-lmS"	no code	0	0	0
+verifier/src/vf_attention_shape.h	223	36	refuse	"af-policy-kF"	no code	0	0	0
+verifier/src/vf_attention_shape.h	225	30	refuse	"af-policy-sh"	no code	0	0	0
+verifier/src/vf_attention_shape.h	228	59	refuse	"af-policy-kF"	no code	0	0	0
+verifier/src/vf_attention_shape.h	229	37	refuse	"af-policy-C"	no code	0	0	0
+verifier/src/vf_attention_shape.h	233	9	refuse	"af-no-wrap-N3"	no code	0	0	0
+verifier/src/vf_attention_shape.h	234	70	refuse	"af-no-wrap-N4"	no code	0	0	0
+verifier/src/vf_attention_shape.h	236	29	refuse	"af-no-wrap-N1"	no code	0	0	0
+verifier/src/vf_attention_shape.h	239	7	refuse	"af-no-wrap-N2"	no code	0	0	0
+verifier/src/vf_attention_shape.h	241	27	refuse	"af-no-wrap-N5"	no code	0	0	0
+verifier/src/vf_attention_shape.h	244	95	refuse	"af-no-wrap-N6"	no code	0	0	0
+verifier/src/vf_attention_shape.h	245	49	refuse	"af-no-wrap-N9"	no code	0	0	0
+verifier/src/vf_attention_shape.h	264	27	refuse	"af-policy-call-list"	no code	0	0	0
+verifier/src/vf_attention_shape.h	270	31	refuse	"af-policy-call-list"	no code	0	0	0
+verifier/src/vf_attention_shape.h	273	33	refuse	"af-policy-call-list"	no code	0	0	0
+verifier/src/vf_attention_shape.h	276	23	refuse	"af-policy-call-list"	no code	0	0	0
+verifier/src/vf_attention_shape.h	284	23	refuse	"af-policy-nmin"	no code	0	0	0
+verifier/src/vf_attention_shape.h	287	7	refuse	"af-shape-la"	no code	0	0	0
+verifier/src/vf_attention_shape.h	289	28	refuse	"af-policy-call-list"	no code	0	0	0
+verifier/src/vf_attention_shape.h	312	33	refuse	"af-shape-call-" + k.name	no code	0	0	0
+verifier/src/vf_common.h	88	24	refuse	badName1	no code	0	0	0
+verifier/src/vf_common.h	133	21	refuse	badName	no code	0	0	0
+verifier/src/vf_common.h	154	33	returns-false	if (!pathIsRegularFile(path)) return false;	no code	0	0	0
+verifier/src/vf_common.h	156	12	returns-false	if (!fp) return false;	no code	0	0	0
+verifier/src/vf_common.h	159	5	returns-false	return false;	no code	0	0	0
+verifier/src/vf_common.h	193	26	returns-false	if (!i || l[i] != ' ') return false;	no code	0	0	0
+verifier/src/vf_common.h	195	70	returns-false	if (l[i] < '0' || l[i] > '9' || (l[i] == '0' && l[i + 1] != '\n')) return false;	no code	0	0	0
+verifier/src/vf_common.h	199	23	returns-false	if (i - d0 >= 10) return false;	no code	0	0	0
+verifier/src/vf_common.h	203	26	returns-false	if (v > 0xFFFFFFFFull) return false;	no code	0	0	0
+verifier/src/vf_common.h	212	3	returns-false	return false;	no code	0	0	0
+verifier/src/vf_common.h	255	33	returns-false	if (!pathIsRegularFile(path)) return false;	no code	0	0	0
+verifier/src/vf_common.h	257	12	returns-false	if (!fp) return false;	no code	0	0	0
+verifier/src/vf_common.h	260	5	returns-false	return false;	no code	0	0	0
+verifier/src/vf_common.h	265	5	returns-false	return false;	no code	0	0	0
+verifier/src/vf_common.h	283	26	returns-false	if (got != out.size()) return false;	no code	0	0	0
+verifier/src/vf_common.h	315	35	refuse	role	no code	0	0	0
+verifier/src/vf_common.h	319	34	refuse	role	no code	0	0	0
+verifier/src/vf_common.h	323	20	refuse	"close-list-long"	no code	0	0	0
+verifier/src/vf_common.h	355	51	returns-false	if (n < 1 || n > 7 || (n > 1 && arg[0] == '0')) return false;	no code	0	0	0
+verifier/src/vf_common.h	358	39	returns-false	if (arg[i] < '0' || arg[i] > '9') return false;	no code	0	0	0
+verifier/src/vf_common.h	361	16	returns-false	if (v > max) return false;	no code	0	0	0
+verifier/src/vf_common.h	367	35	returns-false	if (!decimal(arg, 1000000u, v)) return false;	no code	0	0	0
+verifier/src/vf_common.h	450	32	returns-false	if (!versionWordAdmitted(v)) return false;	no code	0	0	0
+verifier/src/vf_common.h	458	3	refuse	"version-unknown (policy)"	no code	0	0	0
+verifier/src/vf_common.h	472	42	returns-false	if (tau < 32 || tau > 256 || tau % 32) return false;	no code	0	0	0
+verifier/src/vf_common.h	691	30	returns-false	if (comma == string::npos) return false;	no code	0	0	0
+verifier/src/vf_common.h	693	59	returns-false	if (p.kind != "exact-match" && p.kind != "clipped-gap") return false;	no code	0	0	0
+verifier/src/vf_common.h	700	77	returns-false	if (i == first || i - first > 10 || (t[first] == '0' && i - first > 1)) return false;	no code	0	0	0
+verifier/src/vf_common.h	701	65	returns-false	if (k < 4 ? i >= t.size() || t[i++] != ',' : i != t.size()) return false;	no code	0	0	0
+verifier/src/vf_common.h	781	80	refuse	"internal-last-line"	no code	0	0	0
+verifier/src/vf_common.h	793	70	refuse	"internal-last-line"	no code	0	0	0
+verifier/src/vf_common.h	856	31	returns-false	if (eC(x, i) != eC(y, i)) return false;	no code	0	0	0
+verifier/src/vf_common.h	902	15	refuse	"internal-th"	no code	0	0	0
+verifier/src/vf_common.h	909	25	refuse	"internal-th"	no code	0	0	0
+verifier/src/vf_common.h	942	42	refuse	"internal-eq-index"	no code	0	0	0
+verifier/src/vf_input_files.h	26	36	refuse	"cp-key-length"	no code	0	0	0
+verifier/src/vf_input_files.h	27	60	refuse	"cp-key-head"	no code	0	0	0
+verifier/src/vf_input_files.h	41	12	refuse	"KL-length"	no code	0	0	0
+verifier/src/vf_input_files.h	50	38	refuse	"cp-proof-length"	no code	0	0	0
+verifier/src/vf_input_files.h	51	62	refuse	"cp-proof-head"	no code	0	0	0
+verifier/src/vf_layers_check.inc	32	113	refuse	"internal-g-link"	no code	0	0	0
+verifier/src/vf_layers_check.inc	57	5	refuse	F.G_ + "internal-g-forest"	no code	0	0	0
+verifier/src/vf_layers_check.inc	77	5	refuse	"internal-segment-" + sn	no code	0	0	0
+verifier/src/vf_layers_check.inc	82	5	refuse	"internal-call-" + cn	no code	0	0	0
+verifier/src/vf_layers_check.inc	86	19	refuse	"forest-depth-G"	no code	0	0	0
+verifier/src/vf_layers_check.inc	89	71	refuse	F.G_ + "internal-g-merged-point"	no code	0	0	0
+verifier/src/vf_layers_check.inc	155	21	refuse	"internal-W-length"	no code	0	0	0
+verifier/src/vf_layers_check.inc	165	48	refuse	F.G_ + "internal-g-table-index"	no code	0	0	0
+verifier/src/vf_layers_check.inc	198	22	refuse	"internal-W-length"	no code	0	0	0
+verifier/src/vf_layers_check.inc	254	26	refuse	"internal-table-" + n	no code	0	0	0
+verifier/src/vf_layers_check.inc	371	24	refuse	"coin-zero"	no code	0	0	0
+verifier/src/vf_layers_check.inc	535	5	refuse	"hid-profile-segment-" + sn	no code	0	0	0
+verifier/src/vf_layers_check.inc	556	51	refuse	"internal-g-join-place"	no code	0	0	0
+verifier/src/vf_layers_check.inc	745	32	refuse	F.G_ + "internal-stack"	no code	0	0	0
+verifier/src/vf_layers_check.inc	772	22	refuse	F.G_ + "internal-claim-count"	no code	0	0	0
+verifier/src/vf_layers_check.inc	788	28	refuse	F.G_ + "internal-stack"	no code	0	0	0
+verifier/src/vf_layers_check.inc	796	29	refuse	F.G_ + "internal-stack"	no code	0	0	0
+verifier/src/vf_layers_check.inc	810	25	refuse	F.G_ + "internal-stack"	no code	0	0	0
+verifier/src/vf_layers_check.inc	826	16	refuse	F.G_ + "internal-g-routed-without-terms"	no code	0	0	0
+verifier/src/vf_layers_check.inc	866	29	refuse	F.G_ + "internal-claim-unit"	no code	0	0	0
+verifier/src/vf_layers_check.inc	940	29	refuse	F.G_ + "internal-claim-unit"	no code	0	0	0
+verifier/src/vf_layers_check.inc	961	34	refuse	F.G_ + "internal-claim-count"	no code	0	0	0
+verifier/src/vf_layers_check.inc	972	75	refuse	F.G_ + "internal-g-table-point"	no code	0	0	0
+verifier/src/vf_layers_check.inc	980	24	refuse	F.G_ + "internal-slot-count"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1000	100	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1031	23	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1055	23	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1145	25	refuse	F.G_ + "internal-g-table-index"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1163	28	refuse	F.G_ + "internal-g-rows-booked"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1164	34	refuse	F.G_ + "internal-g-calls-booked"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1181	42	refuse	F.G_ + "internal-g-free-slot"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1183	38	refuse	F.G_ + "internal-g-claim-count"	no code	0	0	0
+verifier/src/vf_layers_check.inc	1191	36	refuse	F.G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_layers_plan.inc	55	9	refuse	"internal-weight-matrix"	no code	0	0	0
+verifier/src/vf_layers_plan.inc	138	45	refuse	"internal-g-owner-shape"	no code	0	0	0
+verifier/src/vf_layers_plan.inc	144	9	refuse	"internal-g-owner-shape"	no code	0	0	0
+verifier/src/vf_layers_plan.inc	153	16	refuse	string("internal-g-owner-place-") + df	no code	0	0	0
+verifier/src/vf_layers_plan.inc	158	30	refuse	"hid-g-slots"	no code	0	0	0
+verifier/src/vf_layers_plan.inc	172	7	refuse	"internal-a-owner-shape"	no code	0	0	0
+verifier/src/vf_layers_plan.inc	179	14	refuse	string("internal-a-owner-place-") + df	no code	0	0	0
+verifier/src/vf_lookup_argument.h	101	7	refuse	"shape-pt-words-" + c.name	no code	0	0	0
+verifier/src/vf_lookup_argument.h	105	27	refuse	"forest-row-value-" + c.name	no code	0	0	0
+verifier/src/vf_lookup_argument.h	106	19	refuse	"hid-call-floor"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	107	43	refuse	"hid-planes-" + c.name	no code	0	0	0
+verifier/src/vf_lookup_argument.h	110	26	refuse	"forest-calls"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	118	18	refuse	"forest-depth"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	126	17	refuse	"forest-trees"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	130	20	refuse	"forest-keys"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	131	45	refuse	"no-wrap-pin-forest"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	141	32	refuse	"internal-forest-place"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	145	19	refuse	"internal-forest-place"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	151	74	refuse	"internal-forest-pub"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	153	39	refuse	"internal-forest-pub"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	168	64	refuse	prefix + "internal-forest-pub"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	170	29	refuse	"pt-pub-forest"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	174	39	refuse	"forest-only-padding-" + cl[c]->name	no code	0	0	0
+verifier/src/vf_lookup_argument.h	257	33	refuse	F.G_ + "internal-forest-point"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	273	78	refuse	F.G_ + "internal-slot-count"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	280	17	refuse	F.G_ + "internal-forest-place"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	288	37	refuse	F.G_ + "internal-forest-point"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	312	23	refuse	"internal-forest-no-proof-read"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	333	22	refuse	"internal-forest-padding-places"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	337	22	refuse	"internal-forest-no-proof-read"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	341	20	refuse	"internal-forest-no-proof-read"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	348	62	refuse	"internal-forest-join"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	358	32	refuse	"forest-planes"	no code	0	0	0
+verifier/src/vf_lookup_argument.h	381	27	refuse	"internal-forest-join"	no code	0	0	0
+verifier/src/vf_lookup_helpers.h	14	23	refuse	F.G_ + "internal-L-row"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	24	72	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	32	91	refuse	"header-y"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	58	57	refuse	"internal-h-owner-TX"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	75	79	refuse	F.G_ + "internal-h-merged-point"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	82	5	refuse	"internal-segment-" + sn	no code	0	0	0
+verifier/src/vf_output_head_check.inc	145	49	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	169	21	refuse	F.G_ + "internal-h-table-index"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	206	22	refuse	"internal-W-length-H"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	210	26	refuse	"internal-table-" + n	no code	0	0	0
+verifier/src/vf_output_head_check.inc	219	48	refuse	F.G_ + "internal-h-table-index"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	288	35	refuse	F.G_ + "internal-claim-unit"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	301	29	refuse	"header-y"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	309	9	refuse	F.G_ + "internal-claim-factors"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	313	32	refuse	F.G_ + "internal-claim-count"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	315	24	refuse	F.G_ + "internal-slot-count"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	390	48	refuse	"plan-tensor-layout"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	514	7	refuse	"internal-line-" + sn	no code	0	0	0
+verifier/src/vf_output_head_check.inc	534	37	refuse	"internal-h-join-place"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	588	24	refuse	F.G_ + "internal-h-table-index"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	617	42	refuse	F.G_ + "internal-h-free-slot"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	618	30	refuse	F.G_ + "internal-h-claim-count"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	619	28	refuse	F.G_ + "internal-h-rows-booked"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	621	34	refuse	F.G_ + "internal-h-calls-booked"	no code	0	0	0
+verifier/src/vf_output_head_check.inc	634	36	refuse	F.G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	34	29	refuse	"hid-vocab-cols"	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	37	5	refuse	"internal-h-forest"	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	80	17	refuse	"shape-product-layer-H"	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	103	58	refuse	"internal-h-tree-list"	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	110	29	refuse	"internal-h-owner-TX"	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	115	7	refuse	"internal-h-owner-shape"	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	120	16	refuse	string("internal-h-owner-place-") + df	no code	0	0	0
+verifier/src/vf_output_head_plan.inc	124	28	refuse	"hid-h-slots"	no code	0	0	0
+verifier/src/vf_request_chain.h	118	73	returns-false	if (!check.first() || !hook.run(0, V, check.frame(), check.sent())) return false;	no code	0	0	0
+verifier/src/vf_request_chain.h	120	80	returns-false	if (!check.later() || !hook.run(moment, V, check.frame(), check.sent())) return false;	no code	0	0	0
+verifier/src/vf_request_chain.h	124	33	returns-false	if (!check.close(equation)) return false;	no code	0	0	0
+verifier/src/vf_segments.inc	40	3	refuse	name	no code	0	0	0
+verifier/src/vf_segments.inc	92	37	refuse	"plan-head"	no code	0	0	0
+verifier/src/vf_segments.inc	94	90	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_segments.inc	96	22	refuse	"plan-head"	no code	0	0	0
+verifier/src/vf_segments.inc	99	26	refuse	"plan-shape"	no code	0	0	0
+verifier/src/vf_segments.inc	116	100	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_segments.inc	127	7	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_segments.inc	143	83	refuse	"plan-fold-source"	no code	0	0	0
+verifier/src/vf_segments.inc	146	106	refuse	"plan-fold-source"	no code	0	0	0
+verifier/src/vf_segments.inc	149	53	refuse	"plan-fold-source"	no code	0	0	0
+verifier/src/vf_segments.inc	155	19	refuse	"plan-fold-source"	no code	0	0	0
+verifier/src/vf_segments.inc	158	29	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_segments.inc	173	5	returns-false	return false;	no code	0	0	0
+verifier/src/vf_segments.inc	176	17	refuse	"plan-layout"	no code	0	0	0
+verifier/src/vf_segments.inc	178	62	refuse	"plan-layout", fault	no code	0	0	0
+verifier/src/vf_segments.inc	179	101	refuse	"plan-layout", fault	no code	0	0	0
+verifier/src/vf_segments.inc	185	27	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_segments.inc	189	34	refuse	"internal-weight-limbs"	no code	0	0	0
+verifier/src/vf_segments.inc	190	56	refuse	"internal-weight-limbs", fault	no code	0	0	0
+verifier/src/vf_segments.inc	198	32	refuse	"parameters-not-admitted", sizedH.refused	no code	0	0	0
+verifier/src/vf_segments.inc	210	5	refuse	"plan-layout", fault	no code	0	0	0
+verifier/src/vf_segments.inc	221	7	refuse	"plan-mask-row"	no code	0	0	0
+verifier/src/vf_segments.inc	225	66	refuse	"plan-mask-row"	no code	0	0	0
+verifier/src/vf_segments.inc	228	89	refuse	"plan-layout"	no code	0	0	0
+verifier/src/vf_segments.inc	246	24	refuse	"internal-shapes-order"	no code	0	0	0
+verifier/src/vf_segments.inc	250	34	refuse	"parameters-not-admitted", confH->refused()	no code	0	0	0
+verifier/src/vf_segments.inc	284	20	refuse	"internal-naming-first"	no code	0	0	0
+verifier/src/vf_segments.inc	290	25	returns-false	if (!check.first()) return false;	no code	0	0	0
+verifier/src/vf_segments.inc	293	49	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_segments.inc	299	120	refuse	"plan-mask-row"	no code	0	0	0
+verifier/src/vf_segments.inc	301	66	refuse	"plan-head"	no code	0	0	0
+verifier/src/vf_segments.inc	324	31	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_smallness_packing.h	106	48	refuse	"internal-sym-point"	no code	0	0	0
+verifier/src/vf_smallness_packing.h	122	46	refuse	"internal-sym-point"	no code	0	0	0
+verifier/src/vf_smallness_test.h	38	24	refuse	"internal-t2f-blocks"	no code	0	0	0
+verifier/src/vf_smallness_test.h	132	47	refuse	F.G_ + "internal-f-padding-key"	no code	0	0	0
+verifier/src/vf_smallness_test.h	165	34	refuse	F.G_ + "internal-f-join-place"	no code	0	0	0
+verifier/src/vf_smallness_test.h	174	38	refuse	F.G_ + "internal-f-join-place"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	51	30	refuse	F.G_ + "internal-sym-shape"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	54	73	refuse	F.G_ + "internal-sym-shape"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	62	62	refuse	"internal-f-zzcol"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	67	48	refuse	"internal-t2f-functional-" + Fn.name	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	70	30	refuse	"internal-f-table-index"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	93	36	refuse	"internal-t2f-blocks"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	99	24	refuse	"hid-call-floor"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	137	21	refuse	"hid-tau"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	138	37	refuse	"internal-t2f-lists"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	142	47	refuse	"internal-t2f-TX-order"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	148	18	refuse	"plan-link"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	163	15	refuse	"shape-matrix-" + M.name	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	164	29	refuse	"hid-k-range"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	187	9	refuse	"shape-foreign-" + M.name	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	188	39	refuse	"internal-t2f-ZF-order"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	200	7	refuse	"t2f-weight-class"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	202	27	refuse	"internal-t2f-ZF-order"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	205	31	refuse	"t2f-columns-range"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	217	79	refuse	"internal-border-count"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	232	30	refuse	"internal-border-count"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	235	3	refuse	"internal-border-count"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	243	22	refuse	"internal-t2-order"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	245	35	refuse	"internal-t2f-lists"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	248	37	refuse	"policy-tau-hb"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	250	27	refuse	F.G_ + "internal-t2f-map"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	256	21	refuse	F.G_ + "internal-t2f-lists"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	296	7	refuse	F.G_ + "internal-t2f-map"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	303	18	refuse	"internal-f-fun-closed"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	344	73	refuse	F.G_ + "internal-f-fun-moved"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	347	18	refuse	"internal-f-fun-closed"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	366	54	refuse	"plan-tau"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	370	19	refuse	"internal-plan-moment"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	386	33	refuse	"internal-f-draws"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	391	41	refuse	F.G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	401	95	refuse	F.G_ + "internal-sym-shape"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	410	34	refuse	F.G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	425	21	refuse	F.G_ + "internal-f-matrix-order"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	450	19	refuse	F.G_ + "internal-f-fun-open"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	451	25	refuse	F.G_ + "internal-t2f-map"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	469	53	refuse	F.G_ + "internal-f-order"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	476	14	refuse	F.G_ + "internal-root-behind-sd"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	532	32	refuse	F.G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	534	17	refuse	F.G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	540	35	refuse	"internal-f-draws"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	567	47	refuse	F.G_ + "internal-f-fun-closed"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	573	24	refuse	F.G_ + "internal-f-tail-slot"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	590	46	refuse	F.G_ + "internal-f-exist"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	592	82	refuse	F.G_ + "internal-f-exist"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	641	27	refuse	"internal-t2f-unit-" + Fn.name	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	642	59	refuse	"shape-functional-" + Fn.name	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	653	81	refuse	F.G_ + "internal-f-table-read"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	667	75	refuse	"internal-t2f-functional-" + Fn.name	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	670	15	refuse	F.G_ + "internal-f-table-read"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	682	18	refuse	F.G_ + "internal-t2f-table-outside"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	683	22	refuse	F.G_ + "internal-t2f-tables-overlap"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	684	22	refuse	F.G_ + "internal-f-tables-gap"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	688	50	refuse	F.G_ + "internal-f-tables-gap"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	689	40	refuse	F.G_ + "internal-t2f-table-outside"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	697	41	refuse	F.G_ + "internal-f-exist"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	700	42	refuse	F.G_ + "internal-f-exist"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	703	69	refuse	F.G_ + "internal-f-exist"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	720	39	refuse	F.G_ + "internal-t2f-untyped-" + F.trees[t].name	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	746	49	refuse	F.G_ + "internal-f-tail-slot"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	748	42	refuse	F.G_ + "internal-f-tail-slot"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	763	5	refuse	F.G_ + "internal-t2f-untiled"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	878	5	refuse	F.G_ + "internal-f-tie-weights"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	914	7	refuse	F.G_ + "internal-sym-rowvec"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	922	7	refuse	F.G_ + "internal-sym-rowvec"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	951	7	refuse	F.G_ + "internal-sym-weight"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	968	9	refuse	F.G_ + "internal-f-fold-array"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	982	5	refuse	F.G_ + "internal-f-read-weights"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	1023	5	refuse	F.G_ + "internal-f-bz-weights"	no code	0	0	0
+verifier/src/vf_smallness_test_members.inc	1047	14	refuse	F.G_ + "internal-sym-shape"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	143	39	refuse	G_ + "internal-slot-marks"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	144	18	refuse	G_ + "internal-slot-twice"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	151	30	refuse	G_ + "internal-slot-order"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	170	20	refuse	G_ + "internal-f-door"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	172	73	refuse	G_ + "internal-L-row"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	178	55	refuse	G_ + "internal-L-index"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	182	26	refuse	G_ + "internal-L-slot"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	192	22	refuse	G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	197	23	refuse	G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	216	20	refuse	G_ + "internal-f-door"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	218	76	refuse	G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	225	40	refuse	G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	227	19	refuse	G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	287	7	refuse	G_ + "internal-claim-values"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	292	7	refuse	G_ + "internal-claim-values"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	336	11	refuse	G_ + "internal-claim-values"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	348	11	refuse	G_ + "internal-claim-values"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	370	41	refuse	G_ + "internal-slot-marks"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	372	22	refuse	G_ + "internal-claim-not-added-" + o->what	no code	0	0	0
+verifier/src/vf_subproof_engine.h	374	21	refuse	G_ + "internal-slot-unused"	no code	0	0	0
+verifier/src/vf_subproof_engine.h	379	21	refuse	G_ + "internal-slot-order"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	59	62	refuse	F.G_ + "internal-t2-order"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	80	62	refuse	F.G_ + "internal-t2-order"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	81	10	refuse	"plan-w-zero"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	113	62	refuse	F.G_ + "internal-t2-order"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	155	35	refuse	F.G_ + "internal-slot-count"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	159	5	refuse	F.G_ + "plan-link"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	163	23	refuse	F.G_ + "internal-f-draws"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	185	67	refuse	F.G_ + "internal-L-index"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	191	75	refuse	F.G_ + "internal-L-row"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	197	7	refuse	F.G_ + "internal-L-index"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	255	3	refuse	"chain-refused"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	262	74	refuse	F.G_ + "plan-link"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	265	40	refuse	tr	no code	0	0	0
+verifier/src/vf_subproof_segment.h	272	91	refuse	F.G_ + "plan-link"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	275	54	refuse	F.G_ + "plan-link"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	281	22	refuse	F.G_ + "plan-link"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	291	5	refuse	F.G_ + "internal-row-form"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	312	41	refuse	F.G_ + "internal-row-form"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	327	71	refuse	F.G_ + "internal-t2-order"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	332	32	refuse	F.G_ + "internal-t2-order"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	333	52	refuse	F.G_ + "internal-f-door"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	341	22	refuse	F.G_ + "internal-f-door"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	342	55	refuse	F.G_ + "plan-link"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	345	27	refuse	F.G_ + "internal-t2-order"	no code	0	0	0
+verifier/src/vf_subproof_segment.h	348	62	refuse	F.G_ + "internal-coef-" + X.name	no code	0	0	0
+verifier/src/vf_subproof_segment.h	387	42	refuse	tr	no code	0	0	0
+verifier/src/vf_sumcheck_attention.h	52	25	refuse	"internal-sc3-" + nm	no code	0	0	0
+verifier/src/vf_sumcheck_psc.h	100	42	refuse	F.G_ + "internal-psc-order"	no code	0	0	0
+verifier/src/vf_sumcheck_psc.h	121	50	refuse	F.G_ + "internal-psc-order"	no code	0	0	0
+verifier/src/vf_sumcheck_receive.h	54	16	refuse	F.G_ + "internal-psc-order"	no code	0	0	0
+verifier/src/vf_sumcheck_receive.h	56	91	refuse	F.G_ + "internal-psc-degree"	no code	0	0	0
+verifier/src/vf_transcript_channel.h	39	3	refuse	"internal-round-name"	no code	0	0	0
+verifier/src/vf_transcript_channel.h	55	3	refuse	"chain-refused"	no code	0	0	0
+verifier/src/vf_transcript_channel.h	76	38	refuse	"internal-batching-bare"	no code	0	0	0
+verifier/src/vf_transcript_channel.h	121	14	refuse	"internal-batching-bare"	no code	0	0	0
+verifier/src/vf_weights_layout.h	127	50	refuse	"w-shape-mW"	no code	0	0	0
+verifier/src/vf_weights_layout.h	134	43	refuse	"w-shape-mW"	no code	0	0	0
+verifier/src/vf_weights_layout.h	140	30	refuse	"w-shape-lk"	no code	0	0	0
+verifier/src/vf_weights_layout.h	142	35	refuse	"shape-D"	no code	0	0	0
+verifier/src/vf_weights_layout.h	143	65	refuse	"shape-words"	no code	0	0	0
+verifier/src/vf_weights_layout.h	145	50	refuse	"internal-shape-moe"	no code	0	0	0
+verifier/src/vf_weights_layout.h	147	33	refuse	"shape-words"	no code	0	0	0
+verifier/src/vf_weights_layout.h	153	35	refuse	"shape-words"	no code	0	0	0
+verifier/src/vf_weights_layout.h	154	59	refuse	"shape-words"	no code	0	0	0
+verifier/src/vf_weights_layout.h	187	43	refuse	"w-shape-mW"	no code	0	0	0
+verifier/src/vf_weights_layout.h	224	29	refuse	"internal-claim-unit"	no code	0	0	0
+verifier/src/vf_weights_layout.h	226	33	refuse	"internal-claim-factors"	no code	0	0	0
+verifier/src/vf_weights_layout.h	232	7	refuse	"internal-claim-factors"	no code	0	0	0
+verifier/src/vf_weights_layout.h	315	58	refuse	"internal-gamma-rows"	no code	0	0	0
+verifier/src/vf_weights_layout.h	331	65	refuse	F.G_ + "internal-claim-count"	no code	0	0	0
+verifier/src/vf_weights_pending_claim.h	36	32	refuse	"internal-gamma-rows"	no code	0	0	0
+verifier/src/vf_weights_pending_claim.h	37	81	refuse	"link-claim-count"	no code	0	0	0
+verifier/src/vf_weights_pending_claim.h	40	31	refuse	"internal-gamma-rows"	no code	0	0	0
+verifier/src/vf_weights_pending_claim.h	44	85	refuse	"internal-gamma-rows"	no code	0	0	0
