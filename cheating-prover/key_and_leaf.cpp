@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // This file follows FlashProve 0.16.0's blocks/frame/handover_files.cpp step by step (Copyright
-// 2026 Anthropic PBC, Apache License, Version 2.0) and adds the lies. See NOTICE.
+// 2026 Anthropic PBC, Apache License, Version 2.0) and adds the lies. It also holds copies of two
+// of that library's routines, member_first_prove() (blocks/iop/member.h) and make_key_under()
+// (blocks/frame/check_key.h), each changed in the one line that a comment marks. See NOTICE.
 //
 // A lying committer: key files and leaf files, at toy size, whose committed table is not the
 // table their proofs are about.
@@ -30,12 +32,29 @@
 //   key-other-combination  the vector W that is sent as the combination of the claims' vectors
 //                          is not that combination
 //
-// The repository stores forged files of both kinds (examples/protocol-toy-false-files/:
-// key.cheat-WF_KEY_OUTSIDE.file, entry.cheat-LINK_ONE_CELL.file) and says of them that "the code
-// that lies is not in this repository, so the eleven files that such builds made cannot be made
-// anew from it". The plan compares what this program writes with those stored files.
+// in the step that batches the range proof's claims into one, through the channel:
 //
-// Usage: key_and_leaf [write <a new, empty folder>]
+//   key-other-sum          the sum of the hiding polynomial, the step's first message, is sent
+//                          raised by one; the prover goes on with the true sum
+//
+// and two that no prover makes, by moving bytes of honest files:
+//
+//   key-root-of-another-table  the honest key with the root and the stored answers of a second
+//                          table, the leaf file's, written over its own
+//   leaf-bent-swap         the honest leaf file with its two openings of stored tables swapped
+//
+// The repository stores seven forged files of these kinds (examples/protocol-toy-false-files/,
+// folder false/key-and-entry) and says of them that "the code that lies is not in this
+// repository, so the eleven files that such builds made cannot be made anew from it". The plan
+// compares what this program writes with those stored files. Four come out the same bytes:
+// leaf-one-cell (LINK_ONE_CELL), key-fold-other-tail (FOLDEQ_OTHER_ROW), key-other-sum
+// (MEMBER_OTHER_SUM) and leaf-bent-swap (BENT_SWAP).
+//
+// Usage: key_and_leaf [write <a new, empty folder> | map]
+// `map` prints where each part of the honest key file begins: the library's own marks
+// (Writer::keep_list(), blocks/iop/message.h) and the kinds of the items between them. It is
+// how the places named in this file and in the write-up were found. (The library writes a leaf
+// file through a Writer of its own, which keeps no list.)
 // Exit code: 0 the honest files were accepted and every lie refused; 1 a control was
 // refused, a file was not made or not written; 2 bad parameters or a wrong call; 9 A LIE WAS
 // ACCEPTED (see README.md, "If a forgery is accepted").
@@ -57,7 +76,19 @@ using namespace cheating_prover;
 
 namespace {
 
-enum class Lie { NONE, KEY_CELL_OUTSIDE, KEY_FOLD_OTHER_TAIL, KEY_FOLD_HONEST_WRAPPER, KEY_OTHER_COMBINATION, KEY_COMBINATION_HONEST_WRAPPER, LEAF_ONE_CELL };
+enum class Lie {
+  NONE,
+  KEY_CELL_OUTSIDE,
+  KEY_FOLD_OTHER_TAIL,
+  KEY_FOLD_HONEST_WRAPPER,
+  KEY_OTHER_COMBINATION,
+  KEY_COMBINATION_HONEST_WRAPPER,
+  KEY_OTHER_SUM,
+  KEY_ROOT_OF_ANOTHER_TABLE,
+  LEAF_ONE_CELL,
+  LEAF_OPENINGS_WATCHED,
+  LEAF_BENT_SWAP,
+};
 
 // Stands between the committer's routines and the honest computation on the matrix, and hands
 // every call on. It can lie in one place: the vector W that the key's proof sends as the
@@ -109,11 +140,156 @@ class FoldedRowBetween : public IndexHolder {
   bool lie_;
 };
 
+// Stands between the committer's routines and a table's holder, hands every call on and lies
+// nowhere. It writes down where in the file the holder put each opening of its columns: the
+// library marks the openings of a chain's own messages (Writer::mark) but not a stored table's.
+class OpeningsWatched : public IndexHolder {
+ public:
+  explicit OpeningsWatched(IndexHolder &honest) : honest_(honest) {}
+  const IndexShape &shape() const override { return honest_.shape(); }
+  std::vector<u8> commitment() const override { return honest_.commitment(); }
+  std::vector<u8> name() const override { return honest_.name(); }
+  Digest configuration() const override { return honest_.configuration(); }
+  IndexRecord record() override { return honest_.record(); }
+  bool begin(u64 columns) override { return honest_.begin(columns); }
+  void fold(const E *gamma, std::vector<E> &message, std::vector<E> &tail, BlockSums *blocks) override { honest_.fold(gamma, message, tail, blocks); }
+  TableId fold_table(const E *gamma, const FoldedWant &want, BlockSums *blocks) override { return honest_.fold_table(gamma, want, blocks); }
+  void open(const PositionList &at, Writer &file, std::vector<F> &columns) override {
+    const size_t before = file.size();
+    honest_.open(at, file, columns);
+    opened.push_back({before, file.size()});
+  }
+  void forget() override { honest_.forget(); }
+  std::vector<std::pair<size_t, size_t>> opened;  // [first byte, byte behind the last) of each opening
+
+ private:
+  IndexHolder &honest_;
+};
+
+// ---- the lie `key-other-sum`: inside the step that batches the range proof's claims ----
+//
+// The step (BATT, blocks/iop/batt.h) runs a sum-check with a hiding polynomial (PSC, blocks/iop/
+// psc.h). Its first message is the sum of that polynomial. This channel hands every call on to the
+// prover's own channel and lies in one place: the sum that goes out is one more than the sum. The
+// prover knows nothing of it and goes on with the true sum, so every later message is the honest
+// one for the challenges that follow. batt_prove() and psc_prove() take the channel's type as a
+// template parameter, so neither is copied.
+struct OtherSumChannel {
+  ProverRounds &ch;
+  AlgebraicDraw close_algebraic(const std::string &name) { return ch.close_algebraic(name); }
+  E close_epsilon(const std::string &name) { return ch.close_epsilon(name); }
+  void close_empty(const std::string &name) { ch.close_empty(name); }
+  void send(const E &x) { ch.send(x); }
+  void send_hiding_sum(const E &sum) { ch.send_hiding_sum(sum + E::one()); }  // THE LIE: another sum
+};
+
+// member_first_prove() (blocks/iop/member.h, lines 145 to 166), copied unchanged but for the one
+// marked line. It is copied because it names the channel's type, and so cannot be given another.
+inline LinFirst member_first_prove_other_sum(ProverContext &P, const LinPublic &x, OracleId index_masks, std::vector<TensorRow> pending, MemberHeavy &heavy) {
+  member_rows_fit(P.st, P.ch.get(x.shape), index_masks, pending);
+  std::vector<std::vector<Tensor>> g;
+  for (const TensorRow &r : pending) g.push_back(r.g);
+  heavy.begin(g);
+  std::vector<E> a{E::one()};
+  TensorRow one;
+  if (pending.size() > 1) {
+    const ProverContext *p = &P;
+    OtherSumChannel channel{P.ch};  // THE LIE is in this channel: it sends another sum
+    one = batt_prove(
+        channel, std::move(pending), P.st.masks(index_masks), [p](u32 oracle, u32 index) { return p->behind[oracle].mask.entry(index); },
+        [&heavy](const Summand<E> &s, const std::vector<Weight<E>> &vars, const std::vector<E> &chi, const std::vector<std::vector<E>> &psi) {
+          return heavy.sumcheck(s, vars, chi, psi);
+        },
+        &a);
+  } else {
+    one = std::move(pending[0]);
+  }
+  std::vector<E> w = heavy.combine(a);
+  return lin_first_prove(P, x, member_claim(std::move(one)), std::move(w));
+}
+
+// make_key_under() (blocks/frame/check_key.h, lines 82 to 147), copied unchanged but for the one
+// marked line. It is copied because it calls member_first_prove() by name.
+[[nodiscard]] inline bool make_key_under_other_sum(const KeyUnder &under, IndexHolder &table, WfHeavy &ranges, MemberHeavy &products,
+                                         Engine &engine, Coins &coins, const NonceSearch &search, Writer &file) {
+  const KeyPlans &plans = under.plans;
+  const KeyFixed &fixed = under.fixed;
+  const char *fault = key_fault(fixed);
+  BLK_REQUIRE(!fault, fault ? fault : "");  // an internal check: `configure` rejects such files
+  BLK_REQUIRE(file.bytes().empty(), "make_key: the file comes empty");
+  const IndexName name{table.commitment(), table.record()};
+  std::unique_ptr<LinBegun> begun;
+  if (!lin_begin(table, fixed.lin, begun)) return false;
+
+  Writer &out = file;  // in place, so that a `file` set to `keep_list` records each item's kind
+  write_head(out, TAG_KEY);
+  BLK_REQUIRE(name.commitment.size() == DIGEST_BYTES, "make_key: what a table's keeper gives as its commitment is a root");
+  Digest root;
+  digest_from_bytes(name.commitment.data(), root);
+  out.put(root);
+  for (const E &y : name.record.y) out.put(y);
+
+  Binder b(LABEL_ONE_TIME_CHAIN, plans.one_time);
+  const KeyPublic x = bind_one_time_chain(b, fixed, name);
+  ProverRounds ch(b, random_digest(coins), out, search);
+  ProverContext P(x.lin.codes, ch, engine, coins);
+  std::vector<OracleDraft> drafts(1);
+  drafts[0].shape = ch.get(x.index_masks).shape, drafts[0].leaf_class = ch.get(x.index_masks).leaf_class;
+  drafts[0].mask = Send::fresh_mask(P.st.codes(), drafts[0].shape, coins), drafts[0].mask_draw = coins.last_draw();
+  const OracleId masks = send_prove(P, std::move(drafts))[0];
+  // Self-check after sending: a key file stays public; its masks cover sums linear in the weights.
+  BLK_REQUIRE_NAMED(not_as_drawn(P, masks) == 0, "own-test-index-mask", "internal error (own-test-index-mask): values of the key file's index-mask message are not the random values that were drawn for it. The program or the machine has a fault; nothing of this run may be used");
+  WfOutput left;
+  if (!wf_prove(P, x.ranges, x.lin, masks, ranges, left)) return file.clear(), false;
+  LinFirst first = member_first_prove_other_sum(P, x.lin, masks, left.pending.take(), products);  // the one changed line
+  Sealed seal;
+  BLK_REQUIRE(ch.seal(R_SEAL, seal), "a prover's channel does not refuse");
+  ch.finish_inside_a_file();  // every chain's end is run, earlier chains first
+
+  LinBinding binding(fixed.binding, ch.configuration(), coins);
+  binding.put(0, seal.digest());
+  const LinBindingRoot binding_root = binding.root();
+  binding.write_path(out, 0);
+
+  Binder shared_b(LIN_LABEL_SHARED, plans.shared);
+  shared_b.configuration(fixed.configuration);
+  const LinPublic shared_x = lin_bind_shared(shared_b, fixed.codes, fixed.lin, name, binding_root);
+  ProverRounds shared_ch(shared_b, Digest{}, out, search);
+  ProverContext shared_P(shared_x.codes, shared_ch, engine, coins);
+  LinShared shared;
+  lin_shared_prove(shared_P, shared_x, TableTest::ONE_TIME, table, std::move(begun), shared);
+  lin_shared_tests_prove(shared_P, shared_x, shared);
+  Sealed shared_seal;
+  BLK_REQUIRE(shared_ch.seal(R_SEAL, shared_seal), "a prover's channel does not refuse");
+  shared_ch.finish_inside_a_file();
+  shared_P.st.require_all_tested();
+
+  Binder second_b(LIN_LABEL_SECOND, plans.second);
+  second_b.configuration(fixed.configuration);
+  lin_bind_second(second_b, seal, shared_seal);
+  ProverRounds second_ch(second_b, random_digest(coins), out, search);
+  ProverContext P2 = lin_go_on(std::move(P), second_ch);
+  const LinSecond second = lin_second_prove(P2, x.lin, first, shared_P, shared);
+  lin_second_tests_prove(P2, x.lin, first, second);
+  second_ch.finish();
+  P2.st.require_all_tested();
+  lin_release(shared_P, shared);
+  return true;
+}
+
 // A file and what its checker said of it.
 struct Judged {
   std::vector<u8> bytes;
   bool accepted = false;
   std::string words;  // the checker's reason for a refusal, or its yes
+  // What the library wrote down while it made the file: every item and every mark, with its
+  // offset. Keeping this list does not change the bytes.
+  std::vector<Writer::Item> items;
+  std::vector<Writer::Mark> marks;
+  // A leaf file: where the two tables' holders put their openings, if they were watched.
+  std::vector<std::pair<size_t, size_t>> opened;
+  // A key file with another table's root: the bytes that were written over.
+  std::pair<size_t, size_t> spliced{0, 0};
 };
 
 // The key file and, unless the key is the lie, the leaf file.
@@ -161,14 +337,19 @@ bool make(const Configured &c, Lie lie, Made &made) {
   WfCpu ranges(x, wf_matrix_of(S), [matrix](u64 row, u64 column) { return matrix->at(row, column); });
   HeavyCpu products(S, M);
   Writer key_file;
+  key_file.keep_list();
   FoldedRowBetween between(first, lie == Lie::KEY_FOLD_OTHER_TAIL);
   const bool wrapped = lie == Lie::KEY_FOLD_OTHER_TAIL || lie == Lie::KEY_FOLD_HONEST_WRAPPER;
   IndexHolder &table = wrapped ? static_cast<IndexHolder &>(between) : first;
   CombinationBetween combination(products, lie == Lie::KEY_OTHER_COMBINATION);
   const bool combination_wrapped = lie == Lie::KEY_OTHER_COMBINATION || lie == Lie::KEY_COMBINATION_HONEST_WRAPPER;
   MemberHeavy &heavy = combination_wrapped ? static_cast<MemberHeavy &>(combination) : products;
-  if (!make_key(c, table, ranges, heavy, engine, coins, search, key_file)) return false;
-  made.key.bytes = key_file.bytes();
+  if (lie == Lie::KEY_OTHER_SUM) {
+    if (!make_key_under_other_sum(key_under(c), table, ranges, heavy, engine, coins, search, key_file)) return false;
+  } else if (!make_key(c, table, ranges, heavy, engine, coins, search, key_file)) {
+    return false;
+  }
+  made.key.bytes = key_file.bytes(), made.key.items = key_file.items(), made.key.marks = key_file.marks();
   TestedTable key;
   {
     Reader r(made.key.bytes.data(), made.key.bytes.size());
@@ -177,7 +358,8 @@ bool make(const Configured &c, Lie lie, Made &made) {
     made.key.accepted = v != ProofVerdict::NO;
     made.key.words = made.key.accepted ? yes_word(v) : why;
   }
-  made.has_leaf = lie == Lie::NONE || lie == Lie::LEAF_ONE_CELL;  // a leaf file needs an honest key
+  // A leaf file needs an honest key. One lie about a key needs the honest leaf file too.
+  made.has_leaf = lie == Lie::NONE || lie == Lie::LEAF_ONE_CELL || lie == Lie::LEAF_OPENINGS_WATCHED || lie == Lie::LEAF_BENT_SWAP || lie == Lie::KEY_ROOT_OF_ANOTHER_TABLE;
   if (!made.has_leaf) return true;
 
   // ---- the leaf file: a further table of the same rows, tied to the first ----
@@ -186,8 +368,27 @@ bool make(const Configured &c, Lie lie, Made &made) {
   if (lie == Lie::LEAF_ONE_CELL) copy_rows.set_entry(0, copy_rows.entry(0) + E::one());  // THE LIE: the copy differs in one cell
   IndexCpu further(c.sized().link.S.table, copy_rows, copy_coins, c.configuration());
   Writer leaf_file;
-  if (!make_entry(c, first, further, engine, link_coins, search, leaf_file)) return false;
+  OpeningsWatched first_watched(first), further_watched(further);
+  const bool watched = lie == Lie::LEAF_OPENINGS_WATCHED || lie == Lie::LEAF_BENT_SWAP;
+  if (!make_entry(c, watched ? static_cast<IndexHolder &>(first_watched) : first, watched ? static_cast<IndexHolder &>(further_watched) : further, engine,
+                  link_coins, search, leaf_file))
+    return false;
   made.leaf.bytes = leaf_file.bytes();
+  made.leaf.opened = first_watched.opened;
+  made.leaf.opened.insert(made.leaf.opened.end(), further_watched.opened.begin(), further_watched.opened.end());
+  if (lie == Lie::LEAF_BENT_SWAP) {
+    // THE LIE, if it is one: no prover makes it. The honest leaf file holds two openings of stored
+    // tables, the first table's and then the copy's, one behind the other. Here they change places
+    // as blocks of bytes. Each is still a true opening, of the other table.
+    const std::vector<std::pair<size_t, size_t>> &o = made.leaf.opened;
+    if (o.size() != 2 || o[0].second != o[1].first) return false;  // not two openings side by side: nothing to swap
+    const std::vector<u8> &honest = made.leaf.bytes;
+    std::vector<u8> bent(honest.begin(), honest.begin() + o[0].first);
+    bent.insert(bent.end(), honest.begin() + o[1].first, honest.begin() + o[1].second);
+    bent.insert(bent.end(), honest.begin() + o[0].first, honest.begin() + o[0].second);
+    bent.insert(bent.end(), honest.begin() + o[1].second, honest.end());
+    made.leaf.bytes = bent;
+  }
   {
     Reader r(made.leaf.bytes.data(), made.leaf.bytes.size());
     TestedTable kept;
@@ -196,6 +397,27 @@ bool make(const Configured &c, Lie lie, Made &made) {
     made.leaf.accepted = v != ProofVerdict::NO;
     made.leaf.words = made.leaf.accepted ? yes_word(v) : why;
   }
+  if (lie == Lie::KEY_ROOT_OF_ANOTHER_TABLE) {
+    // THE LIE: the honest key, with the root and the stored answers of a second table written
+    // over its own. The second table is the leaf file's: a true table of the same matrix, with a
+    // true root. Both files begin alike: 8 bytes of head, the root, the answers.
+    size_t end = 0;  // the byte behind the key's answers: the items are head, head, one digest, then elements
+    for (size_t i = 0; i < made.key.items.size(); i++) {
+      const Writer::Item &item = made.key.items[i];
+      if (i < 2 || (i == 2 && item.kind == 'D') || (i > 2 && item.kind == 'E')) end = item.at + item.bytes;
+      else break;
+    }
+    const size_t head = made.key.items.size() > 2 ? made.key.items[2].at : 0;
+    if (!made.leaf.accepted || head == 0 || end <= head + DIGEST_BYTES || made.leaf.bytes.size() < end) return false;
+    std::copy(made.leaf.bytes.begin() + head, made.leaf.bytes.begin() + end, made.key.bytes.begin() + head);
+    made.key.spliced = {head, end};
+    Reader r(made.key.bytes.data(), made.key.bytes.size());
+    TestedTable other;
+    const char *why = nullptr;
+    const ProofVerdict v = check_key(c, r, other, why);
+    made.key.accepted = v != ProofVerdict::NO;
+    made.key.words = made.key.accepted ? yes_word(v) : why;
+  }
   return true;
 }
 
@@ -203,6 +425,29 @@ bool make(const Configured &c, Lie lie, Made &made) {
 bool write(const std::string &folder, const std::string &name, const Judged &file, bool with_words) {
   return write_file(folder + "/" + name + ".file", file.bytes.data(), file.bytes.size()) &&
          (!with_words || write_file(folder + "/" + name + ".txt", file.words.data(), file.words.size()));
+}
+
+// Prints where each part of a file begins. Outside an opening: the items in runs of one kind
+// (F, E: elements; D: digests; W: words of 64 bits; B: plain bytes). An opening, which the
+// library marks at both ends, is one line.
+void print_map(const char *title, const Judged &file) {
+  std::printf("%s: %zu bytes\n", title, file.bytes.size());
+  size_t mark = 0;
+  for (size_t i = 0; i < file.items.size();) {
+    if (mark + 1 < file.marks.size() && file.marks[mark].at == file.items[i].at && file.marks[mark + 1].words == "end of the opening") {
+      const size_t end = file.marks[mark + 1].at;
+      std::printf("  %8zu  %s, %zu bytes\n", file.marks[mark].at, file.marks[mark].words.c_str(), end - file.marks[mark].at);
+      while (i < file.items.size() && file.items[i].at < end) i++;
+      mark += 2;
+      continue;
+    }
+    const size_t stop = mark < file.marks.size() ? file.marks[mark].at : file.bytes.size();
+    size_t j = i;
+    while (j < file.items.size() && file.items[j].kind == file.items[i].kind && file.items[j].at < stop) j++;
+    const size_t end = j < file.items.size() ? file.items[j].at : file.bytes.size();
+    std::printf("  %8zu  %zu of kind %c, %zu bytes\n", file.items[i].at, j - i, file.items[i].kind, end - file.items[i].at);
+    i = j;
+  }
 }
 
 // One run of make(): which lie, what the table calls it, and whether its verdict must be yes.
@@ -218,18 +463,23 @@ constexpr Case CASES[] = {
     {Lie::NONE, "leaf, honest", true, true, "entry"},
     {Lie::KEY_FOLD_HONEST_WRAPPER, "key, honest, through the folded-row wrapper", true, false, nullptr},
     {Lie::KEY_COMBINATION_HONEST_WRAPPER, "key, honest, through the combination wrapper", true, false, nullptr},
+    {Lie::LEAF_OPENINGS_WATCHED, "leaf, honest, with its openings watched", true, true, nullptr},
     {Lie::KEY_CELL_OUTSIDE, "key-cell-outside", false, false, "key.cheat-key-cell-outside"},
     {Lie::KEY_FOLD_OTHER_TAIL, "key-fold-other-tail", false, false, "key.cheat-key-fold-other-tail"},
     {Lie::KEY_OTHER_COMBINATION, "key-other-combination", false, false, "key.cheat-key-other-combination"},
+    {Lie::KEY_OTHER_SUM, "key-other-sum", false, false, "key.cheat-key-other-sum"},
+    {Lie::KEY_ROOT_OF_ANOTHER_TABLE, "key-root-of-another-table", false, false, "key.cheat-key-root-of-another-table"},
     {Lie::LEAF_ONE_CELL, "leaf-one-cell", false, true, "entry.cheat-leaf-one-cell"},
+    {Lie::LEAF_BENT_SWAP, "leaf-bent-swap", false, true, "entry.cheat-leaf-bent-swap"},
 };
 
 }  // namespace
 
 int main(int argc, char **argv) {
   const bool writing = argc == 3 && std::string(argv[1]) == "write";
-  if (argc != 1 && !writing) {
-    std::printf("usage: key_and_leaf [write <a new, empty folder>]\n");
+  const bool mapping = argc == 2 && std::string(argv[1]) == "map";
+  if (argc != 1 && !writing && !mapping) {
+    std::printf("usage: key_and_leaf [write <a new, empty folder> | map]\n");
     return 2;
   }
   const Configured c = configure({toy_file(), toy_model()}, toy_shapes);
@@ -237,8 +487,15 @@ int main(int argc, char **argv) {
     std::printf("the toy instance's public files are not admitted: %s\n", c.refused().c_str());
     return 2;
   }
+  if (mapping) {
+    Made honest;
+    if (!make(c, Lie::NONE, honest)) return 1;
+    print_map("the honest key file", honest.key);
+    return 0;
+  }
   int lies = 0, lies_accepted = 0;
   bool controls_ok = true, written = true, in_lies = false;
+  std::vector<u8> honest_leaf;
   std::printf("controls:\n");
   for (const Case &one : CASES) {
     Made made;
@@ -249,6 +506,13 @@ int main(int argc, char **argv) {
     const Judged &file = one.is_leaf ? made.leaf : made.key;
     if (!one.honest && !in_lies) std::printf("a lying committer:\n"), in_lies = true;
     std::printf("  %-45s %6zu bytes  %s%s\n", one.name, file.bytes.size(), file.accepted ? "" : "NO: ", file.words.c_str());
+    if (one.lie == Lie::NONE && one.is_leaf) honest_leaf = made.leaf.bytes;
+    if (one.lie == Lie::LEAF_OPENINGS_WATCHED) {
+      // The control of the watching: the file is the honest file, byte for byte, and it holds two openings.
+      controls_ok = controls_ok && made.leaf.bytes == honest_leaf && made.leaf.opened.size() == 2;
+      for (const auto &o : made.leaf.opened) std::printf("      an opening of a stored table: bytes %zu to %zu\n", o.first, o.second);
+    }
+    if (one.lie == Lie::KEY_ROOT_OF_ANOTHER_TABLE) std::printf("      written over: bytes %zu to %zu\n", file.spliced.first, file.spliced.second);
     if (one.honest) controls_ok = controls_ok && file.accepted;
     else lies++, lies_accepted += file.accepted ? 1 : 0;
     if (one.is_leaf) controls_ok = controls_ok && made.key.accepted;  // a leaf is judged under an honest key
