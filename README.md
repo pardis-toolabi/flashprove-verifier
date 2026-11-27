@@ -29,9 +29,13 @@ Everything here is pinned to FlashProve **0.16.0**, commit
 | 6 | Do `cp_verify` and the parser in front of the Lean verifier refuse the same altered proofs? | At the 276 digests that only `cp_verify` reads, yes: 363 altered copies, all refused by both. Four had been tried before. | [results/two-readers.md](results/two-readers.md) |
 | 8 | Does the verifier refuse a proof from a cheating program (not just an altered file)? | At toy size, yes. A cheating prover that anyone can build makes nine forged files; the verifiers refuse every one. One lie fires a check that no test had reached, and two forged files are, bit for bit, stored forgeries whose maker was never released. Three of the six checks the suite calls untested are now tested here. | [results/cheating-prover.md](results/cheating-prover.md) |
 
+| 10 | Does another project's copy of the verifier give `cp_verify`'s answer? | On altered proofs, yes: 2,662 calls to `cp_verify` and to a Rust port of it, the same verdict every time, and neither accepted what the other refused. On the public files, no: the port's planning calls fail, a parameter file that the reader refuses gets no verdict from it, and it admits three parameter files that `cp_verify` refuses. That last one is not public yet: see [BUGS.md](BUGS.md). | [results/second-verifier.md](results/second-verifier.md) |
+| 11 | Does the released verifier admit the two forms of the parameter file that the authors only read? | Yes, both, in a planning call: a table of one row, and 61 tables that bear no batch. The second is a matter of hiding, not soundness. | [results/parameter-forms.md](results/parameter-forms.md) |
+
 Phases 5 to 9 (the Lean verifier, the agreement of the two verifiers, fresh proofs from a GPU,
 a cheating prover) need rented machines and have not been run, apart from the one part of
-Phase 6 above that needs only a CPU. Phase 5 is written and waiting:
+Phase 6 above that needs only a CPU. Phases 10 and 11 ran on a CPU, so far only in the
+translated container on a Mac. Phase 5 is written and waiting:
 [`plans/phase5.toml`](plans/phase5.toml) runs on a machine with 32 cores and 128 GB, and stops
 by itself on anything smaller.
 
@@ -42,14 +46,15 @@ by itself on anything smaller.
 | [`LOG.md`](LOG.md) | Every command that was run: date, machine, exit code, last line, wall time. Generated. |
 | [`LABEL.md`](LABEL.md) | One page: what is proved in Lean, tested, trusted, and not covered. |
 | [`TODO.md`](TODO.md) | What is left to do, in the order it is worth doing. |
-| [`BUGS.md`](BUGS.md) | The two small tooling faults met on the way: what, how found, how serious, whom to tell. |
+| [`BUGS.md`](BUGS.md) | The two small tooling faults met on the way, and a third matter in another project's copy of the verifier: what, how found, how serious, whom to tell. |
+| [`reports/`](reports/) | Drafts of the reports to the authors concerned. None is sent. |
 | [`results/`](results/) | One report per phase, the journal the log is made from, full outputs, and the tables. |
 | [`plans/`](plans/) | Each phase as a list of commands with what the docs say they must print. |
 | [`fpaudit/`](fpaudit/) | The small Python runner that executes a plan and writes the journal. |
 | [`cheating-prover/`](cheating-prover/) | A cheating prover on FlashProve's own library: forged toy proofs given to the C++ verifier and to FlashProve's Python verifiers, and one honest test of the lookup. |
 | [`crates/`](crates/) | The Rust tools: `refusal-sites` (which check refused what), `byte-sweep` (one-bit copies of a proof), `hash-calls` (hash calls per call, next to the plan), `two-readers` (one altered proof, two readers), and two small libraries they share, `recorded-calls` and `workers`. |
-| [`tools/`](tools/) | `recording-cp-verify`, a stand-in that lets FlashProve's tests run against a copy of the verifier that counts, `counting-cp-verify.cpp`, the one file added to make the copy that counts hash calls, `twice_opened_digests.py`, which finds the digests only one verifier needs, and two small helpers for measuring which refusal places the lies reach. |
-| [`machine/`](machine/) | The test machine as a container, and the script that builds the Rust tools. |
+| [`tools/`](tools/) | `recording-cp-verify`, a stand-in that lets FlashProve's tests run against a copy of the verifier that counts, or against a second verifier as well, `counting-cp-verify.cpp`, the one file added to make the copy that counts hash calls, `twice_opened_digests.py`, which finds the digests only one verifier needs, `two_verifiers_table.py` and `parameter_file_sweep.py`, which compare two verifiers call by call and file by file, `table_line_forms.py` for Phase 11, and two small helpers for measuring which refusal places the lies reach. |
+| [`machine/`](machine/) | The test machine as a container, and the scripts that build the Rust tools, the cheating prover and the second verifier. |
 | [`.github/workflows/`](.github/workflows/) | The same phases on GitHub's x86-64 machines. |
 
 ## Repeat it
@@ -69,6 +74,11 @@ machine/container.sh python3 -m fpaudit run plans/phase6-two-readers.toml
 machine/build-cheating-prover.sh                                 # the cheating prover, for Phase 8
 machine/container.sh python3 -m fpaudit run plans/phase8-toy.toml
 WITH_CLANG=1 machine/container.sh python3 -m fpaudit run plans/phase8-coverage.toml
+
+machine/build-second-verifier.sh                                 # the Rust port, for Phase 10
+machine/container.sh python3 -m fpaudit run plans/phase10-second-verifier.toml
+machine/container.sh python3 -m fpaudit run plans/phase10-second-verifier-more.toml
+machine/container.sh python3 -m fpaudit run plans/phase11-table-line.toml
 ```
 
 Each step prints the command, its output and whether the result is what the docs say. A run
