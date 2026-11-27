@@ -23,3 +23,10 @@ of it was run here.
   target 3 in [targets.md](targets.md).
 - **Forged proofs are still the open piece.** A kit of lying proofs with known expected verdicts
   would give all four projects shared test inputs.
+
+## Since then: one of them was run
+
+On 27 November 2026 the Rust port of the third project was built at commit `fc30c96` and given
+the altered files of this check, next to `cp_verify`: [Phase 10](second-verifier.md). On altered
+proofs it agrees with `cp_verify` every time. On the public files it does not. The first
+project has since moved to `AbdelStark/flashprove-bend-verifier`; it was not run.
