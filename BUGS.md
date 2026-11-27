@@ -39,7 +39,8 @@ limit raised to `unlimited` and the pattern left at `core`, no line was added an
 ended at the bound. So the limit alone does not bring the fault about there, on a translated
 machine. Which of the two settings does it on real hardware is still open, and the report should
 say so. (That try ran by hand while other runs loaded the machine, and three other calls were
-not as expected under both limits. It is not a result; the row must be run again alone.)
+not as expected under both limits. Run again alone through its plan, the row passed: 344 calls,
+all as expected. So those three were the load, not a fault.)
 
 **See it again.** `plans/phase2-lean-script.toml`. Details: `results/phase2.md`, "One row fails
 on every GitHub machine".

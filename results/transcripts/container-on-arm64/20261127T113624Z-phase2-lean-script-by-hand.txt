@@ -1,0 +1,14 @@
+work directory: /tmp/tmp.PpVP3JhVDa/w/play
+the two holds on core files were made
+Program.lean was looked at
+lean_verify_test.sh: 344 calls: all as expected
+--- kernel.core_pattern: core
+--- core file limit of this shell: 0
+--- lean.err of the call floods: 1048576 bytes; the bound is 1048576
+--- its last 200 bytes:
+ behind the escape is hashed
+ BK IS READ: a string behind the escape is hashed
+ BK IS READ: a string behind the escape is hashed
+ BK IS READ: a string behind the escape is hashed
+ BK IS READ: a string--- the test's last line again:
+exit code 0

@@ -6549,3 +6549,45 @@ done
 | commitment ID passed | `7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe` |
 | full output | [results/transcripts/container-on-arm64/20261127T113354Z-phase10-full-size.txt](results/transcripts/container-on-arm64/20261127T113354Z-phase10-full-size.txt) |
 
+
+### Phase 2 · A second checkout at the pinned commit — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git FlashProve-suite && cd FlashProve-suite
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:36:11+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 12.5 s |
+| full output | [results/transcripts/container-on-arm64/20261127T113611Z-phase2-lean-script-clone.txt](results/transcripts/container-on-arm64/20261127T113611Z-phase2-lean-script-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · The row's command by hand, then the size and end of lean.err — as expected
+
+```sh
+W=$(mktemp -d)/w
+if ! command -v prlimit > /dev/null; then echo "not run: tools.lean_verify.script: prlimit (util-linux) is not on the PATH"; exit 77; fi; mkdir -p ${W:?} && tools/lean-verify/lean_verify_test.sh ${W:?}/play; status=$?
+echo "--- kernel.core_pattern: $(cat /proc/sys/kernel/core_pattern)"
+echo "--- core file limit of this shell: $(ulimit -c)"
+d=$(sed -n 's/^work directory: //p' "$W/play/calls/floods.err")
+echo "--- lean.err of the call floods: $(stat -c %s "$d/lean.err") bytes; the bound is 1048576"
+echo "--- its last 200 bytes:"; tail -c 200 "$d/lean.err"
+echo "--- the test's last line again:"; echo "exit code $status"
+exit $status
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:36:24+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `exit code 0` |
+| wall time | 553.5 s |
+| full output | [results/transcripts/container-on-arm64/20261127T113624Z-phase2-lean-script-by-hand.txt](results/transcripts/container-on-arm64/20261127T113624Z-phase2-lean-script-by-hand.txt) |
+

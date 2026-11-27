@@ -24,8 +24,9 @@ log every command, and if something false is ever accepted, stop and report it p
       change the model's shape, and so a layout that fits.
 - [ ] **The Bend copy** (`AbdelStark/flashprove-bend-verifier`). Not run. It has a fuzz test of
       its own against `cp_verify` and takes only the four published configurations.
-- [ ] **`tools.lean_verify.script` once more, alone, in this container.** A run by hand under
-      load had three calls not as expected. Until it is repeated that says nothing.
+- [x] **`tools.lean_verify.script` once more, alone, in this container.** A run by hand under
+      load had three calls not as expected. Alone, through `plans/phase2-lean-script.toml`, all
+      344 calls are as expected: it was the load.
 - [ ] **The three families of false claims** (below, row RES-51) are still untouched. They
       need cheating provers for the library's lookup and range steps, which is weeks of work,
       not a sweep. Phase 11 took the cheaper row, PS-52.
