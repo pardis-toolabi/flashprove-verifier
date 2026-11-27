@@ -69,3 +69,74 @@ python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \\
 """
 expect.exit_code = 0
 expect.last_line = '^\d+ places refuse something in the later table; \d+ of them never fired in the earlier one$'
+
+# ---- the lies about key files, leaf files and whole proofs (27 November) ----
+#
+# The same measurement for the two later programs. Each takes "only <name>": one file or one
+# batch made and judged in a call of its own. Their tables go to folders of their own, because
+# refusal-sites reads one program at a time.
+[[step]]
+id = "more-lies-coverage-build"
+title = "Build the two later lying programs with clang's coverage"
+command = """
+mkdir -p ~/coverage-cheating
+flags="-std=c++17 -O2 -Wall -Wextra -Wno-unused-function -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks"
+clang++ $flags -o ~/coverage-cheating/key_and_leaf "$FPAUDIT_REPO/cheating-prover/key_and_leaf.cpp" || exit 1
+clang++ $flags -o ~/coverage-cheating/whole_proof "$FPAUDIT_REPO/cheating-prover/whole_proof.cpp" || exit 1
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'
+
+[[step]]
+id = "key-and-leaf-recorded"
+title = "The honest key and leaf file and each of the nine lies, one recorded call each"
+command = """
+for name in honest-key honest-leaf key-cell-outside key-fold-other-tail key-other-combination key-other-sum \\
+            key-lookup-wrong-table-root key-lookup-wrong-key-root key-root-of-another-table leaf-one-cell leaf-bent-swap; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/key_and_leaf "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+"""
+expect.exit_code = 0
+expect.last_line = '^leaf-bent-swap: the checker.s verdict: REJECT$'
+stop_if_exit = [9]
+
+[[step]]
+id = "key-and-leaf-refusal-sites"
+title = "Which refusal place fired for which key or leaf file"
+command = """
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/key_and_leaf \\
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-key-and-leaf-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \\
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \\
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE/sites.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^\d+ places refuse something in the later table; \d+ of them never fired in the earlier one$'
+
+[[step]]
+id = "whole-proofs-recorded"
+title = "The honest batch and each of the three whole-proof lies, one recorded call each"
+command = """
+for name in honest proof-false-target proof-target-fitted proof-on-another-matrix; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/whole_proof "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+"""
+expect.exit_code = 0
+expect.last_line = '^proof-on-another-matrix: the checker.s verdict on request 0: REJECT$'
+stop_if_exit = [9]
+
+[[step]]
+id = "whole-proofs-refusal-sites"
+title = "Which refusal place fired for which batch"
+command = """
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/whole_proof \\
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/whole-proof/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-whole-proofs-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \\
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \\
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/whole-proof/$FPAUDIT_MACHINE/sites.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^\d+ places refuse something in the later table; \d+ of them never fired in the earlier one$'
