@@ -3,9 +3,8 @@
 //
 // This file follows FlashProve 0.16.0's blocks/frame/handover_files.cpp step by step (Copyright
 // 2026 Anthropic PBC, Apache License, Version 2.0) and adds the lies. It also holds copies of two
-// of that library's routines, member_first_prove() (blocks/iop/member.h), make_key_under()
-// (blocks/frame/check_key.h) and psc_prove() (blocks/iop/psc.h), each changed in the one line
-// that a comment marks. See NOTICE.
+// of that library's routines, member_first_prove() (blocks/iop/member.h) and make_key_under()
+// (blocks/frame/check_key.h), each changed in the one line that a comment marks. See NOTICE.
 //
 // A lying committer: key files and leaf files, at toy size, whose committed table is not the
 // table their proofs are about.
@@ -35,7 +34,8 @@
 //
 // inside the range proof, through the interface by which it asks for each lookup's heavy work
 // (control: the same wrapper without the lie). The honest code ends the process as soon as a
-// root is wrong, so these two are made with a copy of the sum-check that has no self-check:
+// root is wrong, so these two are made with a copy of the sum-check that has no self-check
+// (psc_that_goes_on.h):
 //
 //   key-lookup-wrong-table-root  in every lookup, the first root of the table's side is sent
 //                          one more than it is
@@ -76,102 +76,20 @@
 
 // ---- for the two lies about a lookup's roots only ----
 //
-// The lookup argument (blocks/iop/lkp.h) calls the sum-check with a hiding polynomial, psc_prove()
-// (blocks/iop/psc.h), by name. psc_prove() ends the process when a round polynomial does not sum
-// to the running claim, and with a wrong root that is so at once: the honest code will not go on
-// with a lie. A prover that means to lie has no such self-check. So the lookup's header is read
-// here with the name psc_prove standing for psc_prove_in_lookups(), below. That routine is the
-// library's own psc_prove() at all times but one: while the lie is being made it is a copy
-// without the self-check. Every honest file of this program is still made by the library's own
-// routine, and comes out the stored honest file byte for byte.
-// The headers that lkp.h includes are read first, so that only lkp.h itself sees the other name.
+// The lookup argument (blocks/iop/lkp.h) calls the sum-check by name, and the honest sum-check ends
+// the process as soon as a root is wrong. psc_that_goes_on.h says how these two lies get past
+// that. The headers that lkp.h includes are read first, so that only lkp.h sees the other name.
+#include "psc_that_goes_on.h"
+
 #include "base.h"
 #include "chain/public.h"
 #include "engine/sumcheck_cpu.h"
 #include "iop/context.h"
 #include "iop/line.h"
-#include "iop/psc.h"
 #include "iop/psc_rows.h"
 #include "iop/relation.h"
 #include "numbers/round_names.h"
-namespace blk {
-inline bool lookups_go_on_with_a_lie = false;  // true only while a lie about a lookup's root is made
-
-// psc_prove() (blocks/iop/psc.h, lines 200 to 263), copied unchanged but for the one marked line.
-template <class K, class Ch>
-PscOutput<K> psc_prove_without_its_self_check(Ch& ch, SumClaim<K>&& claim, const Summand<K>& S, SumcheckProver<K>& inner,
-                       std::vector<MaskSlot>&& fresh, const MaskValues<K>& masks) {
-  const std::vector<Weight<K>> vars = psc_vars(claim, S);
-  const size_t entries = hp_entries(vars);
-  BLK_REQUIRE(fresh.size() == entries + S.shown, "psc: wrong number of fresh mask entries");
-  const size_t k = claim.vars.size();
-
-  std::vector<K> w(entries), c(S.shown);
-  for (size_t i = 0; i < entries; ++i) w[i] = masks(fresh[i].oracle(), fresh[i].index());
-  for (size_t j = 0; j < c.size(); ++j) c[j] = masks(fresh[entries + j].oracle(), fresh[entries + j].index());
-  K sigma = K::zero();  // the value of the claim's mask form
-  for (const MaskTerm<K>& m : claim.masks) sigma = sigma + m.coeff * masks(m.slot.oracle(), m.slot.index());
-
-  HidingPolynomial<K> U(vars, w);
-  K mu = U.sum();
-  ch.send_hiding_sum(mu);
-  const K eps = ch.close_epsilon(R_PSC_EPSILON);
-
-  K running = mu + eps * claim.target;
-  K psis = K::one();  // prod_{t<j} psi_t(gamma_t)
-  std::vector<K> challenges, ends;
-  for (size_t j = 0; j < vars.size(); ++j) {
-    std::vector<K> s;  // the summand's own round polynomial
-    if (j < k) {
-      s = inner.round();
-    } else {
-      // Round of Y: S(gamma, F_j(gamma) + c_j Y, kept values) as a polynomial in Y, from its values
-      // at Y = 0 .. S.degree.
-      ends = inner.end_values();
-      BLK_REQUIRE(ends.size() == size_t(S.shown) + S.kept, "psc: one end value for each map");
-      const std::vector<K> u(ends.begin() + S.shown, ends.end());
-      std::vector<K> values, y(S.shown);
-      for (unsigned n = 0; n <= S.degree; ++n) {
-        for (unsigned i = 0; i < S.shown; ++i) y[i] = ends[i] + c[i] * small_int<K>(n);
-        values.push_back(S.at_values(challenges, y, u));
-      }
-      s = poly_from_values_at_0_1_2(std::move(values));
-    }
-    BLK_REQUIRE(s.size() <= vars[j].d, "psc: the summand's round polynomial has too many coefficients");
-    std::vector<K> q = U.round();
-    for (size_t t = 0; t < s.size(); ++t) q[t] = q[t] + eps * s[t];
-    for (size_t t = 0; t < vars[j].psi.size(); ++t) q[t] = q[t] + eps * sigma * psis * vars[j].psi[t];
-    // The coefficient that is not sent is the right one only if the polynomial sums to the running
-    // claim. If not, the claim is false or `inner` computes something other than what summand.h
-    // asks for.
-    // THE ONE CHANGED LINE: the self-check that stands here in psc_prove() is left out. It would end
-    // the process: BLK_REQUIRE(vars[j].apply(q) == running, "psc: the round polynomial does not sum ..").
-    for (size_t t = 0; t < q.size(); ++t)
-      if (t != vars[j].fixed) ch.send(q[t]);
-    auto draw = ch.close_algebraic(j < k ? R_PSC_ROUND : R_PSC_Y);
-    challenges.push_back(j < k ? draw.draw() : draw.draw_nonzero());
-    const K& g = challenges.back();
-    running = poly_at(q, g);
-    U.bind(g);
-    psis = psis * poly_at(vars[j].psi, g);
-    if (j < k) inner.bind(g);
-  }
-  std::vector<K> end_values(S.shown);
-  for (unsigned i = 0; i < S.shown; ++i) end_values[i] = ends[i] + challenges.back() * c[i];
-  for (const K& v : end_values) ch.send(v);
-  if (S.shown) ch.close_empty(R_PSC_VALUES);
-
-  return psc_rows(std::move(claim), S, vars, std::move(fresh), eps, challenges, running, end_values);
-}
-
-template <class K, class Ch>
-PscOutput<K> psc_prove_in_lookups(Ch& ch, SumClaim<K>&& claim, const Summand<K>& S, SumcheckProver<K>& inner, std::vector<MaskSlot>&& fresh,
-                                  const MaskValues<K>& masks) {
-  if (!lookups_go_on_with_a_lie) return psc_prove<K>(ch, std::move(claim), S, inner, std::move(fresh), masks);
-  return psc_prove_without_its_self_check<K>(ch, std::move(claim), S, inner, std::move(fresh), masks);
-}
-}  // namespace blk
-#define psc_prove psc_prove_in_lookups
+#define psc_prove psc_prove_where_a_lie_may_go_on
 #include "iop/lkp.h"
 #undef psc_prove
 
@@ -506,10 +424,10 @@ bool make(const Configured &c, Lie lie, Made &made) {
   RangesBetween ranges_between(ranges, lie == Lie::KEY_LOOKUP_WRONG_TABLE_ROOT ? 2 : lie == Lie::KEY_LOOKUP_WRONG_KEY_ROOT ? 1 : 0);
   const bool ranges_wrapped = wrong_root || lie == Lie::KEY_LOOKUP_HONEST_WRAPPER;
   WfHeavy &range_proof = ranges_wrapped ? static_cast<WfHeavy &>(ranges_between) : ranges;
-  lookups_go_on_with_a_lie = wrong_root;
+  a_lie_goes_on = wrong_root;
   const bool key_made = lie == Lie::KEY_OTHER_SUM ? make_key_under_other_sum(key_under(c), table, range_proof, heavy, engine, coins, search, key_file)
                                                   : make_key(c, table, range_proof, heavy, engine, coins, search, key_file);
-  lookups_go_on_with_a_lie = false;
+  a_lie_goes_on = false;
   if (!key_made) return false;
   made.key.bytes = key_file.bytes(), made.key.items = key_file.items(), made.key.marks = key_file.marks();
   TestedTable key;
