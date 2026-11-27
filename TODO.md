@@ -6,7 +6,31 @@ What is already done is in the table at the top of [README.md](README.md).
 The rules in the README hold for every item: ordinary user, never get past an error by force,
 log every command, and if something false is ever accepted, stop and report it privately.
 
-## Next: the cheating prover (Phase 8), on a CPU
+## First: what Phases 10 and 11 left
+
+- [ ] **Tell the Rust port's authors, in private.** The port admits parameter files that
+      `cp_verify` refuses (`no-wrap-ledger-eps`). The order and the text are in
+      `reports/rust-port-private-note.md`. Yours to send. Until it is sent and they have had
+      time, nothing of Phase 10 goes public.
+- [ ] **Then the ordinary report to them**, `reports/rust-port-differences.md`: the planning
+      calls, the parameter refusals that end `NOT CHECKED`, the panic, the names.
+- [ ] **Phases 10 and 11 on real hardware.** They have run only in the Mac's translated
+      container. The workflow needs one more step, `machine/build-second-verifier.sh`.
+- [ ] **The port at full size.** It was killed at 7.5 GB here. On a machine with more memory:
+      the full-size stored proof, and the 363 altered digests of Phase 6, where a copy that
+      walks two openings of a tree together is most likely to part from `cp_verify`.
+- [ ] **The other no-overflow conditions.** Nine names of `cp_verify.cpp` 1484 to 1523 are not
+      in the port's source; only `ledger-eps` was shown by a run. The others need files that
+      change the model's shape, and so a layout that fits.
+- [ ] **The Bend copy** (`AbdelStark/flashprove-bend-verifier`). Not run. It has a fuzz test of
+      its own against `cp_verify` and takes only the four published configurations.
+- [ ] **`tools.lean_verify.script` once more, alone, in this container.** A run by hand under
+      load had three calls not as expected. Until it is repeated that says nothing.
+- [ ] **The three families of false claims** (below, row RES-51) are still untouched. They
+      need cheating provers for the library's lookup and range steps, which is weeks of work,
+      not a sweep. Phase 11 took the cheaper row, PS-52.
+
+## Then: the cheating prover (Phase 8), on a CPU
 
 No rented machine is needed for these.
 
@@ -83,20 +107,26 @@ No rented machine is needed for these.
       has passed only by hand on the Mac container.
 - [ ] **The two-readers run on real hardware.** About three hours on a GitHub machine.
 - [ ] **Two ordinary bug reports to FlashProve's authors.** Neither is a security matter. Each
-      report must say how it happened and give the exact steps to see it again.
+      report must say how it happened and give the exact steps to see it again. Both are
+      drafted in `reports/` and explained in `BUGS.md`; sending them is yours.
   - [ ] `tools/lean-verify/lean_verify_test.sh`: the call `floods` fails on a machine where core
         dumps are on. `timeout` adds one line of 43 bytes to `lean.err`, past the bound.
         Steps: `plans/phase2-lean-script.toml`. Details: `results/phase2.md`.
   - [ ] `tools/parser/parse_files.py`: when it refuses an altered digest, its message names a
         byte before the altered one and blames a proof-of-work test or an empty opening.
         Steps: `plans/phase6-two-readers.toml`. Details: `results/two-readers.md`.
-- [ ] **Two parameter-file forms nobody ran**, one of which `cp_commit` rejects and `cp_verify`
-      does not (`docs/limits-all-rows.tsv`, row PS-52).
+- [x] **Two parameter-file forms nobody ran**, one of which `cp_commit` rejects and `cp_verify`
+      does not (`docs/limits-all-rows.tsv`, row PS-52). Phase 11: the released `cp_verify`
+      plans both. `cp_commit` itself needs a GPU and was not run.
 
 ## Decisions that are yours
 
 - [ ] Make the repository public. The plan says v0.1 should be public; it is tagged but private.
-- [ ] Add a `LICENSE` file. The Rust crates say Apache-2.0; there is no licence file.
+      Not before the Rust port's authors have been told (above), or else without the Phase 10
+      pages: `results/second-verifier.md`, `results/second-verifier/`, the two drafts in
+      `reports/` and the third section of `BUGS.md`.
+- [x] Add a `LICENSE` file. Apache-2.0, with a `NOTICE` that names the code taken from
+      FlashProve.
 - [ ] Keep the mix of languages (a thin Python runner, tools in Rust, the cheating prover in
       C++ because it builds on FlashProve's C++ library), or move the runner to Rust.
 - [ ] Rent the large machine for Phase 5, and the GPU for Phases 7 and 8.
