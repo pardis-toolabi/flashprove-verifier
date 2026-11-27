@@ -264,36 +264,165 @@ The key with a cell outside its range is the same kind of lie as the stored `WF_
 with the same words, but it is not the same file: the authors' build changed another cell or
 another value. We did not go looking for which.
 
+## Five more lies about key and leaf files
+
+Added on 27 November 2026, in `key_and_leaf.cpp`. Each was found by reading a stored forgery
+against the honest file: where the two first part, and what the bytes there are. The program's
+mode `map` prints what each part of the honest key file is, from the library's own list of what
+it wrote.
+
+| lie | what is false | verdict | the check that refused it |
+|---|---|---|---|
+| `key-other-sum` | in the step that batches the range proof's claims, the first message, the sum of the hiding polynomial, goes out one more than it is; the prover goes on with the true sum | NO | `BASE: the masked message in the proof does not satisfy the linear claim` |
+| `key-lookup-wrong-table-root` | in every lookup of the range proof, the first root of the table's side goes out one more than it is | NO | the same |
+| `key-lookup-wrong-key-root` | the same for the first root of the keys' side | NO | the same |
+| `key-root-of-another-table` | the honest key with the root and the stored answers of the leaf file's table written over its own (bytes 8 to 232) | NO | `a nonce does not give the proof of work that its round asks for` |
+| `leaf-bent-swap` | the honest leaf file with its two openings of stored tables swapped as blocks of bytes | NO | `the opened columns of the table do not lead to its root` |
+
+FlashProve's Python verifiers refuse all nine key and leaf lies, each at the check named
+beforehand, with one correction. For `key-lookup-wrong-key-root` we had named the test on the
+table's own rows, and it is the range proof's own test: the keys' side of a lookup hangs on the
+digits that the range proof itself sends, not on the matrix's cells. The log has the run with
+the wrong guess and the run after it.
+
+**`key-other-sum` is the stored `MEMBER_OTHER_SUM`, byte for byte.** The stored file parts from
+the honest key at byte 161,400, in one byte, by plus one; the map shows that this is the first
+of the 13 scalars of the batching step. `leaf-bent-swap` is the stored `BENT_SWAP` byte for
+byte too. That one is no prover's work, and FlashProve's own script makes it as well
+(`tests/new/second/files_check.py --bend`); ours finds the two openings another way, by a
+wrapper that lies nowhere and writes down where each table's holder put its opening.
+
+The lookup lies are not the stored `LKP_WRONG_ROOT`. That file parts from the honest key at
+byte 400, where the table-side lie parts from it too, but with other values: the authors' wrong
+root is not the root plus one, and what it is was not guessed at.
+
+## What the honest code will not do
+
+Twice on 27 November the library ended the process when asked to carry a lie:
+
+- **A wrong root in a lookup:**
+  `psc.h:246: psc: the round polynomial does not sum to the running claim`. The same self-check
+  as in the product run, above. A false claim at the start of a sum-check meets it too.
+- **A batch proved on another table than the one named:**
+  `lin.h:726: LIN: the keeper holds another table than the chain's first query names`.
+
+So each of these lies needs something that the honest code is not. None of it edits the
+checkout:
+
+- [`psc_that_goes_on.h`](../cheating-prover/psc_that_goes_on.h): a copy of the sum-check
+  without its self-check. Where a routine of the library calls the sum-check by name, that
+  routine's header is read with the name standing for a routine of ours, which is the library's
+  own except while a lie is made.
+- A table holder that gives its name as another table's.
+- Copies of three routines with marked changes: `member_first_prove`, `make_key_under` (one line
+  each) and the toy instance's `prove_batch` (three places). Each copy, without its lie, makes
+  the library's own files byte for byte, and the programs check that on every run.
+
+## Whole proofs
+
+The lies so far are judged by the toy runs' verifiers or by the checkers of key and leaf files.
+A proof file has more to it: three hash chains (the request's first chain, the chain that a
+batch shares, the request's second chain), judged by `check_proof()` (`blocks/frame/check.h`).
+That is the blocks' side of what `cp_verify`'s request stage runs, without a model.
+
+`cheating-prover/whole_proof.cpp` follows FlashProve's tool for the toy instance's proofs
+(`blocks/frame/handover_proof.cpp`) for its second batch: three requests on the leaf table.
+
+| lie | what is false | request 0 | requests 1 and 2 |
+|---|---|---|---|
+| none: the honest batch | | accepted | accepted |
+| `proof-false-target` | in request 0, second link, the target of one claim on the matrix goes out one more than the value; the prover is honest in all else | NO: `BASE: the masked message in the proof does not satisfy the linear claim` | **accepted**: they are honest, and the lie in their neighbour does not touch them |
+| `proof-on-another-matrix` | the whole batch is proved on the stored table of another matrix, under the honest leaf table's root and name | NO: `the opened columns of the table do not lead to its root` | NO, the same: the shared chain itself runs on the other table |
+
+Our honest batch is the tool's own batch, byte for byte.
+
+**`proof-false-target` is the stored `SEAM_FALSE_ROW`, byte for byte**, and its request 1 is the
+stored `1.honest-neighbour-of-SEAM_FALSE_ROW.proof`. The stored forgery parts from the tool's
+honest proof at byte 22,012, in a number that is one more. And the released `prove_batch()`
+still carries what the lying build hung its lie on, an unused line:
+
+```cpp
+[[maybe_unused]] const bool lies = c == 0 && l == 1;
+```
+
+`proof-on-another-matrix` is refused with the words of the stored `SEAM_OTHER_MATRIX` and is
+not that file: the authors' other matrix is not known. It matters for another reason. Of the
+bad results in the authors' register (`docs/limits-all-rows.tsv`, row RES-51) the worst was
+that "a claim passed on another matrix than the committed one". This is a prover anyone can
+run that tries exactly that against the released checker, and it is refused.
+
+## The twelve stored forgeries: where each stands
+
+FlashProve stores twelve forged files and says that the eleven made by lying builds "cannot be
+made anew" from the repository.
+
+| Stored file | Ours | |
+|---|---|---|
+| `key.cheat-FOLDEQ_OTHER_ROW` | `key-fold-other-tail` | **the same bytes** |
+| `key.cheat-MEMBER_OTHER_SUM` | `key-other-sum` | **the same bytes** |
+| `entry.cheat-LINK_ONE_CELL` | `leaf-one-cell` | **the same bytes** |
+| `0.cheat-SEAM_FALSE_ROW` (a whole proof) | `proof-false-target` | **the same bytes** |
+| `key.cheat-WF_KEY_OUTSIDE` | `key-cell-outside` | the same kind and the same refusal; another cell |
+| `key.cheat-LKP_WRONG_ROOT` | `key-lookup-wrong-table-root` | the same kind and the same refusal; another wrong root |
+| `key.cheat-KEY_ROOT_OF_ANOTHER_TABLE` | `key-root-of-another-table` | the same kind and the same refusal; another second table |
+| `0.cheat-SEAM_OTHER_MATRIX` (a whole proof) | `proof-on-another-matrix` | the same kind and the same refusal; another matrix |
+| `tiny.cheat-PSC_FALSE_TARGET` (product run) | `seam-false-row` | refused at the same check; built another way |
+| `tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0` (links run) | `links-seam` | refused at the same check; built another way |
+| `0.cheat-SEAM_V_FITTED` (a whole proof) | none | not made |
+| `entry.cheat-BENT_SWAP` (the twelfth: a script's) | `leaf-bent-swap` | the same bytes; FlashProve's own script makes it too |
+
+So four of the eleven are made anew bit for bit, six more have a lie of the same kind that
+anyone can build and that is refused with the same words, and one is open.
+
+`SEAM_V_FITTED` is the subtle one: the same false target as `SEAM_FALSE_ROW`, with the end
+value that the proof shows fitted so that every check of the link holds, and only the claim
+handed on to the second chain false. It needs the fitted value worked out, and was not built.
+
 ## What has not been reached yet, and why
 
-Of the six checks `SUITE.md` names, four are now covered: the last-round re-encoding check, the
+Of the six checks `SUITE.md` names, four are covered: the last-round re-encoding check, the
 lawful count at a repeated table row and the word far from the code (all above), and the
 approximate range check's own test, built and run in [Phase 4](coverage.md). Two remain:
 
 - **One set of codes for a request's first chain and the shared chain.** `SUITE.md` says that
-  without this check "a claim on another matrix was accepted in a test program". It belongs to
-  whole proofs of a request, not to the toy runs, so it needs the files a GPU makes.
+  without this check "a claim on another matrix was accepted in a test program".
+  `proof-on-another-matrix` is a claim on another matrix and is refused, but at the table's
+  opening, before that check is asked. A lie that reaches the check itself was not built.
 - **A prover that retries its nonces** against a word mixed from two codewords. That is a search
   for a lucky proof, and it is not built here.
 
-Also open: the other stored lies about key files (`LKP_WRONG_ROOT`, `MEMBER_OTHER_SUM`,
-`KEY_ROOT_OF_ANOTHER_TABLE`) and the three about whole proofs of a request
-(`SEAM_*`). Each lies inside one protocol step of the committer or the prover, not in the
-matrix it is given, so each needs that step written again with the lie in it.
+Also open:
+
+- **`SEAM_V_FITTED`**, above.
+- **The register's three families of false claims (row RES-51).** What the families led to at
+  their worst is now tried by provers anyone can run, and refused: a key for a matrix with an
+  entry out of range, a false target of a claim on the table, a claim on another matrix. The
+  ways in that the register names are not tried: a public input that is in no query and is
+  chosen after a challenge, and a public fact stated twice in two ways. Those need test
+  programs in which a public input is left out of a chain's first query or is given twice, and
+  none was written. So the register's own words still hold: no test here puts a cheating prover
+  to the rules R0.4, R0.5, R13.5 and R14.9 as such.
+- **Which refusal places the new lies reach** has not been measured with coverage, as it was
+  for the three lies of `toy.cpp`.
+- **FlashProve's Python verifier for whole proofs** (`tests/new/second/proof_check.py`) was not
+  given our two whole-proof lies. One of them is byte for byte a stored file.
 
 ## What this does not show
 
-- **Toy size, synthetic data, CPU.** The `product` run has no model, no key file, no stored
-  table. A forgery of `cp_verify` on the real format (Phase 8 at the small model, needing a GPU)
-  is a separate, larger task.
-- **Nine lies and one honest test so far,** reaching two different checks. More, reaching more
-  of the 785 checks Phase 4 found unreached, are the point of the phase.
+- **Toy size, synthetic data, CPU.** No model, and at most a toy matrix. A forgery of
+  `cp_verify` on the real format (Phase 8 at the small model, needing a GPU) is a separate,
+  larger task.
+- **Sixteen lies and one honest test so far.** They are refused with four different messages of
+  the checkers. Most end at one of them, the BASE linear check: that is where a false claim
+  lands when every hash is right.
 - **A refusal is not a theorem.** That the verifier refused these forgeries does not prove it
   refuses all of them. It does turn an untested check into a tested one, with a proof a reader
   can rebuild.
-- **Two machines now.** The lies were first run in the Mac's translated container and then on a
-  GitHub machine with real x86-64 hardware and the SHA extensions; both refused every forgery.
-  The verdicts do not depend on the processor.
+- **Each lie is the first one would try.** A value raised by one, a table swapped for another.
+  None is a search for a proof that passes.
+- **Two machines for the first nine lies, one for the rest.** The lies of 26 November ran in
+  the Mac's translated container and on a GitHub machine with real x86-64 hardware. The seven
+  of 27 November have run in the Mac container only.
 
 ## Repeat it
 
