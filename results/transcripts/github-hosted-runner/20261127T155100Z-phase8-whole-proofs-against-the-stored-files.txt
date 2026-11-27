@@ -1,0 +1,1 @@
+bash: line 5: /audit/bin-cheating-prover/whole_proof: No such file or directory
