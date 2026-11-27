@@ -6178,3 +6178,270 @@ sha256sum bin/cp_verify
 | printed | `7f9efc1e86a848a3715c6cc870e465ac2a1c5e8fd1eac09e4809023de7604394  bin/cp_verify` |
 | full output | [results/transcripts/container-on-arm64/20261127T092824Z-phase1-binary-digest.txt](results/transcripts/container-on-arm64/20261127T092824Z-phase1-binary-digest.txt) |
 
+
+### Phase 10 · Put the port where the plan expects it, and set earlier calls aside — as expected
+
+```sh
+mkdir -p ~/second && if [ -d ~/second/calls ]; then mv ~/second/calls ~/second/calls.before.$(date +%s); fi
+cp "$FPAUDIT_REPO/target/neighbours/fp-host" ~/second/fp-host && sha256sum ~/second/fp-host | cut -c1-64
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:37:11+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `da9fc6c95c42215a678696a6f441706d8e9419501748d43a9b6212ae70550d87` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64/20261127T093711Z-phase10-second-verifier.txt](results/transcripts/container-on-arm64/20261127T093711Z-phase10-second-verifier.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T093711Z-phase10-second-verifier` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · The small stored proof, to both — as expected
+
+```sh
+E=examples/accepted-proof
+"$FPAUDIT_REPO/tools/recording-cp-verify" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)"
+echo "the port: exit code $(cat "$FPAUDIT_CALLS"/call.*/second.status), last line: $(tail -n 1 "$FPAUDIT_CALLS"/call.*/second.stdout)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:37:11+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `the port: exit code 0, last line: YES` |
+| wall time | 3.9 s |
+| commitment ID passed | `79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183` |
+| full output | [results/transcripts/container-on-arm64/20261127T093711Z-phase10-honest-small.txt](results/transcripts/container-on-arm64/20261127T093711Z-phase10-honest-small.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T093711Z-phase10-honest-small` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · The small stored proof under the clipped-gap policy, to both — as expected
+
+```sh
+E=examples/accepted-proof-clipped-gap
+"$FPAUDIT_REPO/tools/recording-cp-verify" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \
+  -policy clipped-gap,9244130,323343,1,16,8 -q
+echo "the port: exit code $(cat "$FPAUDIT_CALLS"/call.*/second.status), last line: $(tail -n 1 "$FPAUDIT_CALLS"/call.*/second.stdout)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:37:15+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `the port: exit code 0, last line: WITHIN LIMITS: clipped-gap C=9244130 theta=323343 cap=1 s=16 sh=8` |
+| wall time | 3.7 s |
+| commitment ID passed | `8df714349b76202d6f302bb80b33d6d0798bd81d987b9e387038b7fd24c55ae6` |
+| full output | [results/transcripts/container-on-arm64/20261127T093715Z-phase10-honest-small-clipped-gap.txt](results/transcripts/container-on-arm64/20261127T093715Z-phase10-honest-small-clipped-gap.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T093715Z-phase10-honest-small-clipped-gap` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · The small stored proof under a wrong commitment ID, to both — as expected
+
+```sh
+E=examples/accepted-proof
+"$FPAUDIT_REPO/tools/recording-cp-verify" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id 0000000000000000000000000000000000000000000000000000000000000000
+echo "the port: exit code $(cat "$FPAUDIT_CALLS"/call.*/second.status), last line: $(tail -n 1 "$FPAUDIT_CALLS"/call.*/second.stdout)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:37:18+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `the port: exit code 1, last line: NO: model-statement` |
+| wall time | 1.9 s |
+| full output | [results/transcripts/container-on-arm64/20261127T093718Z-phase10-wrong-id.txt](results/transcripts/container-on-arm64/20261127T093718Z-phase10-wrong-id.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T093718Z-phase10-wrong-id` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · Build the verifier as a unit, as the row build.verifier.unit does — as expected
+
+```sh
+S=~/second
+mkdir -p ${S:?}/verifier-unit-f2 && cd verifier/src && g++ -std=c++17 -O2 -fno-ipa-modref -w -pthread -I. -I../../blocks -I../../prover -DBLK_FIELD=2 -DDIGEST_WORDS=8 -DVF_SOURCE_DIGEST='"0000000000000000000000000000000000000000000000000000000000000000"' -DCP_VERIFY_AS_A_UNIT -c cp_verify.cpp -o ${S:?}/verifier-unit-f2/unit.o
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:37:20+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | (empty) |
+| wall time | 57.0 s |
+| full output | [results/transcripts/container-on-arm64/20261127T093720Z-phase10-unit-object.txt](results/transcripts/container-on-arm64/20261127T093720Z-phase10-unit-object.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T093720Z-phase10-unit-object` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · Ten altered copies, to both — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:38:17+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `10 altered sets: all rejected` |
+| wall time | 40.4 s |
+| full output | [results/transcripts/container-on-arm64/20261127T093817Z-phase10-altered-copies-10.txt](results/transcripts/container-on-arm64/20261127T093817Z-phase10-altered-copies-10.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T093817Z-phase10-altered-copies-10` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · 79 altered copies, one per kind of item, to both — as expected
+
+```sh
+W=$(mktemp -d) && COPIES="$W/altered-copies"
+python3 examples/rejected-proofs/try_altered_copies.py "$FPAUDIT_REPO/tools/recording-cp-verify" "${COPIES:?}" examples/rejected-proofs/every_kind_of_item.tsv
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:38:58+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `79 altered sets: all rejected` |
+| wall time | 267.3 s |
+| full output | [results/transcripts/container-on-arm64/20261127T093858Z-phase10-altered-copies-79.txt](results/transcripts/container-on-arm64/20261127T093858Z-phase10-altered-copies-79.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T093858Z-phase10-altered-copies-79` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · 186 hostile leaf files, to both — as expected
+
+```sh
+T=$PWD && S=~/second && W=$(mktemp -d)
+python3 -B verifier/tests/hostile_leaf_files_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:43:25+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `hostile_leaf_files_test.py: 186 changed sets, 372 calls: 186 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes` |
+| wall time | 426.2 s |
+| full output | [results/transcripts/container-on-arm64/20261127T094325Z-phase10-hostile-leaf-files.txt](results/transcripts/container-on-arm64/20261127T094325Z-phase10-hostile-leaf-files.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T094325Z-phase10-hostile-leaf-files` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · 117 proofs with openings left out, to both — as expected
+
+```sh
+T=$PWD && S=~/second && W=$(mktemp -d)
+python3 -B verifier/tests/openings_left_out_test.py ${T:?} ${S:?}/verifier-unit-f2/unit.o "$FPAUDIT_REPO/tools/recording-cp-verify" ${T:?}/examples/accepted-proof ${W:?}/play 4
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:52:47+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `openings_left_out_test.py: 117 changed sets, 117 calls: 117 refused, 0 NOT REFUSED, 0 otherwise; the unchanged set passes` |
+| wall time | 208.8 s |
+| full output | [results/transcripts/container-on-arm64/20261127T095247Z-phase10-openings-left-out.txt](results/transcripts/container-on-arm64/20261127T095247Z-phase10-openings-left-out.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T095247Z-phase10-openings-left-out` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · 23 sets with altered records, to both — as expected
+
+```sh
+W=$(mktemp -d)
+D=examples/accepted-proof && python3 -B verifier/tests/record_altered_sets_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" $D/config $D/ivk $D/example.req $D/example.y $D/example.proof $(cat $D/ID.txt) ${W:?}/play
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:56:41+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `record_altered_sets_test.py: 7 calls on the honest set and its unaltered copy, 23 altered sets: all as expected` |
+| wall time | 105.8 s |
+| full output | [results/transcripts/container-on-arm64/20261127T095641Z-phase10-record-altered-sets.txt](results/transcripts/container-on-arm64/20261127T095641Z-phase10-record-altered-sets.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T095641Z-phase10-record-altered-sets` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · Extreme public files, planning calls, to both — as expected
+
+```sh
+W=$(mktemp -d)/work
+python3 -B verifier/tests/extreme_files_test.py "$FPAUDIT_REPO/tools/recording-cp-verify" ${W:?} prover/tests/configurations/pinned_no_proof_of_work --jobs 8
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T09:58:26+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `extreme_files_test.py: 2141 calls on 2073 files: planned 116, refused 2025, usage 0; fault 0, not-checked 0, slow 0, honest calls not as expected 0` |
+| wall time | 194.5 s |
+| full output | [results/transcripts/container-on-arm64/20261127T095826Z-phase10-extreme-files.txt](results/transcripts/container-on-arm64/20261127T095826Z-phase10-extreme-files.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T095826Z-phase10-extreme-files` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · One bit turned at 2,048 places of the small stored proof, to both — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/byte-sweep" --verifier "$FPAUDIT_REPO/tools/recording-cp-verify" \
+  --set examples/accepted-proof --count 2048 --out "$FPAUDIT_KEEP/sweep.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T10:01:41+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `2048 altered copies: 2048 refused, 0 accepted, 0 otherwise` |
+| wall time | 3735.8 s |
+| full output | [results/transcripts/container-on-arm64/20261127T100141Z-phase10-byte-sweep.txt](results/transcripts/container-on-arm64/20261127T100141Z-phase10-byte-sweep.txt) |
+| kept files | [results/kept/container-on-arm64/20261127T100141Z-phase10-byte-sweep](results/kept/container-on-arm64/20261127T100141Z-phase10-byte-sweep) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T100141Z-phase10-byte-sweep` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · Lay the two verifiers' answers side by side — DIFFERS FROM THE DOCS
+
+```sh
+python3 "$FPAUDIT_REPO/tools/two_verifiers_table.py" --out "$FPAUDIT_REPO/results/second-verifier/$FPAUDIT_MACHINE/calls.tsv" ~/second/calls/*
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:05:19+00:00 |
+| machine | container-on-arm64 |
+| exit code | 1 |
+| last line | `4806 calls: 2709 the same output, 11 the same verdict with other lines, 2086 differ, 0 without an answer; in 0 one verifier accepted and the other did not` |
+| wall time | 2.6 s |
+| expected | exit code 0; last line matching `^\d+ calls: \d+ the same output, 0 the same verdict with other lines, 0 differ, 0 without an answer; in 0 one verifier accepted and the other did not$` |
+| full output | [results/transcripts/container-on-arm64/20261127T110519Z-phase10-two-verifiers-table.txt](results/transcripts/container-on-arm64/20261127T110519Z-phase10-two-verifiers-table.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261127T110519Z-phase10-two-verifiers-table` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
