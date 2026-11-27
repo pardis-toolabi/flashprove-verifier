@@ -1,0 +1,50 @@
+# Phase 10, two further questions to the Rust port (see plans/phase10-second-verifier.toml):
+# altered parameter files, and the full-size stored proof.
+#
+# The parameter file is written by the model's provider, so it is the input a verifier can
+# least trust. FlashProve walks it against cp_verify (verifier/tests/parameter_walk.py); the
+# port's own negative tests change a handful of its numbers. The first step changes every
+# number of every line, and asks both verifiers for a planning call on each file.
+#
+# The second step needs a machine with more than 8 GB: the port takes more memory than
+# cp_verify on the full-size proof. On a smaller machine the step differs, and says why.
+#
+# Run plans/phase10-second-verifier.toml first: it puts the port at ~/second/fp-host.
+
+phase = "10"
+title = "A second implementation: parameter files, and full size"
+
+# What the port's README leads one to expect: cp_verify's answer on every file.
+[[step]]
+id = "parameter-files"
+title = "Every number of the parameter file altered, planning calls, to both"
+command = """
+W=$(mktemp -d)/work
+python3 "$FPAUDIT_REPO/tools/parameter_file_sweep.py" --verifier bin/cp_verify --second ~/second/fp-host \\
+  --config examples/accepted-proof/config --work ${W:?} --jobs 6 \\
+  --out "$FPAUDIT_REPO/results/second-verifier/$FPAUDIT_MACHINE/parameter-files.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^\d+ parameter files: the first verifier plans \d+; the two differ on 0; on 0 one plans and the other does not$'
+
+[[step]]
+id = "full-size"
+title = "The full-size stored proof, to each, with the memory it took"
+command = """
+E=examples/full-size
+echo "this machine: $(nproc) cores, $(free -m | sed -n 2p | tr -s ' ' | cut -d' ' -f2) MB of memory"
+for V in bin/cp_verify ~/second/fp-host; do
+python3 - "$V" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q <<'PY'
+import resource, subprocess, sys
+done = subprocess.run(sys.argv[1:], capture_output=True, text=True, check=False)
+peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024
+lines = done.stdout.splitlines()
+name = sys.argv[1].rsplit("/", 1)[-1]
+print(f"{name}: exit code {done.returncode}, peak memory {peak} MB, last line: {lines[-1] if lines else ''}")
+PY
+done
+"""
+commitment_id = "examples/full-size/ID.txt"
+expect.exit_code = 0
+expect.last_line = '^fp-host: exit code 0, peak memory \d+ MB, last line: YES$'
+expect.lines = [{ from_end = 2, match = '^cp_verify: exit code 0, peak memory \d+ MB, last line: YES$' }]
