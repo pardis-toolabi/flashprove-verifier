@@ -6520,3 +6520,32 @@ python3 "$FPAUDIT_REPO/tools/table_line_forms.py" --checkout . --frame ~/params/
 | full output | [results/transcripts/container-on-arm64/20261127T111214Z-phase11-table-line-forms.txt](results/transcripts/container-on-arm64/20261127T111214Z-phase11-table-line-forms.txt) |
 | kept files | [results/kept/container-on-arm64/20261127T111214Z-phase11-table-line-forms](results/kept/container-on-arm64/20261127T111214Z-phase11-table-line-forms) |
 
+
+### Phase 10 · The full-size stored proof, to each, with the memory it took — DIFFERS FROM THE DOCS
+
+```sh
+E=examples/full-size
+echo "this machine: $(nproc) cores, $(free -m | sed -n 2p | tr -s ' ' | cut -d' ' -f2) MB of memory"
+for V in bin/cp_verify ~/second/fp-host; do
+python3 - "$V" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q <<'PY'
+import resource, subprocess, sys
+done = subprocess.run(sys.argv[1:], capture_output=True, text=True, check=False)
+peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024
+lines = done.stdout.splitlines()
+name = sys.argv[1].rsplit("/", 1)[-1]
+print(f"{name}: exit code {done.returncode}, peak memory {peak} MB, last line: {lines[-1] if lines else ''}")
+PY
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-27T11:33:54+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `fp-host: exit code -9, peak memory 7510 MB, last line: ` |
+| wall time | 111.0 s |
+| expected | exit code 0; last line matching `^fp-host: exit code 0, peak memory \d+ MB, last line: YES$`; line 2 from the end matching `^cp_verify: exit code 0, peak memory \d+ MB, last line: YES$` |
+| commitment ID passed | `7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe` |
+| full output | [results/transcripts/container-on-arm64/20261127T113354Z-phase10-full-size.txt](results/transcripts/container-on-arm64/20261127T113354Z-phase10-full-size.txt) |
+

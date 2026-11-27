@@ -1,0 +1,3 @@
+this machine: 8 cores, 7837 MB of memory
+cp_verify: exit code 0, peak memory 3376 MB, last line: YES
+fp-host: exit code -9, peak memory 7510 MB, last line: 
