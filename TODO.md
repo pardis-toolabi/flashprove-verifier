@@ -19,9 +19,11 @@ log every command, and if something false is ever accepted, stop and report it p
 - [ ] **The port at full size.** It was killed at 7.5 GB here. On a machine with more memory:
       the full-size stored proof, and the 363 altered digests of Phase 6, where a copy that
       walks two openings of a tree together is most likely to part from `cp_verify`.
-- [ ] **The other no-overflow conditions.** Nine names of `cp_verify.cpp` 1484 to 1523 are not
-      in the port's source; only `ledger-eps` was shown by a run. The others need files that
-      change the model's shape, and so a layout that fits.
+- [~] **The other no-overflow conditions.** Nine names of `cp_verify.cpp` 1484 to 1523 are not
+      in the port's source; only `ledger-eps` was shown by a run. `tools/no_wrap_guards.py`:
+      six of the nine are built from constants and hold for every file, so their absence
+      changes nothing. Left: `ledger` (fails from a model width of 32,768; needs a parameter
+      file of that width with heads, layout and `KL.bin` that fit) and `guard-radix-clamp`.
 - [ ] **The Bend copy** (`AbdelStark/flashprove-bend-verifier`). Not run. It has a fuzz test of
       its own against `cp_verify` and takes only the four published configurations.
 - [x] **`tools.lean_verify.script` once more, alone, in this container.** A run by hand under

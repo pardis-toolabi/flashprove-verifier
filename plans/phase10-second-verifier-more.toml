@@ -53,3 +53,15 @@ commitment_id = "examples/full-size/ID.txt"
 expect.exit_code = 0
 expect.last_line = '^fp-host: exit code 0, peak memory \d+ MB, last line: YES$'
 expect.lines = [{ from_end = 2, match = '^cp_verify: exit code 0, peak memory \d+ MB, last line: YES$' }]
+
+# Nine of cp_verify's no-overflow guards are not in the port's source; one was shown by a run.
+# Which of the others can a parameter file make fail at all? The guards are cp_verify's own
+# inequalities; some are built from the verifier's constants alone (the bound on a committed
+# cell is fixed by LBZ: "No parameter changes that"). This step reads those constants from the
+# checkout and evaluates each guard. It asks neither verifier anything.
+[[step]]
+id = "no-wrap-guards"
+title = "Which of the nine guards missing from the port can a file make fail"
+command = 'python3 -B "$FPAUDIT_REPO/tools/no_wrap_guards.py" .'
+expect.exit_code = 0
+expect.last_line = '^9 guards absent from the port: 6 of them hold for every file, 3 depend on the file$'

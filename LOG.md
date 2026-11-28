@@ -8497,3 +8497,19 @@ python3 -B tests/new/second/links_check.py docs/format "$W" tiny-links --cheats 
 | wall time | 0.4 s |
 | full output | [results/transcripts/container-on-arm64/20261128T220129Z-phase8-links-second-sending-against-the-stored-file.txt](results/transcripts/container-on-arm64/20261128T220129Z-phase8-links-second-sending-against-the-stored-file.txt) |
 
+
+### Phase 10 · Which of the nine guards missing from the port can a file make fail — as expected
+
+```sh
+python3 -B "$FPAUDIT_REPO/tools/no_wrap_guards.py" .
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:05:00+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `9 guards absent from the port: 6 of them hold for every file, 3 depend on the file` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64/20261128T220500Z-phase10-no-wrap-guards.txt](results/transcripts/container-on-arm64/20261128T220500Z-phase10-no-wrap-guards.txt) |
+

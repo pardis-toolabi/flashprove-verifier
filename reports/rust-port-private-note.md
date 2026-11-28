@@ -71,6 +71,13 @@ anywhere under `rust-verifier/fp-core/src/`: `ledger-eps`, `ledger`, `linear`, `
 (`cp_verify.cpp`, lines 1484 to 1523). The block for the output head (`no-wrap-H-..`) is in
 `stage_context.rs`. I may have missed another spelling. Only `ledger-eps` is shown by a run.
 
+Six of those nine are built from constants of the verifier alone (`linear`, `clamp-keys`,
+`U-xr`, `W-xr`, `guard-radix-FS`, `guard-flag-gate-clamp`): no parameter file can make them
+fail, so their absence changes nothing. Two besides `ledger-eps` depend on the file and could
+matter: `ledger` (`limbs * d * Ty^2 < 2^53`, which fails from a model width of 32,768 with four
+limbs, while the shape checks admit up to 2^20) and `guard-radix-clamp` (MoE layers with the
+clamp only). I have not made files that reach them.
+
 **What I do not know.** Whether a false claim can be proved once eps is that large. The
 condition is there because the reference's argument needs it. I have not tried to use its
 absence and do not mean to.

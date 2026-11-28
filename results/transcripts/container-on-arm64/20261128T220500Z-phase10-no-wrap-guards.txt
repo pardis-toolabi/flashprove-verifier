@@ -1,0 +1,14 @@
+constants read from the checkout: LBZ = 17, so Ty = 2^18; CLAMP = 2047, so BC = 2048; WEIGHT_WIDTH_BITS = 13; P2 = 2^60
+guard	depends on the file	holds	margin in bits
+ledger-eps	yes: the file's eps (lines eps1_hi, eps2_hi, epsF_hi), with five stream limbs	depends	-
+ledger	yes: the file's model width d and number of stream limbs	depends	-
+linear	no: constants only	yes, for every file	18.0
+clamp-keys	no: constants only	yes, for every file	9.0
+U-xr	no: constants only	yes, for every file	17.0
+W-xr	no: constants only	yes, for every file	18.0
+guard-radix-FS	no: constants only	yes, for every file	8.0
+guard-radix-clamp	yes: the file's model width d (in acc = d BC BWw) and the scale exponents of KL.bin; only in MoE layers with the clamp of line rcl	depends	-
+guard-flag-gate-clamp	no: constants only	yes, for every file	7.0
+ledger with 4 stream limbs: fails from d = 32768; the shape rules admit d up to 1048576
+ledger with 5 stream limbs: fails from d = 26215; the shape rules admit d up to 1048576
+9 guards absent from the port: 6 of them hold for every file, 3 depend on the file

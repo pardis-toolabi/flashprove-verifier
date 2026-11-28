@@ -210,8 +210,32 @@ under another config.
 occur in it. `ledger-eps`, `ledger`, `linear`, `clamp-keys`, `U-xr`, `W-xr`, `guard-radix-FS`,
 `guard-radix-clamp` and `guard-flag-gate-clamp` are in `cp_verify.cpp` between lines 1484 and
 1523 and nowhere under `rust-verifier/fp-core/src/`. The matching block for the output head
-(`no-wrap-H-..`) is there. Only `ledger-eps` was shown by a run; the others would need files
-that change the model's shape.
+(`no-wrap-H-..`) is there. Only `ledger-eps` was shown by a run.
+
+**Which of the others can matter (28 November).** A guard can only let a file through if some
+file can make it fail. `tools/no_wrap_guards.py` reads the verifier's constants from the
+checkout and evaluates each guard as `cp_verify` writes it (plan step `no-wrap-guards`). The
+bound on a committed cell is fixed, `Ty = 2^18` from `LBZ` ("No parameter changes that",
+`cp_verify.cpp:1528`), and so are the clamp and weight bounds.
+
+| guard | built from | for every file |
+|---|---|---|
+| `linear` | constants only | holds, 18 bits to spare |
+| `clamp-keys` | constants only | holds, 9 bits |
+| `U-xr` | constants only | holds, 17 bits |
+| `W-xr` | constants only | holds, 18 bits |
+| `guard-radix-FS` | constants only | holds, 8 bits |
+| `guard-flag-gate-clamp` | constants only | holds, 7 bits |
+| `ledger-eps` | the file's eps, with five stream limbs | **fails for eps from 2^48: shown above** |
+| `ledger` | the file's model width d and number of stream limbs | **fails from d = 32,768 (four limbs) or 26,215 (five); the shape rules admit d up to 2^20** |
+| `guard-radix-clamp` | the file's d and the scale exponents in `KL.bin`; MoE layers with the clamp of line `rcl` only | depends on the file |
+
+So six of the nine missing guards could not let anything through in any case: their absence
+in the port changes nothing. Three can. One of them was shown by a run. `ledger` is not shown:
+a file with a model width that large passes the shape checks only with heads, layout and
+`KL.bin` that fit it, and none was made. That `cp_verify` refuses such a width is read in its
+source; that the port would plan it is inferred from the missing name. `guard-radix-clamp` is
+not shown either.
 
 **What it means, and what it does not.**
 
