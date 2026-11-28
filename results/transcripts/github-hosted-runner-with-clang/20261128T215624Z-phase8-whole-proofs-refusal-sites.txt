@@ -1,0 +1,13 @@
+970 refusal sites in the sources
+4 calls to read
+blocks/chain/rounds.h:867:5	chain-check	earlier: refused	r_.ok() ? why : unnamed()
+blocks/chain/rounds.h:946:8	plan-check	earlier: refused	
+blocks/frame/check.h:173:30	proof-check	earlier: refused	first_ch, "first chain: the links"
+blocks/frame/check.h:197:81	proof-check	earlier: refused	shared_ch, "shared chain"
+blocks/frame/check.h:209:58	proof-check	earlier: refused	second_ch, "second chain: a proximity test"
+blocks/iop/base_case.h:225:60	plan-check	earlier: refused	BASE: the masked message in the proof does not satisfy the linear claim
+blocks/iop/foldeq.h:345:103	returns-false	earlier: refused	if (!read_opening(file, tree, at, o) || !check_opening(root, tree, at, o, &session.record(
+blocks/iop/foldeq.h:778:17	plan-check	earlier: refused	the opened columns of the table do not lead to its root
+blocks/iop/lin.h:533:109	returns-false	earlier: refused	if (!foldeq_verify(V, table, S.fold, test, out.psi.data() + S.k_lo, out.group_u, out.u, wi
+blocks/iop/lin.h:649:80	returns-false	earlier: refused	if (!iopp_verify(V, first.own, S.test_own, S.choice, std::move(first.mask))) return false;
+10 places refuse something in the later table; 0 of them never fired in the earlier one

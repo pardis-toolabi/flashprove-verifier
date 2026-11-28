@@ -377,6 +377,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### github-hosted-runner-with-clang, from 2026-11-28T21:54:36+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64 |
+| CPU | AMD EPYC 9V74 80-Core Processor, 2 cores |
+| memory | 7.7 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -7759,6 +7772,691 @@ python3 -B tests/new/second/toy_check.py docs/format "$W" tiny --cheats "$W" "$F
 | last line | `tiny: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
 | wall time | 0.3 s |
 | full output | [results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product-against-the-stored-file.txt](results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product-against-the-stored-file.txt) |
+
+
+### Phase 0 · The CPU has the SHA extensions — as expected
+
+```sh
+grep -m1 -o -w sha_ni /proc/cpuinfo
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:52:33+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `sha_ni` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215233Z-phase0-sha-extensions.txt](results/transcripts/github-hosted-runner/20261128T215233Z-phase0-sha-extensions.txt) |
+ (run in `..`)
+
+### Phase 0 · Versions of the installed packages — as expected
+
+```sh
+dpkg-query --show g++ make python3 unzip git curl ca-certificates
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:52:33+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `unzip	6.0-28ubuntu4.1` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215233Z-phase0-packages.txt](results/transcripts/github-hosted-runner/20261128T215233Z-phase0-packages.txt) |
+ (run in `..`)
+
+### Phase 0 · g++ is version 13 or later — as expected
+
+```sh
+g++ --version
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:52:33+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215233Z-phase0-compiler.txt](results/transcripts/github-hosted-runner/20261128T215233Z-phase0-compiler.txt) |
+ (run in `..`)
+
+### Phase 0 · Clone FlashProve and check out the pinned commit — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git && cd FlashProve
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+cat VERSION
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:52:33+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `0.16.0` |
+| wall time | 8.9 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215233Z-phase0-clone.txt](results/transcripts/github-hosted-runner/20261128T215233Z-phase0-clone.txt) |
+ (run in `..`)
+
+### Phase 0 · The checkout is at the pinned commit, with no local changes — as expected
+
+```sh
+git rev-parse HEAD && git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:52:42+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215242Z-phase0-commit.txt](results/transcripts/github-hosted-runner/20261128T215242Z-phase0-commit.txt) |
+
+
+### Phase 0 · The CPU has the SHA extensions — as expected
+
+```sh
+grep -m1 -o -w sha_ni /proc/cpuinfo
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:54:36+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `sha_ni` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-sha-extensions.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-sha-extensions.txt) |
+ (run in `..`)
+
+### Phase 0 · Versions of the installed packages — as expected
+
+```sh
+dpkg-query --show g++ make python3 unzip git curl ca-certificates
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:54:36+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `unzip	6.0-28ubuntu4.1` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-packages.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-packages.txt) |
+ (run in `..`)
+
+### Phase 0 · g++ is version 13 or later — as expected
+
+```sh
+g++ --version
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:54:36+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-compiler.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-compiler.txt) |
+ (run in `..`)
+
+### Phase 0 · Clone FlashProve and check out the pinned commit — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git && cd FlashProve
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+cat VERSION
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:54:36+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0.16.0` |
+| wall time | 8.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-clone.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215436Z-phase0-clone.txt) |
+ (run in `..`)
+
+### Phase 0 · The checkout is at the pinned commit, with no local changes — as expected
+
+```sh
+git rev-parse HEAD && git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:54:45+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215445Z-phase0-commit.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215445Z-phase0-commit.txt) |
+
+
+### Phase 8 · Build the cheating prover with clang's coverage — as expected
+
+```sh
+mkdir -p ~/coverage-cheating
+clang++ --version | head -1
+clang++ -std=c++17 -O2 -Wall -Wextra -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \
+  -o ~/coverage-cheating/toy "$FPAUDIT_REPO/cheating-prover/toy.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:54:45+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 19.5 s |
+| printed | `Ubuntu clang version 18.1.3 (1ubuntu1)` |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215445Z-phase8-lies-coverage-build.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215445Z-phase8-lies-coverage-build.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215445Z-phase8-lies-coverage-build` |
+
+
+### Phase 8 · The honest control and each lie, one recorded call each — as expected
+
+```sh
+for mode in honest seam-false-row links-seam last-round; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/toy "$mode" || exit $?
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:04+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `  last-round          39664 bytes  REJECT: BASE: the encoding of the masked message differs from the opened symbols at a listed position` |
+| wall time | 0.5 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215504Z-phase8-lies-recorded.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215504Z-phase8-lies-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215504Z-phase8-lies-recorded` |
+
+
+### Phase 8 · Work out which refusal place fired in which call — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/toy \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-lies-recorded
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:05+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215505Z-phase8-lies-refusal-sites.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215505Z-phase8-lies-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215505Z-phase8-lies-refusal-sites` |
+
+
+### Phase 8 · The places that refuse a lie, set against Phase 4's table — as expected
+
+```sh
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:05+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `7 places refuse something in the later table; 2 of them never fired in the earlier one` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215505Z-phase8-lies-against-phase-4.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215505Z-phase8-lies-against-phase-4.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215505Z-phase8-lies-against-phase-4` |
+
+
+### Phase 8 · Build the two later lying programs with clang's coverage — as expected
+
+```sh
+mkdir -p ~/coverage-cheating
+flags="-std=c++17 -O2 -Wall -Wextra -Wno-unused-function -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks"
+clang++ $flags -o ~/coverage-cheating/key_and_leaf "$FPAUDIT_REPO/cheating-prover/key_and_leaf.cpp" || exit 1
+clang++ $flags -o ~/coverage-cheating/whole_proof "$FPAUDIT_REPO/cheating-prover/whole_proof.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:05+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 63.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215505Z-phase8-more-lies-coverage-build.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215505Z-phase8-more-lies-coverage-build.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215505Z-phase8-more-lies-coverage-build` |
+
+
+### Phase 8 · The honest prover aborts rather than assert a false statement — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" can-the-honest-prover-lie
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:28+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `  (its sumcheck is sum-binding: blocks/iop/psc.h. So a cheating prover must deviate.)` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215528Z-phase8-honest-prover-cannot-lie.txt](results/transcripts/github-hosted-runner/20261128T215528Z-phase8-honest-prover-cannot-lie.txt) |
+
+
+### Phase 8 · Each toy forgery, given to the C++ verifier — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/toy" all
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:28+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `cheating prover: 3 lies tried, 3 refused, 0 accepted; honest control accepted` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215528Z-phase8-toy-cheats.txt](results/transcripts/github-hosted-runner/20261128T215528Z-phase8-toy-cheats.txt) |
+
+
+### Phase 8 · The same forgeries, given to FlashProve's second verifiers in Python — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/toy" write "$W" || exit $?
+python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv" &&
+python3 -B tests/new/second/links_check.py docs/format "$W" links --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:28+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `links: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 1.3 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215528Z-phase8-second-verifier.txt](results/transcripts/github-hosted-runner/20261128T215528Z-phase8-second-verifier.txt) |
+
+
+### Phase 8 · The lookup accepts a lawful count at a repeated table row — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/lawful_count"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:30+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `lookup with a repeated table row: 3 lawful ways of counting tried, 3 accepted; the proofs all differ` |
+| wall time | 0.3 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215530Z-phase8-lawful-count.txt](results/transcripts/github-hosted-runner/20261128T215530Z-phase8-lawful-count.txt) |
+
+
+### Phase 8 · A commitment to a word far from the code is refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/far_from_code"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:30+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `far from the code: 2 commitments tried, 2 refused, 0 accepted; honest control accepted` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215530Z-phase8-far-from-the-code.txt](results/transcripts/github-hosted-runner/20261128T215530Z-phase8-far-from-the-code.txt) |
+
+
+### Phase 8 · The second verifier refuses the far-from-the-code commitments too — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/far_from_code" write "$W" || exit $?
+python3 -B tests/new/second/toy_check.py docs/format "$W" product --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:30+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `product: 2 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 0.5 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215530Z-phase8-far-from-the-code-second-verifier.txt](results/transcripts/github-hosted-runner/20261128T215530Z-phase8-far-from-the-code-second-verifier.txt) |
+
+
+### Phase 8 · A key file and a leaf file from a lying committer are refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:31+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `key and leaf files: 9 lies tried, 9 refused, 0 accepted; honest controls accepted` |
+| wall time | 7.2 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215531Z-phase8-key-and-leaf-lies.txt](results/transcripts/github-hosted-runner/20261128T215531Z-phase8-key-and-leaf-lies.txt) |
+
+
+### Phase 8 · Our key and leaf files, byte for byte against the stored ones — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare key.file honest/key-and-entry/key.file
+compare entry.file honest/key-and-entry/entry.file
+compare entry.cheat-leaf-one-cell.file false/key-and-entry/entry.cheat-LINK_ONE_CELL.file
+compare key.cheat-key-fold-other-tail.file false/key-and-entry/key.cheat-FOLDEQ_OTHER_ROW.file
+compare key.cheat-key-other-sum.file false/key-and-entry/key.cheat-MEMBER_OTHER_SUM.file
+compare entry.cheat-leaf-bent-swap.file false/key-and-entry/entry.cheat-BENT_SWAP.file
+compare key.cheat-key-root-of-another-table.file false/key-and-entry/key.cheat-KEY_ROOT_OF_ANOTHER_TABLE.file
+compare key.cheat-key-lookup-wrong-table-root.file false/key-and-entry/key.cheat-LKP_WRONG_ROOT.file
+compare key.cheat-key-cell-outside.file false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:38+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `key.cheat-key-cell-outside.file: other bytes than the stored false/key-and-entry/key.cheat-WF_KEY_OUTSIDE.file` |
+| wall time | 6.6 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215538Z-phase8-key-and-leaf-against-the-stored-files.txt](results/transcripts/github-hosted-runner/20261128T215538Z-phase8-key-and-leaf-against-the-stored-files.txt) |
+
+
+### Phase 8 · The Python verifiers refuse the lying key file and leaf file too — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/honest" "$W/false"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_files.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_files.bin" "$W/honest" | tail -1
+"$FPAUDIT_REPO/bin-cheating-prover/key_and_leaf" write "$W/false" > /dev/null || exit $?
+for leaf in leaf-one-cell leaf-bent-swap; do
+  python3 -B "$FPAUDIT_REPO/tools/first_table_item.py" . "$W/honest/entry.statement" "$W/false/entry.cheat-$leaf.first-table" || exit 1
+done
+python3 -B tests/new/second/files_check.py docs/format "$W/honest" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-files.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:55:44+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `9 false files, ALL REFUSED AS EXPECTED` |
+| wall time | 48.7 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215544Z-phase8-key-and-leaf-second-verifier.txt](results/transcripts/github-hosted-runner/20261128T215544Z-phase8-key-and-leaf-second-verifier.txt) |
+
+
+### Phase 8 · The honest key and leaf file and each of the nine lies, one recorded call each — as expected
+
+```sh
+for name in honest-key honest-leaf key-cell-outside key-fold-other-tail key-other-combination key-other-sum \
+            key-lookup-wrong-table-root key-lookup-wrong-key-root key-root-of-another-table leaf-one-cell leaf-bent-swap; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/key_and_leaf "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:08+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `leaf-bent-swap: the checker's verdict: REJECT` |
+| wall time | 8.5 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215608Z-phase8-key-and-leaf-recorded.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215608Z-phase8-key-and-leaf-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215608Z-phase8-key-and-leaf-recorded` |
+
+
+### Phase 8 · Which refusal place fired for which key or leaf file — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/key_and_leaf \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-key-and-leaf-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/key-and-leaf/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:17+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `19 places refuse something in the later table; 0 of them never fired in the earlier one` |
+| wall time | 0.9 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215617Z-phase8-key-and-leaf-refusal-sites.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215617Z-phase8-key-and-leaf-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215617Z-phase8-key-and-leaf-refusal-sites` |
+
+
+### Phase 8 · The honest batch and each of the three whole-proof lies, one recorded call each — as expected
+
+```sh
+for name in honest proof-false-target proof-target-fitted proof-on-another-matrix; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/whole_proof "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:18+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `proof-on-another-matrix: the checker's verdict on request 0: REJECT` |
+| wall time | 6.8 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215618Z-phase8-whole-proofs-recorded.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215618Z-phase8-whole-proofs-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215618Z-phase8-whole-proofs-recorded` |
+
+
+### Phase 8 · Which refusal place fired for which batch — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/whole_proof \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/whole-proof/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-whole-proofs-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/whole-proof/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:24+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `10 places refuse something in the later table; 0 of them never fired in the earlier one` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215624Z-phase8-whole-proofs-refusal-sites.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215624Z-phase8-whole-proofs-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215624Z-phase8-whole-proofs-refusal-sites` |
+
+
+### Phase 8 · Build the far-from-the-code program with clang's coverage — as expected
+
+```sh
+mkdir -p ~/coverage-cheating
+clang++ -std=c++17 -O2 -Wall -Wextra -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \
+  -o ~/coverage-cheating/far_from_code "$FPAUDIT_REPO/cheating-prover/far_from_code.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:25+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 16.9 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215625Z-phase8-far-from-the-code-coverage-build.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215625Z-phase8-far-from-the-code-coverage-build.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215625Z-phase8-far-from-the-code-coverage-build` |
+
+
+### Phase 8 · Whole proofs from a lying prover are refused, and their honest neighbours accepted — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/whole_proof"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:33+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `whole proofs: 5 false proofs tried, 5 refused, 0 accepted; honest controls accepted` |
+| wall time | 6.5 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215633Z-phase8-whole-proof-lies.txt](results/transcripts/github-hosted-runner/20261128T215633Z-phase8-whole-proof-lies.txt) |
+
+
+### Phase 8 · Our proofs, byte for byte against FlashProve's tool and the stored files — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/ours" "$W/theirs" "$W/theirs/on-the-first-table" "$W/theirs/on-the-copy"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_proof.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_proof.bin" "$W/theirs" > "$W/theirs.log" 2>&1
+[ -s "$W/theirs/on-the-copy/2.proof" ] || { echo "FlashProve's tool wrote no proofs"; tail -3 "$W/theirs.log"; exit 1; }
+"$FPAUDIT_REPO/bin-cheating-prover/whole_proof" write "$W/ours" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/ours/$1" "$2"; then echo "$1: the same bytes as $3"; else echo "$1: other bytes than $3"; fi; }
+for n in 0 1 2; do compare $n.proof "$W/theirs/on-the-copy/$n.proof" "the tool's on-the-copy/$n.proof"; done
+compare 0.cheat-proof-false-target.proof $stored/false/proofs/0.cheat-SEAM_FALSE_ROW.proof "the stored false/proofs/0.cheat-SEAM_FALSE_ROW.proof"
+compare 1.honest-neighbour-of-proof-false-target.proof $stored/honest/proofs/1.honest-neighbour-of-SEAM_FALSE_ROW.proof "the stored honest/proofs/1.honest-neighbour-of-SEAM_FALSE_ROW.proof"
+compare 0.cheat-proof-target-fitted.proof $stored/false/proofs/0.cheat-SEAM_V_FITTED.proof "the stored false/proofs/0.cheat-SEAM_V_FITTED.proof"
+compare 1.honest-neighbour-of-proof-target-fitted.proof $stored/honest/proofs/1.honest-neighbour-of-SEAM_V_FITTED.proof "the stored honest/proofs/1.honest-neighbour-of-SEAM_V_FITTED.proof"
+compare 0.cheat-proof-on-another-matrix.proof $stored/false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof "the stored false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:39+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `0.cheat-proof-on-another-matrix.proof: other bytes than the stored false/proofs/0.cheat-SEAM_OTHER_MATRIX.proof` |
+| wall time | 47.8 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215639Z-phase8-whole-proofs-against-the-stored-files.txt](results/transcripts/github-hosted-runner/20261128T215639Z-phase8-whole-proofs-against-the-stored-files.txt) |
+
+
+### Phase 8 · The honest proof and each commitment far from the code, one recorded call each — as expected
+
+```sh
+for name in honest far-row-a far-rows-a-b-c; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/far_from_code "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:42+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `far-rows-a-b-c: the verifier's verdict: REJECT: BASE: the masked message in the proof does not satisfy the linear claim` |
+| wall time | 0.3 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215642Z-phase8-far-from-the-code-recorded.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215642Z-phase8-far-from-the-code-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215642Z-phase8-far-from-the-code-recorded` |
+
+
+### Phase 8 · Which refusal place fired for which commitment — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/far_from_code \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/far-from-the-code/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-far-from-the-code-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/far-from-the-code/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:56:42+00:00 |
+| machine | github-hosted-runner-with-clang |
+| exit code | 0 |
+| last line | `5 places refuse something in the later table; 1 of them never fired in the earlier one` |
+| wall time | 0.3 s |
+| full output | [results/transcripts/github-hosted-runner-with-clang/20261128T215642Z-phase8-far-from-the-code-refusal-sites.txt](results/transcripts/github-hosted-runner-with-clang/20261128T215642Z-phase8-far-from-the-code-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T215642Z-phase8-far-from-the-code-refusal-sites` |
+
+
+### Phase 8 · The Python verifier refuses the lying whole proofs too — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/ours" "$W/theirs" "$W/theirs/on-the-first-table" "$W/theirs/on-the-copy" "$W/false" "$W/false/on-the-copy"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_proof.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_proof.bin" "$W/theirs" > "$W/theirs.log" 2>&1
+[ -s "$W/theirs/on-the-copy/2.proof" ] || { echo "FlashProve's tool wrote no proofs"; tail -3 "$W/theirs.log"; exit 1; }
+"$FPAUDIT_REPO/bin-cheating-prover/whole_proof" write "$W/ours" > /dev/null || exit $?
+for pair in "proof-false-target SEAM_FALSE_ROW" "proof-target-fitted SEAM_V_FITTED" "proof-on-another-matrix SEAM_OTHER_MATRIX"; do
+  set -- $pair
+  cp "$W/ours/0.cheat-$1.proof" "$W/false/on-the-copy/0.cheat-$2.proof" && cp "$W/ours/0.cheat-$1.txt" "$W/false/on-the-copy/0.cheat-$2.txt" || exit 1
+  if [ -f "$W/ours/1.honest-neighbour-of-$1.proof" ]; then cp "$W/ours/1.honest-neighbour-of-$1.proof" "$W/false/on-the-copy/1.honest-neighbour-of-$2.proof" || exit 1; fi
+done
+python3 -B tests/new/second/proof_check.py docs/format "$W/theirs" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-proofs.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:57:27+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `3 false proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 53.8 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215727Z-phase8-whole-proofs-second-verifier.txt](results/transcripts/github-hosted-runner/20261128T215727Z-phase8-whole-proofs-second-verifier.txt) |
+
+
+### Phase 8 · One false product of the tiny run, the sum-check going on: refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/false_product"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:58:21+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `false product: 1 lie tried, 1 refused, 0 accepted; honest control accepted` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215821Z-phase8-false-product.txt](results/transcripts/github-hosted-runner/20261128T215821Z-phase8-false-product.txt) |
+
+
+### Phase 8 · The false product, against the stored forgery and to the Python verifier — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/false_product" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare tiny.configuration honest/product/tiny.configuration
+compare tiny.parameters honest/product/tiny.parameters
+compare tiny.cheat-false-product.proof false/product/tiny.cheat-PSC_FALSE_TARGET.proof
+python3 -B tests/new/second/toy_check.py docs/format "$W" tiny --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:58:21+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `tiny: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T215821Z-phase8-false-product-against-the-stored-file.txt](results/transcripts/github-hosted-runner/20261128T215821Z-phase8-false-product-against-the-stored-file.txt) |
 
 
 ### Phase 8 · The second sending of a link's output, changed in one entry: refused — as expected

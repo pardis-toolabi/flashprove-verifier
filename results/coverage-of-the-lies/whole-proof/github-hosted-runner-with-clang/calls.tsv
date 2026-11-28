@@ -1,0 +1,5 @@
+test	call	exit code	last line	named sites that fired	bare return-false sites that fired	arguments
+whole-proofs-recorded	call.honest	0	the checker's verdict on request 0: ACCEPT		6	honest
+whole-proofs-recorded	call.proof-false-target	1	the checker's verdict on request 0: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check.h:173:30 blocks/iop/base_case.h:225:60	6	proof-false-target
+whole-proofs-recorded	call.proof-on-another-matrix	1	the checker's verdict on request 0: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check.h:197:81 blocks/iop/foldeq.h:778:17	8	proof-on-another-matrix
+whole-proofs-recorded	call.proof-target-fitted	1	the checker's verdict on request 0: REJECT	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/frame/check.h:209:58 blocks/iop/base_case.h:225:60	7	proof-target-fitted

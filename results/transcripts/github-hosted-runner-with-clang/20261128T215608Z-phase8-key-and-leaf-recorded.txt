@@ -1,0 +1,11 @@
+honest-key: the checker's verdict: ACCEPT
+honest-leaf: the checker's verdict: ACCEPT
+key-cell-outside: the checker's verdict: REJECT
+key-fold-other-tail: the checker's verdict: REJECT
+key-other-combination: the checker's verdict: REJECT
+key-other-sum: the checker's verdict: REJECT
+key-lookup-wrong-table-root: the checker's verdict: REJECT
+key-lookup-wrong-key-root: the checker's verdict: REJECT
+key-root-of-another-table: the checker's verdict: REJECT
+leaf-one-cell: the checker's verdict: REJECT
+leaf-bent-swap: the checker's verdict: REJECT
