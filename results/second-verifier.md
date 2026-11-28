@@ -237,6 +237,13 @@ a file with a model width that large passes the shape checks only with heads, la
 source; that the port would plan it is inferred from the missing name. `guard-radix-clamp` is
 not shown either.
 
+One cheap way in was tried (plan step `wider-models`). The guards run before the layout is
+parsed, so the small example's policy was made wider and nothing else changed: `d = 4 dh` for
+`dh` from 128 to 16,384. Every width past the honest one is refused by both verifiers, with the
+same words, before the guards: `NO: shape-call-R16b` up to `d = 32,768` (a lookup call's size
+no longer fits the file's call lines) and `NO: forest-trees` at `d = 65,536`. Reaching `ledger`
+needs those lines refitted to the width as well.
+
 **What it means, and what it does not.**
 
 - Nothing was accepted. No proof exists under such a file, and making one needs a prover.

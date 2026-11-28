@@ -8513,3 +8513,47 @@ python3 -B "$FPAUDIT_REPO/tools/no_wrap_guards.py" .
 | wall time | 0.1 s |
 | full output | [results/transcripts/container-on-arm64/20261128T220500Z-phase10-no-wrap-guards.txt](results/transcripts/container-on-arm64/20261128T220500Z-phase10-no-wrap-guards.txt) |
 
+
+### Phase 10 · Put the port where the plan expects it, and set earlier calls aside — as expected
+
+```sh
+mkdir -p ~/second && if [ -d ~/second/calls ]; then mv ~/second/calls ~/second/calls.before.$(date +%s); fi
+cp "$FPAUDIT_REPO/target/neighbours/fp-host" ~/second/fp-host && sha256sum ~/second/fp-host | cut -c1-64
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:07:19+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `da9fc6c95c42215a678696a6f441706d8e9419501748d43a9b6212ae70550d87` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/container-on-arm64/20261128T220719Z-phase10-second-verifier.txt](results/transcripts/container-on-arm64/20261128T220719Z-phase10-second-verifier.txt) |
+| set for the command | `FPAUDIT_VERIFIER_COPY=/home/tester/FlashProve/bin/cp_verify` |
+| set for the command | `FPAUDIT_CALLS=/home/tester/second/calls/20261128T220719Z-phase10-second-verifier` |
+| set for the command | `FPAUDIT_SECOND_VERIFIER=/home/tester/second/fp-host` |
+
+
+### Phase 10 · Planning calls on the small example made wider (d = 4 dh), to both — as expected
+
+```sh
+W=$(mktemp -d)
+for dh in 128 1024 2048 4096 8192 16384; do
+  c="$W/dh$dh"; cp -r examples/accepted-proof/config "$c" && chmod -R u+w "$c" || exit 1
+  sed -i -e "s/^d 512$/d $((4 * dh))/" -e "s/^dh 128$/dh $dh/" "$c/policy.txt"
+  first=$(bin/cp_verify -plan accounting "$c" 128 2>&1 | tail -n 1)
+  second=$(~/second/fp-host -plan accounting "$c" 128 2>&1 | tail -n 1)
+  same=$([ "$first" = "$second" ] && echo the same || echo DIFFERENT)
+  echo "d $((4 * dh)), dh $dh: cp_verify: $first | the port: $second | $same"
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:07:20+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `d 65536, dh 16384: cp_verify: NO: forest-trees \| the port: NO: forest-trees \| the same` |
+| wall time | 1.5 s |
+| full output | [results/transcripts/container-on-arm64/20261128T220720Z-phase10-wider-models.txt](results/transcripts/container-on-arm64/20261128T220720Z-phase10-wider-models.txt) |
+

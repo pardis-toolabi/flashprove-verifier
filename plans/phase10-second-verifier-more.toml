@@ -65,3 +65,25 @@ title = "Which of the nine guards missing from the port can a file make fail"
 command = 'python3 -B "$FPAUDIT_REPO/tools/no_wrap_guards.py" .'
 expect.exit_code = 0
 expect.last_line = '^9 guards absent from the port: 6 of them hold for every file, 3 depend on the file$'
+
+# Can a planning call reach `ledger` with only the policy's width changed? The guards run in
+# runStage() before the layout is parsed, so the layout and KL.bin are kept. The small example
+# has four heads and five stream limbs, so its width d = 4 dh, and `ledger` fails from d = 26,215:
+# dh = 8192 is the first power of two past it. Each width goes to both verifiers.
+[[step]]
+id = "wider-models"
+title = "Planning calls on the small example made wider (d = 4 dh), to both"
+command = """
+W=$(mktemp -d)
+for dh in 128 1024 2048 4096 8192 16384; do
+  c="$W/dh$dh"; cp -r examples/accepted-proof/config "$c" && chmod -R u+w "$c" || exit 1
+  sed -i -e "s/^d 512$/d $((4 * dh))/" -e "s/^dh 128$/dh $dh/" "$c/policy.txt"
+  first=$(bin/cp_verify -plan accounting "$c" 128 2>&1 | tail -n 1)
+  second=$(~/second/fp-host -plan accounting "$c" 128 2>&1 | tail -n 1)
+  same=$([ "$first" = "$second" ] && echo the same || echo DIFFERENT)
+  echo "d $((4 * dh)), dh $dh: cp_verify: $first | the port: $second | $same"
+done
+"""
+expect.exit_code = 0
+expect.some_line = ['^d 512, dh 128: cp_verify: PLAN ONLY: no proof was checked \| the port: PLAN ONLY: no proof was checked \| the same$']
+expect.last_line = '^d 65536, dh 16384: cp_verify: NO: .* \| the port: NO: .* \| the same$'

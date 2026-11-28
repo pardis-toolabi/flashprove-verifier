@@ -1,0 +1,6 @@
+d 512, dh 128: cp_verify: PLAN ONLY: no proof was checked | the port: PLAN ONLY: no proof was checked | the same
+d 4096, dh 1024: cp_verify: NO: shape-call-R16b | the port: NO: shape-call-R16b | the same
+d 8192, dh 2048: cp_verify: NO: shape-call-R16b | the port: NO: shape-call-R16b | the same
+d 16384, dh 4096: cp_verify: NO: shape-call-R16b | the port: NO: shape-call-R16b | the same
+d 32768, dh 8192: cp_verify: NO: shape-call-R16b | the port: NO: shape-call-R16b | the same
+d 65536, dh 16384: cp_verify: NO: forest-trees | the port: NO: forest-trees | the same
