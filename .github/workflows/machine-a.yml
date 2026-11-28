@@ -31,6 +31,10 @@ on:
         description: "Build the Rust port of cp_verify first (the phase10 plans need it)"
         type: boolean
         default: false
+      extras:
+        description: "Use Machine A plus clang plus the Python packages of machine/Dockerfile.extras (phase2-suite-extras needs it)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,6 +49,7 @@ jobs:
       SET: ${{ inputs.set }}
       # machine/container.sh reads it: any value picks the image with clang.
       WITH_CLANG: ${{ inputs.clang && '1' || '' }}
+      WITH_EXTRAS: ${{ inputs.extras && '1' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

@@ -403,6 +403,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### container-on-arm64-with-extras, from 2026-11-28T22:42:05+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 6.12.54-linuxkit, x86_64 |
+| CPU | VirtualApple @ 2.50GHz, 14 cores |
+| memory | 37.1 GiB |
+| `sha_ni` in /proc/cpuinfo | no |
+| translated | yes: x86-64 code is translated on another CPU, so this is a rehearsal machine |
+| account | tester (uid 501), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -8968,3 +8981,43 @@ python3 -B tests/new/second/links_check.py docs/format "$W" tiny-links --cheats 
 | wall time | 0.2 s |
 | full output | [results/transcripts/github-hosted-runner/20261128T220815Z-phase8-links-second-sending-against-the-stored-file.txt](results/transcripts/github-hosted-runner/20261128T220815Z-phase8-links-second-sending-against-the-stored-file.txt) |
 
+
+### Phase 2 · What this machine has beyond Machine A — as expected
+
+```sh
+echo "python3: $(command -v python3), $(python3 --version)"
+clang++ --version | head -n 1
+cat /opt/extras/versions.txt
+python3 -c 'import numpy, gguf, pytest; print("numpy", numpy.__version__, "| pytest", pytest.__version__, "| gguf imports")'
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:05+00:00 |
+| machine | container-on-arm64-with-extras |
+| exit code | 0 |
+| last line | `numpy 2.3.5 \| pytest 8.4.2 \| gguf imports` |
+| wall time | 0.7 s |
+| printed | `python3: /opt/extras/bin/python3, Python 3.12.3` |
+| printed | `Ubuntu clang version 18.1.3 (1ubuntu1)` |
+| printed | `gguf==0.19.0` |
+| printed | `numpy==2.3.5` |
+| full output | [results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-versions.txt](results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-versions.txt) |
+ (run in `..`)
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+[ -d FlashProve-suite ] || git clone https://github.com/anthropics/FlashProve.git FlashProve-suite
+cd FlashProve-suite && git checkout --quiet 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c && git status --porcelain | wc -l && git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:05+00:00 |
+| machine | container-on-arm64-with-extras |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 0.7 s |
+| full output | [results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-clone.txt](results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-clone.txt) |
+ (run in `..`)

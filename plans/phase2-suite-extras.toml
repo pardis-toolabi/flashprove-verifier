@@ -1,0 +1,53 @@
+# Phase 2, the six suite rows that Machine A cannot run.
+#
+# On the documented package list, five rows of the CPU suite end "not run" and weight_sums
+# passes only in part (results/phase2.md): they need numpy, gguf-py 0.19.0, pytest or clang++.
+# Run this plan on Machine A plus those (WITH_EXTRAS=1 machine/container.sh ..., image
+# machine/Dockerfile.extras). The suite needs Landlock, so in practice on a GitHub machine.
+#
+# The rows are chosen with the suite's own --only (a regular expression on the rows' names);
+# the suite adds the rows they need. Like the whole suite, it runs in a second checkout.
+
+phase = "2"
+title = "The six suite rows that need packages beyond the documented list"
+checkout = "FlashProve-suite"
+
+[[step]]
+id = "extras-versions"
+title = "What this machine has beyond Machine A"
+cwd = ".."
+command = """
+echo "python3: $(command -v python3), $(python3 --version)"
+clang++ --version | head -n 1
+cat /opt/extras/versions.txt
+python3 -c 'import numpy, gguf, pytest; print("numpy", numpy.__version__, "| pytest", pytest.__version__, "| gguf imports")'
+"""
+expect.exit_code = 0
+expect.last_line = '^numpy 2\.3\.5 \| pytest 8\.4\.2 \| gguf imports$'
+capture = ["python3:", "Ubuntu clang version", "gguf==", "numpy=="]
+
+[[step]]
+id = "extras-clone"
+title = "A second checkout at the pinned commit, for the suite alone"
+cwd = ".."
+required = true
+command = """
+[ -d FlashProve-suite ] || git clone https://github.com/anthropics/FlashProve.git FlashProve-suite
+cd FlashProve-suite && git checkout --quiet 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c && git status --porcelain | wc -l && git rev-parse HEAD
+"""
+expect.exit_code = 0
+expect.last_line = '^9e2bdd8ff5bf9c62f18263d7dac189b0400b260c$'
+
+# The five rows that were "not run", and weight_sums, which passed only in part. Each must now
+# pass; the suite's exit code 0 says every chosen row passed in full.
+[[step]]
+id = "extras-rows"
+title = "The six rows, with the packages they need"
+command = """
+D=$(mktemp -d)
+./run_suite.py cpu "$D/work" --only '^(weight_sums|tools\\.audit\\.coins|verifier\\.hiding_coins|integrations\\.unit|integrations\\.cp_verify|verifier\\.clang_build)$'; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+"""
+expect.exit_code = 0
+stop_if_exit = [3]
