@@ -7760,3 +7760,42 @@ python3 -B tests/new/second/toy_check.py docs/format "$W" tiny --cheats "$W" "$F
 | wall time | 0.3 s |
 | full output | [results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product-against-the-stored-file.txt](results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product-against-the-stored-file.txt) |
 
+
+### Phase 8 · The second sending of a link's output, changed in one entry: refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/links_second_sending"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:01:29+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `second sending: 1 lie tried, 1 refused, 0 accepted; controls as expected` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/container-on-arm64/20261128T220129Z-phase8-links-second-sending.txt](results/transcripts/container-on-arm64/20261128T220129Z-phase8-links-second-sending.txt) |
+
+
+### Phase 8 · The second-sending lie, against the stored forgery and to the Python verifier — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/links_second_sending" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare tiny-links.configuration honest/links/tiny-links.configuration
+compare tiny-links.parameters honest/links/tiny-links.parameters
+compare tiny-links.cheat-links-second-sending.proof false/links/tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0.proof
+python3 -B tests/new/second/links_check.py docs/format "$W" tiny-links --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:01:29+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `tiny-links: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 0.4 s |
+| full output | [results/transcripts/container-on-arm64/20261128T220129Z-phase8-links-second-sending-against-the-stored-file.txt](results/transcripts/container-on-arm64/20261128T220129Z-phase8-links-second-sending-against-the-stored-file.txt) |
+

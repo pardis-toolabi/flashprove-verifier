@@ -443,14 +443,14 @@ made anew" from the repository.
 | `0.cheat-SEAM_FALSE_ROW` (a whole proof) | `proof-false-target` | **the same bytes** |
 | `0.cheat-SEAM_V_FITTED` (a whole proof) | `proof-target-fitted` | **the same bytes** |
 | `tiny.cheat-PSC_FALSE_TARGET` (product run) | `false-product` | **the same bytes** |
+| `tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0` (links run) | `links-second-sending` | **the same bytes** |
 | `key.cheat-WF_KEY_OUTSIDE` | `key-cell-outside` | the same kind and the same refusal; another cell |
 | `key.cheat-LKP_WRONG_ROOT` | `key-lookup-wrong-table-root` | the same kind and the same refusal; another wrong root |
 | `key.cheat-KEY_ROOT_OF_ANOTHER_TABLE` | `key-root-of-another-table` | the same kind and the same refusal; another second table |
 | `0.cheat-SEAM_OTHER_MATRIX` (a whole proof) | `proof-on-another-matrix` | the same kind and the same refusal; another matrix |
-| `tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0` (links run) | `links-seam` | refused at the same check; built another way |
 | `entry.cheat-BENT_SWAP` (the twelfth: a script's) | `leaf-bent-swap` | the same bytes; FlashProve's own script makes it too |
 
-So six of the eleven are made anew bit for bit, and each of the other five has a lie of the
+So seven of the eleven are made anew bit for bit, and each of the other four has a lie of the
 same kind here that anyone can build and that is refused with the same words. With the three
 whole proofs come the two honest proofs that FlashProve stores beside them, the same bytes too.
 
@@ -462,6 +462,19 @@ change that FlashProve's own test still carries in a line no call reaches
 is the stored one. It is refused at the BASE linear check by the C++ verifier and, as `D4`, by
 the Python verifier. `seam-false-row` remains as a lie of its own: the same false product, but
 with the sum-check run over the honest vectors.
+
+The seventh came the same day. The stored links file is described as "the second sending of the
+first link's output has one entry raised by one, and the later links are proved honestly from
+the changed vector". In the links run a link does not commit to its `x`: the request frame's
+code switch sends the previous link's output once more, and the next link reads `x` from that
+second sending. The code switch makes the copy through the engine's `with_entries()`, so
+`cheating-prover/links_second_sending.cpp` subclasses the CPU engine and adds one changed entry
+to that one call; no code of the code switch is copied. `segments_prove()` is copied with two
+marked lines so that the later links are proved from the changed vector, and the copy, not
+lying, makes the library's own proof byte for byte. Made once, with the first entry, the file is
+the stored one. It is refused at the BASE linear check by the C++ verifier and, as `D4`, by the
+Python verifier for the links run. So the argument that ties a re-sent message to the one sent
+before (`blocks/iop/cs.h`) is put to a lie anyone can rerun, and holds.
 
 ## What has not been reached yet, and why
 
@@ -500,7 +513,7 @@ Also open:
   can rebuild.
 - **Each lie is the first one would try.** A value raised by one, a table swapped for another.
   None is a search for a proof that passes.
-- **Two machines.** Seventeen of the eighteen lies have run in the Mac's translated container and on a
+- **Two machines.** Seventeen of the nineteen lies have run in the Mac's translated container and on a
   GitHub machine with real x86-64 hardware and the SHA extensions: the same verdicts, and the
   same bytes wherever a file is compared with a stored one. The first run on the GitHub machine
   found a fault of ours, not of the library's: a comment with an apostrophe in the build script

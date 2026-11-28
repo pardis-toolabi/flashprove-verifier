@@ -47,14 +47,12 @@ No rented machine is needed for these.
   - [x] the same bytes: leaf file `LINK_ONE_CELL`, key files `FOLDEQ_OTHER_ROW` and
         `MEMBER_OTHER_SUM`, the whole proofs `SEAM_FALSE_ROW` and `SEAM_V_FITTED` (each with
         its honest neighbour), the product proof `PSC_FALSE_TARGET`
-        (`cheating-prover/false_product.cpp`), and the leaf file `BENT_SWAP`, which is a
+        (`cheating-prover/false_product.cpp`), the links proof `SEGMENTS_OTHER_CHAIN`
+        (`cheating-prover/links_second_sending.cpp`), and the leaf file `BENT_SWAP`, which is a
         script's and which FlashProve's own script makes too.
   - [~] the same kind, refused with the same words, other bytes: key files `WF_KEY_OUTSIDE`
         (another cell), `LKP_WRONG_ROOT` (another wrong root), `KEY_ROOT_OF_ANOTHER_TABLE`
         (another second table); the whole proof `SEAM_OTHER_MATRIX` (another matrix).
-  - [~] links `SEGMENTS_OTHER_CHAIN`: our `links-seam` is refused at the same check; it is
-        built differently. The stored file lies in the frame's second sending of a link's
-        output, a place inside the library's request frame. Not tried.
 - [ ] **One lie for each check the suite says nothing tests** (`SUITE.md:183` to `188`):
   - [x] the last-round check that the re-encoded word matches the opened symbols
         (`blocks/iop/base_case.h:243`). Phase 4 found this one reached by nothing. The `last-round`

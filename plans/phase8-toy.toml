@@ -277,3 +277,38 @@ expect.some_line = [
 ]
 expect.last_line = '^tiny: 1 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
 stop_if_exit = [9]
+
+# A lie in the second sending of a link's output (cheating-prover/links_second_sending.cpp): the
+# lie that the stored tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0.proof is described as, at the size
+# and with the numbers of FlashProve's tool. The program checks that its copy of segments_prove,
+# not lying, makes the library's own proof.
+[[step]]
+id = "links-second-sending"
+title = "The second sending of a link's output, changed in one entry: refused"
+command = '"$FPAUDIT_REPO/bin-cheating-prover/links_second_sending"'
+expect.exit_code = 0
+expect.last_line = '^second sending: 1 lie tried, 1 refused, 0 accepted; controls as expected$'
+expect.some_line = ['^  the copy of segments_prove, not lying, makes the library.s proof, byte for byte$']
+stop_if_exit = [9]
+
+[[step]]
+id = "links-second-sending-against-the-stored-file"
+title = "The second-sending lie, against the stored forgery and to the Python verifier"
+command = """
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/links_second_sending" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare tiny-links.configuration honest/links/tiny-links.configuration
+compare tiny-links.parameters honest/links/tiny-links.parameters
+compare tiny-links.cheat-links-second-sending.proof false/links/tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0.proof
+python3 -B tests/new/second/links_check.py docs/format "$W" tiny-links --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+"""
+expect.exit_code = 0
+expect.some_line = [
+  '^tiny-links\.configuration: the same bytes as the stored honest/links/tiny-links\.configuration$',
+  '^tiny-links\.parameters: the same bytes as the stored honest/links/tiny-links\.parameters$',
+  '^tiny-links\.cheat-links-second-sending\.proof: the same bytes as the stored false/links/tiny-links\.cheat-SEGMENTS_OTHER_CHAIN-0\.proof$',
+]
+expect.last_line = '^tiny-links: 1 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
+stop_if_exit = [9]
