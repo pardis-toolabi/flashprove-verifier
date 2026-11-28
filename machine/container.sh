@@ -26,11 +26,19 @@ docker build --quiet --platform linux/amd64 --build-arg "UID=$(id -u)" \
   --tag "$image" "$repo/machine" > /dev/null
 
 label=${FPAUDIT_MACHINE:-container-on-$(uname -m)}
-if [ -n "${WITH_CLANG:-}" ]; then
+if [ -n "${WITH_CLANG:-}" ] || [ -n "${WITH_EXTRAS:-}" ]; then
   docker build --quiet --platform linux/amd64 --file "$repo/machine/Dockerfile.coverage" \
     --tag "$image-with-clang" "$repo/machine" > /dev/null
   image=$image-with-clang
   label=$label-with-clang
+fi
+# WITH_EXTRAS=1: Machine A plus clang plus the Python packages of machine/Dockerfile.extras, for
+# the suite rows that need them. The log names the machine "...-with-extras".
+if [ -n "${WITH_EXTRAS:-}" ]; then
+  docker build --quiet --platform linux/amd64 --file "$repo/machine/Dockerfile.extras" \
+    --tag "flashprove-audit-machine-a-with-extras" "$repo/machine" > /dev/null
+  image=flashprove-audit-machine-a-with-extras
+  label=${label%-with-clang}-with-extras
 fi
 
 terminal=()
