@@ -18,9 +18,11 @@
 // one place. Below, that one name is pointed at a routine of ours that calls the real encode()
 // and then, for as many rows as it is told, changes the symbols.
 //
-// Usage: far_from_code [write <a new, empty folder>]
+// Usage: far_from_code [write <a new, empty folder> | only <honest, far-row-a or far-rows-a-b-c>]
 // With "write" it makes the same proofs at the size FlashProve's second verifier reads and writes
 // them as files for it (tests/new/second/toy_check.py --cheats), as toy.cpp does for its lies.
+// With "only" it makes and judges one proof, so that a coverage copy of this program can say
+// which lines ran for that proof alone (plans/phase8-coverage.toml).
 //
 // Exit code: 0 the honest control was accepted and every such commitment refused; 1 the control
 // was refused, or a file could not be written; 2 bad parameters or a wrong call; 9 A COMMITMENT
@@ -102,12 +104,30 @@ struct Commitment {
 };
 constexpr Commitment COMMITMENTS[] = {{1, "row a changed", "far-row-a"}, {3, "rows a, b, c changed", "far-rows-a-b-c"}};
 
+// Makes and judges one proof: the honest one, or one commitment by its name.
+int only(const ToyRun &run, const std::string &name) {
+  int bent_rows = name == "honest" ? 0 : -1;
+  for (const Commitment &c : COMMITMENTS)
+    if (name == c.name) bent_rows = c.bent_rows;
+  if (bent_rows < 0) {
+    std::printf("no such proof: %s\n", name.c_str());
+    return 2;
+  }
+  const std::vector<u8> proof = prove(run, bent_rows);
+  const char *why = nullptr;
+  const bool ok = toy_verify(run, proof.data(), proof.size(), &why);
+  std::printf("the verifier's verdict: %s%s%s\n", ok ? "ACCEPT" : "REJECT", ok ? "" : ": ", ok ? "" : why);
+  if (bent_rows == 0) return ok ? 0 : 1;
+  return ok ? EXIT_FORGERY_ACCEPTED : 0;
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
   const bool write = argc == 3 && std::string(argv[1]) == "write";
-  if (argc != 1 && !write) {
-    std::printf("usage: far_from_code [write <a new, empty folder>]\n");
+  const bool one = argc == 3 && std::string(argv[1]) == "only";
+  if (argc != 1 && !write && !one) {
+    std::printf("usage: far_from_code [write <a new, empty folder> | only <honest, far-row-a or far-rows-a-b-c>]\n");
     return 2;
   }
   const ToyRun run = write ? run_for_the_second_verifier() : small_run();
@@ -115,6 +135,7 @@ int main(int argc, char **argv) {
     std::printf("bad parameters: %s\n", run.plan->why_not().c_str());
     return 2;
   }
+  if (one) return only(run, argv[2]);
   // The code is Reed-Solomon: two codewords of length n with k coefficients (message and random
   // tail) differ in at least n - k + 1 symbols. A word that differs from one codeword in n / 2
   // symbols therefore differs from every other in at least n - k + 1 - n / 2.
