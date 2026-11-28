@@ -514,7 +514,7 @@ Also open:
   can rebuild.
 - **Each lie is the first one would try.** A value raised by one, a table swapped for another.
   None is a search for a proof that passes.
-- **Two machines.** Eighteen of the nineteen lies have run in the Mac's translated container and on a
+- **Two machines.** All nineteen lies have run in the Mac's translated container and on a
   GitHub machine with real x86-64 hardware and the SHA extensions: the same verdicts, and the
   same bytes wherever a file is compared with a stored one. The first run on the GitHub machine
   found a fault of ours, not of the library's: a comment with an apostrophe in the build script

@@ -1,0 +1,6 @@
+controls:
+  honest (the library)    12800 bytes  ACCEPT
+  the copy of segments_prove, not lying, makes the library's proof, byte for byte
+a lie in the second sending (1 re-sent copy changed):
+  links-second-sending    12576 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim
+second sending: 1 lie tried, 1 refused, 0 accepted; controls as expected

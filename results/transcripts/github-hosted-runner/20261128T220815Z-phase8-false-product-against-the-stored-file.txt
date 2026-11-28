@@ -1,0 +1,5 @@
+tiny.configuration: the same bytes as the stored honest/product/tiny.configuration
+tiny.parameters: the same bytes as the stored honest/product/tiny.parameters
+tiny.cheat-false-product.proof: the same bytes as the stored false/product/tiny.cheat-PSC_FALSE_TARGET.proof
+false-product	expected beforehand: refused at D4	the second verifier: D4 (BASE: the linear check fails)	the C++ verifier: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+tiny: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED

@@ -1,0 +1,5 @@
+tiny-links.configuration: the same bytes as the stored honest/links/tiny-links.configuration
+tiny-links.parameters: the same bytes as the stored honest/links/tiny-links.parameters
+tiny-links.cheat-links-second-sending.proof: the same bytes as the stored false/links/tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0.proof
+links-second-sending	expected beforehand: refused at D4	the second verifier: D4 (BASE: the linear check fails)	the C++ verifier: BASE: the masked message in the proof does not satisfy the linear claim	as expected
+tiny-links: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED

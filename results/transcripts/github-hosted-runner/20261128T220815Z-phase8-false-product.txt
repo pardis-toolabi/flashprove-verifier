@@ -1,0 +1,5 @@
+control:
+  honest          7648 bytes  ACCEPT
+a false product, and the sum-check goes on:
+  false-product   7680 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim
+false product: 1 lie tried, 1 refused, 0 accepted; honest control accepted

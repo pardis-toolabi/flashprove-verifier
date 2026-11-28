@@ -1,0 +1,8 @@
+the code: length 8192, 1041 coefficients (message 1024, random tail 17); two codewords differ in at least 7152 symbols
+a changed row differs from its codeword in 4096 symbols and from every other codeword in at least 3056
+control:
+  a codeword (honest)        0 symbols changed, 39728 bytes  ACCEPT
+commitments to a word far from the code:
+  row a changed           4096 symbols changed, 39664 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim
+  rows a, b, c changed   12288 symbols changed, 39984 bytes  REJECT: BASE: the masked message in the proof does not satisfy the linear claim
+far from the code: 2 commitments tried, 2 refused, 0 accepted; honest control accepted
