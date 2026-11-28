@@ -25,5 +25,6 @@ machine/container.sh bash -c '
   # whole_proof.cpp uses the test header of the toy instance, as handover_proof.cpp does.
   # (No apostrophe may stand in these comments: they are inside a quoted string.)
   g++ $flags -Wno-unused-function -o /audit/bin-cheating-prover/whole_proof /audit/cheating-prover/whole_proof.cpp
-  echo "built bin-cheating-prover/: toy, lawful_count, far_from_code, key_and_leaf, whole_proof"
+  g++ $flags -o /audit/bin-cheating-prover/false_product /audit/cheating-prover/false_product.cpp
+  echo "built bin-cheating-prover/: toy, lawful_count, far_from_code, key_and_leaf, whole_proof, false_product"
 '
