@@ -442,17 +442,26 @@ made anew" from the repository.
 | `entry.cheat-LINK_ONE_CELL` | `leaf-one-cell` | **the same bytes** |
 | `0.cheat-SEAM_FALSE_ROW` (a whole proof) | `proof-false-target` | **the same bytes** |
 | `0.cheat-SEAM_V_FITTED` (a whole proof) | `proof-target-fitted` | **the same bytes** |
+| `tiny.cheat-PSC_FALSE_TARGET` (product run) | `false-product` | **the same bytes** |
 | `key.cheat-WF_KEY_OUTSIDE` | `key-cell-outside` | the same kind and the same refusal; another cell |
 | `key.cheat-LKP_WRONG_ROOT` | `key-lookup-wrong-table-root` | the same kind and the same refusal; another wrong root |
 | `key.cheat-KEY_ROOT_OF_ANOTHER_TABLE` | `key-root-of-another-table` | the same kind and the same refusal; another second table |
 | `0.cheat-SEAM_OTHER_MATRIX` (a whole proof) | `proof-on-another-matrix` | the same kind and the same refusal; another matrix |
-| `tiny.cheat-PSC_FALSE_TARGET` (product run) | `seam-false-row` | refused at the same check; built another way |
 | `tiny-links.cheat-SEGMENTS_OTHER_CHAIN-0` (links run) | `links-seam` | refused at the same check; built another way |
 | `entry.cheat-BENT_SWAP` (the twelfth: a script's) | `leaf-bent-swap` | the same bytes; FlashProve's own script makes it too |
 
-So five of the eleven are made anew bit for bit, and each of the other six has a lie of the
+So six of the eleven are made anew bit for bit, and each of the other five has a lie of the
 same kind here that anyone can build and that is refused with the same words. With the three
 whole proofs come the two honest proofs that FlashProve stores beside them, the same bytes too.
+
+The sixth came on 28 November. The stored product file is described as "one product of the toy
+run is false, so the sum-check starts from a false claim". `cheating-prover/false_product.cpp`
+follows FlashProve's tool for the tiny run, raises `c[5]` by one, which is the place and the
+change that FlashProve's own test still carries in a line no call reaches
+(`blocks/toy/tests/run_test.cpp`), and lets the sum-check go on. It was made once, and the file
+is the stored one. It is refused at the BASE linear check by the C++ verifier and, as `D4`, by
+the Python verifier. `seam-false-row` remains as a lie of its own: the same false product, but
+with the sum-check run over the honest vectors.
 
 ## What has not been reached yet, and why
 
@@ -491,7 +500,7 @@ Also open:
   can rebuild.
 - **Each lie is the first one would try.** A value raised by one, a table swapped for another.
   None is a search for a proof that passes.
-- **Two machines.** All seventeen lies have run in the Mac's translated container and on a
+- **Two machines.** Seventeen of the eighteen lies have run in the Mac's translated container and on a
   GitHub machine with real x86-64 hardware and the SHA extensions: the same verdicts, and the
   same bytes wherever a file is compared with a stored one. The first run on the GitHub machine
   found a fault of ours, not of the library's: a comment with an apostrophe in the build script

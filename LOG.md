@@ -7721,3 +7721,42 @@ python3 -B tests/new/second/proof_check.py docs/format "$W/theirs" --cheats "$W/
 | wall time | 35.8 s |
 | full output | [results/transcripts/container-on-arm64/20261128T214645Z-phase8-whole-proofs-second-verifier.txt](results/transcripts/container-on-arm64/20261128T214645Z-phase8-whole-proofs-second-verifier.txt) |
 
+
+### Phase 8 · One false product of the tiny run, the sum-check going on: refused — as expected
+
+```sh
+"$FPAUDIT_REPO/bin-cheating-prover/false_product"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:51:18+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `false product: 1 lie tried, 1 refused, 0 accepted; honest control accepted` |
+| wall time | 0.2 s |
+| full output | [results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product.txt](results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product.txt) |
+
+
+### Phase 8 · The false product, against the stored forgery and to the Python verifier — as expected
+
+```sh
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/false_product" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare tiny.configuration honest/product/tiny.configuration
+compare tiny.parameters honest/product/tiny.parameters
+compare tiny.cheat-false-product.proof false/product/tiny.cheat-PSC_FALSE_TARGET.proof
+python3 -B tests/new/second/toy_check.py docs/format "$W" tiny --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:51:18+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `tiny: 1 cheating provers' proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 0.3 s |
+| full output | [results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product-against-the-stored-file.txt](results/transcripts/container-on-arm64/20261128T215118Z-phase8-false-product-against-the-stored-file.txt) |
+

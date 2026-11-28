@@ -240,3 +240,40 @@ python3 -B tests/new/second/proof_check.py docs/format "$W/theirs" --cheats "$W/
 expect.exit_code = 0
 expect.last_line = '^3 false proofs, ALL REFUSED AS EXPECTED$'
 stop_if_exit = [9]
+
+# A false product, with the sum-check going on (cheating-prover/false_product.cpp): the lie
+# that the stored tiny.cheat-PSC_FALSE_TARGET.proof is described as, made once, at the size and
+# with the numbers of FlashProve's own tool. The tiny run is planned for 10 bits and reaches no
+# security level; the false proof must be refused all the same.
+[[step]]
+id = "false-product"
+title = "One false product of the tiny run, the sum-check going on: refused"
+command = '"$FPAUDIT_REPO/bin-cheating-prover/false_product"'
+expect.exit_code = 0
+expect.last_line = '^false product: 1 lie tried, 1 refused, 0 accepted; honest control accepted$'
+stop_if_exit = [9]
+
+# The same file beside the stored one, byte for byte, and given to FlashProve's second verifier
+# in Python (tests/new/second/toy_check.py, run `tiny`), which must refuse it at the check that
+# cheating-prover/expected.tsv names.
+[[step]]
+id = "false-product-against-the-stored-file"
+title = "The false product, against the stored forgery and to the Python verifier"
+command = """
+W=$(mktemp -d)
+"$FPAUDIT_REPO/bin-cheating-prover/false_product" write "$W" > /dev/null || exit $?
+stored=examples/protocol-toy-false-files
+compare() { if cmp -s "$W/$1" "$stored/$2"; then echo "$1: the same bytes as the stored $2"; else echo "$1: other bytes than the stored $2"; fi; }
+compare tiny.configuration honest/product/tiny.configuration
+compare tiny.parameters honest/product/tiny.parameters
+compare tiny.cheat-false-product.proof false/product/tiny.cheat-PSC_FALSE_TARGET.proof
+python3 -B tests/new/second/toy_check.py docs/format "$W" tiny --cheats "$W" "$FPAUDIT_REPO/cheating-prover/expected.tsv"
+"""
+expect.exit_code = 0
+expect.some_line = [
+  '^tiny\.configuration: the same bytes as the stored honest/product/tiny\.configuration$',
+  '^tiny\.parameters: the same bytes as the stored honest/product/tiny\.parameters$',
+  '^tiny\.cheat-false-product\.proof: the same bytes as the stored false/product/tiny\.cheat-PSC_FALSE_TARGET\.proof$',
+]
+expect.last_line = '^tiny: 1 cheating provers. proofs, ALL REFUSED AS EXPECTED$'
+stop_if_exit = [9]
