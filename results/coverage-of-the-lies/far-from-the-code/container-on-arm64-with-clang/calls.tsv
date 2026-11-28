@@ -1,0 +1,4 @@
+test	call	exit code	last line	named sites that fired	bare return-false sites that fired	arguments
+far-from-the-code-recorded	call.far-row-a	1	the verifier's verdict: REJECT: BASE: the masked message in the proof does not satisfy the linear claim	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/iop/base_case.h:225:60	6	far-row-a
+far-from-the-code-recorded	call.far-rows-a-b-c	1	the verifier's verdict: REJECT: BASE: the masked message in the proof does not satisfy the linear claim	blocks/chain/rounds.h:867:5 blocks/chain/rounds.h:946:8 blocks/iop/base_case.h:225:60	6	far-rows-a-b-c
+far-from-the-code-recorded	call.honest	0	the verifier's verdict: ACCEPT		4	honest

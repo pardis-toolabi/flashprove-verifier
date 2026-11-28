@@ -112,8 +112,13 @@ is where a verifier session answers "not accepted" after one of its chains was r
 
 The table is [`coverage-of-the-lies/`](coverage-of-the-lies/), once from the Mac container and
 once from a GitHub machine; the two agree on every place. It covers the three lies of
-`toy.cpp`; the commitments far from the code print the same message as the seam lies and were
-not measured this way.
+`toy.cpp`.
+
+The two commitments far from the code were measured the same way on 28 November. They fire
+five refusal places: the linear check `base_case.h:225`, the chain's two refusal lines, the
+session's verdict `session.h:65` and the toy verifier's own line. Those are the places the
+seam lies fire, and nothing else. The table is
+[`coverage-of-the-lies/far-from-the-code/`](coverage-of-the-lies/far-from-the-code/).
 
 ### The later lies, measured the same way
 

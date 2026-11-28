@@ -140,3 +140,45 @@ python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \\
 """
 expect.exit_code = 0
 expect.last_line = '^\d+ places refuse something in the later table; \d+ of them never fired in the earlier one$'
+
+# ---- the commitments to a word far from the code ----
+#
+# The last lies not yet measured. far_from_code.cpp reaches the engine's one call of the
+# encoder by a renaming, which clang takes as g++ does.
+[[step]]
+id = "far-from-the-code-coverage-build"
+title = "Build the far-from-the-code program with clang's coverage"
+command = """
+mkdir -p ~/coverage-cheating
+clang++ -std=c++17 -O2 -Wall -Wextra -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \\
+  -o ~/coverage-cheating/far_from_code "$FPAUDIT_REPO/cheating-prover/far_from_code.cpp" || exit 1
+git status --porcelain | wc -l
+"""
+expect.exit_code = 0
+expect.last_line = '^0$'
+
+[[step]]
+id = "far-from-the-code-recorded"
+title = "The honest proof and each commitment far from the code, one recorded call each"
+command = """
+for name in honest far-row-a far-rows-a-b-c; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/far_from_code "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+"""
+expect.exit_code = 0
+expect.last_line = '^far-rows-a-b-c: the verifier.s verdict: REJECT: BASE: the masked message in the proof does not satisfy the linear claim$'
+stop_if_exit = [9]
+
+[[step]]
+id = "far-from-the-code-refusal-sites"
+title = "Which refusal place fired for which commitment"
+command = """
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/far_from_code \\
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/far-from-the-code/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-far-from-the-code-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \\
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \\
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/far-from-the-code/$FPAUDIT_MACHINE/sites.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^\d+ places refuse something in the later table; \d+ of them never fired in the earlier one$'

@@ -351,6 +351,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### container-on-arm64-with-clang, from 2026-11-28T21:42:33+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 6.12.54-linuxkit, x86_64 |
+| CPU | VirtualApple @ 2.50GHz, 14 cores |
+| memory | 37.1 GiB |
+| `sha_ni` in /proc/cpuinfo | no |
+| translated | yes: x86-64 code is translated on another CPU, so this is a rehearsal machine |
+| account | tester (uid 501), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -7607,4 +7620,65 @@ python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
 | wall time | 0.9 s |
 | full output | [results/transcripts/container-on-arm64-with-clang/20261127T160352Z-phase8-key-and-leaf-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261127T160352Z-phase8-key-and-leaf-refusal-sites.txt) |
 | set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261127T160352Z-phase8-key-and-leaf-refusal-sites` |
+
+
+### Phase 8 · Build the far-from-the-code program with clang's coverage — as expected
+
+```sh
+mkdir -p ~/coverage-cheating
+clang++ -std=c++17 -O2 -Wall -Wextra -fprofile-instr-generate -fcoverage-mapping -DBLK_FIELD=2 -DBLK_HASH=1 -I blocks \
+  -o ~/coverage-cheating/far_from_code "$FPAUDIT_REPO/cheating-prover/far_from_code.cpp" || exit 1
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:42:33+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 13.8 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261128T214233Z-phase8-far-from-the-code-coverage-build.txt](results/transcripts/container-on-arm64-with-clang/20261128T214233Z-phase8-far-from-the-code-coverage-build.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T214233Z-phase8-far-from-the-code-coverage-build` |
+
+
+### Phase 8 · The honest proof and each commitment far from the code, one recorded call each — as expected
+
+```sh
+for name in honest far-row-a far-rows-a-b-c; do
+  "$FPAUDIT_REPO/tools/record-toy-call" ~/coverage-cheating/far_from_code "$name" only | tail -n 1 | sed "s/^/$name: /"
+  [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+done
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:42:47+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `far-rows-a-b-c: the verifier's verdict: REJECT: BASE: the masked message in the proof does not satisfy the linear claim` |
+| wall time | 0.7 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261128T214247Z-phase8-far-from-the-code-recorded.txt](results/transcripts/container-on-arm64-with-clang/20261128T214247Z-phase8-far-from-the-code-recorded.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T214247Z-phase8-far-from-the-code-recorded` |
+
+
+### Phase 8 · Which refusal place fired for which commitment — as expected
+
+```sh
+"$FPAUDIT_REPO/target/linux/release/refusal-sites" --checkout . --binary ~/coverage-cheating/far_from_code \
+  --out "$FPAUDIT_REPO/results/coverage-of-the-lies/far-from-the-code/$FPAUDIT_MACHINE" ~/coverage-cheating/calls/*-phase8-far-from-the-code-recorded
+python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
+  "$FPAUDIT_REPO/results/coverage/github-hosted-runner-with-clang/sites.tsv" \
+  "$FPAUDIT_REPO/results/coverage-of-the-lies/far-from-the-code/$FPAUDIT_MACHINE/sites.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:42:48+00:00 |
+| machine | container-on-arm64-with-clang |
+| exit code | 0 |
+| last line | `5 places refuse something in the later table; 1 of them never fired in the earlier one` |
+| wall time | 0.5 s |
+| full output | [results/transcripts/container-on-arm64-with-clang/20261128T214248Z-phase8-far-from-the-code-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261128T214248Z-phase8-far-from-the-code-refusal-sites.txt) |
+| set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T214248Z-phase8-far-from-the-code-refusal-sites` |
 
