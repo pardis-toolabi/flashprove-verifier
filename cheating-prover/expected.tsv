@@ -5,3 +5,4 @@ links-seam	-	links	BASE: the masked message in the proof does not satisfy the li
 far-row-a	-	product	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	the word committed for row a has every second symbol changed: it is far from the code
 far-rows-a-b-c	-	product	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	the same for the rows a, b and c
 false-product	-	tiny	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	one product of the tiny run is false, and the sum-check goes on from the false claim
+links-second-sending	-	tiny-links	BASE: the masked message in the proof does not satisfy the linear claim	refused at D4	the second sending of link 0's output has its first entry raised by one; the later links are proved from the changed vector
