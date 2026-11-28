@@ -14,8 +14,9 @@ log every command, and if something false is ever accepted, stop and report it p
       time, nothing of Phase 10 goes public.
 - [ ] **Then the ordinary report to them**, `reports/rust-port-differences.md`: the planning
       calls, the parameter refusals that end `NOT CHECKED`, the panic, the names.
-- [ ] **Phases 10 and 11 on real hardware.** They have run only in the Mac's translated
-      container. The workflow needs one more step, `machine/build-second-verifier.sh`.
+- [x] **Phases 10 and 11 on real hardware.** On a GitHub machine (28 November), with the sweep
+      cut to 512 copies for its two cores: the same results as on the Mac. The table of
+      parameter files is the same row for row.
 - [ ] **The port at full size.** It was killed at 7.5 GB here. On a machine with more memory:
       the full-size stored proof, and the 363 altered digests of Phase 6, where a copy that
       walks two openings of a tree together is most likely to part from `cp_verify`.

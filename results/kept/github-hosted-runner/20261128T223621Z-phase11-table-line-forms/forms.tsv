@@ -1,0 +1,167 @@
+form	table line	cp_frame exit code	columns a batch	batches	cp_verify exit code	cp_verify last line	cp_verify reason	second exit code	second last line
+as released, small	table 8 23 524288 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^7 rows	table 7 23 1048576 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^7 rows	table 7 24 1048576 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^7 rows	table 7 32 1048576 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^6 rows	table 6 23 2097152 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^6 rows	table 6 25 2097152 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^6 rows	table 6 32 2097152 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^5 rows	table 5 23 4194304 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^5 rows	table 5 26 4194304 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^5 rows	table 5 32 4194304 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^4 rows	table 4 23 8388608 65535 0 11				1	NO: parameter-table-shape (policy)	parameter file: parameter-table-shape (line 32)	5	NOT CHECKED: internal-parameter-name
+2^4 rows	table 4 27 8388608 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^4 rows	table 4 32 8388608 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^3 rows	table 3 23 16777216 65535 0 11				1	NO: parameter-table-shape (policy)	parameter file: parameter-table-shape (line 32)	5	NOT CHECKED: internal-parameter-name
+2^3 rows	table 3 28 16777216 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^3 rows	table 3 32 16777216 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^2 rows	table 2 23 33554432 65535 0 11				1	NO: parameter-table-shape (policy)	parameter file: parameter-table-shape (line 32)	5	NOT CHECKED: internal-parameter-name
+2^2 rows	table 2 29 33554432 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^2 rows	table 2 32 33554432 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^1 rows	table 1 23 67108864 65535 0 11				1	NO: parameter-table-shape (policy)	parameter file: parameter-table-shape (line 32)	5	NOT CHECKED: internal-parameter-name
+2^1 rows	table 1 30 67108864 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+2^1 rows	table 1 32 67108864 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+one row	table 0 23 134217728 65535 0 11				1	NO: parameter-table-shape (policy)	parameter file: parameter-table-shape (line 32)	5	NOT CHECKED: internal-parameter-name
+one row	table 0 31 134217728 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+one row	table 0 32 134217728 65535 0 11				4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+as released, full size	table 11 32 402653184 44040191 0 18	4	64	688127	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 140 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 139 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 138 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 137 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 136 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 135 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 134 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 133 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 132 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 131 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 130 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 129 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 128 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 127 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 126 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 125 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 124 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 123 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 122 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 121 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 120 0 18	4	61	1	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 119 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 118 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 117 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 116 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 115 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 114 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 113 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 112 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 111 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 110 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 109 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 108 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 107 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 106 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 105 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 104 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 103 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 102 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 101 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 100 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 99 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 98 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 97 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 96 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 95 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 94 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 93 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 92 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 91 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 90 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 89 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 88 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 87 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 86 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 85 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 84 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 83 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 82 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 81 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 80 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 79 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 78 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 77 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 76 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 75 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 74 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 73 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 72 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 71 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 70 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 69 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 68 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 67 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 66 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 65 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 64 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 63 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 62 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 61 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 60 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 59 0 18	4	61	0	4	PLAN ONLY: no proof was checked		4	PLAN ONLY: no proof was checked
+few random entries	table 11 32 402653184 58 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 58 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 57 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 57 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 56 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 56 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 55 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 55 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 54 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 54 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 53 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 53 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 52 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 52 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 51 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 51 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 50 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 50 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 49 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 49 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 48 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 48 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 47 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 47 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 46 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 46 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 45 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 45 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 44 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 44 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 43 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 43 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 42 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 42 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 41 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 41 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 40 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 40 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 39 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 39 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 38 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 38 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 37 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 37 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 36 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 36 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 35 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 35 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 34 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 34 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 33 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 33 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 32 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 32 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 31 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 31 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 30 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 30 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 29 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 29 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 28 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 28 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 27 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 27 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 26 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 26 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 25 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 25 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 24 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 24 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 23 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 23 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 22 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 22 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 21 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 21 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 20 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 20 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 19 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 19 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 18 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 18 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 17 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 17 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 16 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 16 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 15 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 15 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 14 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 14 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 13 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 13 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 12 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 12 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 11 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 11 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 10 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 10 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 9 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 9 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 8 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 8 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 7 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 7 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 6 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 6 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 5 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 5 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 4 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 4 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 3 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 3 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 2 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 2 where 59 are needed	1	NO: parameters-not-admitted
+few random entries	table 11 32 402653184 1 0 18	7	61	0	1	NO: parameters-not-admitted	parameters-not-admitted: hiding: table: columns that a stored copy's random entries hide: 1 where 59 are needed	1	NO: parameters-not-admitted

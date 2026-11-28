@@ -118,6 +118,12 @@ file and refuses one whose rounds do not meet the target (`security-bits`). This
 only where the wider range is, around one example. The rows are in
 `results/second-verifier/container-on-arm64/parameter-files.tsv`, column "first".
 
+## On real hardware
+
+On a GitHub machine (28 November) the plan gave the same answers as on the Mac: 166 files,
+`cp_verify` plans 2 with a table of one row and 61 whose table bears no batch, and the port
+differs from `cp_verify` on the same 5.
+
 ## What this does not show
 
 - **No proof.** Nothing here was proved or verified under these files. A proof needs a key

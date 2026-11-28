@@ -276,6 +276,28 @@ the missing guard changes the reason given, not the verdict. Whether some file o
 reporting is switched off on its repository. Its authors should hear of it from the owner of
 this repository, in private, before anything here is published.
 
+## On real hardware
+
+The plan ran again on a GitHub machine (28 November): real x86-64, two cores, 7.6 GB. The sweep
+gave 512 copies instead of 2,048, because the port takes about twenty seconds of one core for
+each and a GitHub job ends after six hours. The full-size step did not ask the port: below
+16 GB it is not asked, because on 7.5 GB it was killed.
+
+| | Mac container | GitHub machine |
+|---|---|---|
+| calls to both verifiers | 4,806 | 3,270 (1,536 fewer sweep copies) |
+| the same output | 2,709 | 1,173 |
+| the same verdict, other lines | 11 | 11 |
+| differ | 2,086 | 2,086 |
+| one accepted, the other refused | **0** | **0** |
+| altered parameter files: planned by `cp_verify` / differ / one plans and the other not | 243 / 1,137 / 3 | 243 / 1,137 / 3 |
+
+Every difference is in the planning calls and the parameter files, none in the sweep, so fewer
+sweep copies change only the count of identical calls. The table of 2,870 altered parameter
+files is the same on both machines, row for row, and the three files that the port plans and
+`cp_verify` refuses are the same three. Phase 11 gave the same answers on both too
+([parameter-forms.md](parameter-forms.md)).
+
 ## What this does not show
 
 - **One copy.** The other re-implementation, in Bend 2, was not run. It has a fuzz test of its

@@ -1,0 +1,3 @@
+this machine: 2 cores, 7776 MB of memory
+cp_verify: exit code 0, peak memory 3366 MB, last line: YES
+fp-host: not asked: at full size it was killed at 7.5 GB, and this machine has 7776 MB

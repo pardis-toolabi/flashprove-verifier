@@ -1,0 +1,2 @@
+the honest proof (4145300 bytes): YES
+512 altered copies: 512 refused, 0 accepted, 0 otherwise

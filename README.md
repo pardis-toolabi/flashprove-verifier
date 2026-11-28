@@ -34,8 +34,8 @@ Everything here is pinned to FlashProve **0.16.0**, commit
 
 Phases 5 to 9 (the Lean verifier, the agreement of the two verifiers, fresh proofs from a GPU,
 a cheating prover) need rented machines and have not been run, apart from the one part of
-Phase 6 above that needs only a CPU. Phases 10 and 11 ran on a CPU, so far only in the
-translated container on a Mac. Phase 5 is written and waiting:
+Phase 6 above that needs only a CPU. Phases 10 and 11 ran on a CPU, in the translated
+container on a Mac and on a GitHub machine, with the same results. Phase 5 is written and waiting:
 [`plans/phase5.toml`](plans/phase5.toml) runs on a machine with 32 cores and 128 GB, and stops
 by itself on anything smaller.
 
