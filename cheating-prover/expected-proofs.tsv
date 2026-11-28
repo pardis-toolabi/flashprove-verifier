@@ -1,0 +1,4 @@
+name	our lie	what is false	what check_proof() must do	the second verifier's words
+SEAM_FALSE_ROW	proof-false-target	in request 0, second link, the target of one claim on the matrix is one more than the value	refused in the first chain, at the links' last test	BASE: the linear check fails [in the first chain, the links' last test]
+SEAM_V_FITTED	proof-target-fitted	the same false target, and the end value of the link's last sum-check fitted so that every claim of the link holds	the first chain passes; refused in the second chain	BASE: the linear check fails [in the second chain, the test on the own rows' group]
+SEAM_OTHER_MATRIX	proof-on-another-matrix	the whole batch is proved on the stored table of another matrix, under the honest table's root and name	the first chain passes; refused at the table's opening in the shared chain	an opening does not lead to its root

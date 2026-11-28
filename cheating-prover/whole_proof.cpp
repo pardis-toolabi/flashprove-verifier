@@ -363,9 +363,16 @@ bool make(const Configured &c, Lie lie, std::vector<Judged> &proofs) {
   return true;
 }
 
+// Writes a proof and, for a batch with a lie in it, two lines beside it: check_proof()'s words,
+// and whether the first chain alone refuses. FlashProve's second verifier for whole proofs
+// (tests/new/second/proof_check.py --cheats) reads these two lines and must agree with both.
+// check_proof() says where it stood when it refused; the first chain alone refuses exactly if
+// it stood in the first chain.
 bool write(const std::string &folder, const std::string &name, const Judged &file, bool with_words) {
+  const bool in_the_first_chain = file.at.rfind("first chain", 0) == 0;
+  const std::string beside = file.words + "\nthe first chain alone: " + (in_the_first_chain ? "refuses" : "passes") + "\n";
   return write_file(folder + "/" + name + ".proof", file.bytes.data(), file.bytes.size()) &&
-         (!with_words || write_file(folder + "/" + name + ".txt", file.words.data(), file.words.size()));
+         (!with_words || write_file(folder + "/" + name + ".txt", beside.data(), beside.size()));
 }
 
 // One run of make(): which lie, its name, and which of the batch's three proofs are false.
