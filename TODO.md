@@ -26,7 +26,12 @@ log every command, and if something false is ever accepted, stop and report it p
       `guard-radix-clamp`. Widening the small example's `dh` alone stops both verifiers, with
       the same words, at `shape-call-R16b`: the file's lookup call lines must be refitted too.
 - [ ] **The Bend copy** (`AbdelStark/flashprove-bend-verifier`). Not run. It has a fuzz test of
-      its own against `cp_verify` and takes only the four published configurations.
+      its own against `cp_verify` and takes only the four published configurations. Its native
+      program `verify-bend` takes `cp_verify`'s command line (five files, then `-id`, `-policy`,
+      `-data`, `-j`), so Phase 10's stand-in can ask it as a third verifier. Pinned on 28
+      November at `b5f7b48`; it pins FlashProve at our commit too. Building it means letting its
+      own scripts fetch and run the Bend 2.0.40 toolchain (they check the archive's SHA-256);
+      the session's permission rules stopped that. Yours to allow, in the container only.
 - [x] **`tools.lean_verify.script` once more, alone, in this container.** A run by hand under
       load had three calls not as expected. Alone, through `plans/phase2-lean-script.toml`, all
       344 calls are as expected: it was the load.
