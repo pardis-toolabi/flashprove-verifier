@@ -80,8 +80,9 @@ def import_results(repo: Path, downloaded: Path) -> int:
     Returns how many records were new.
 
     The download also holds the tables some plans write, one folder per machine
-    (``coverage/<machine>/`` and the like). Only the tables of machines that brought new
-    journal lines are taken: the others are that machine's old copies of tables from here.
+    (``coverage/<machine>/``, ``coverage-of-the-lies/key-and-leaf/<machine>/`` and the like),
+    at any depth. Only the tables of machines that brought new journal lines are taken: the
+    others are that machine's old copies of tables from here.
     """
     added = 0
     machines_with_news = []
@@ -100,13 +101,12 @@ def import_results(repo: Path, downloaded: Path) -> int:
     for folder in (TRANSCRIPT_DIR, KEPT_DIR):
         if (downloaded / folder.name).is_dir():
             shutil.copytree(downloaded / folder.name, repo / folder, dirs_exist_ok=True)
-    for tables in sorted(path for path in downloaded.iterdir() if path.is_dir()):
-        if tables.name in {folder.name for folder in logs}:
+    skipped = {folder.name for folder in logs}
+    for folder in sorted(path for path in downloaded.rglob("*") if path.is_dir()):
+        relative = folder.relative_to(downloaded)
+        if relative.parts[0] in skipped or folder.name not in machines_with_news:
             continue
-        for machine in machines_with_news:
-            if (tables / machine).is_dir():
-                target = repo / JOURNAL_DIR.parent / tables.name / machine
-                shutil.copytree(tables / machine, target, dirs_exist_ok=True)
+        shutil.copytree(folder, repo / JOURNAL_DIR.parent / relative, dirs_exist_ok=True)
     return added
 
 
