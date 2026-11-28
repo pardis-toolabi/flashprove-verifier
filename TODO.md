@@ -22,9 +22,10 @@ log every command, and if something false is ever accepted, stop and report it p
 - [~] **The other no-overflow conditions.** Nine names of `cp_verify.cpp` 1484 to 1523 are not
       in the port's source; only `ledger-eps` was shown by a run. `tools/no_wrap_guards.py`:
       six of the nine are built from constants and hold for every file, so their absence
-      changes nothing. Left: `ledger` (fails from a model width of 32,768) and
-      `guard-radix-clamp`. Widening the small example's `dh` alone stops both verifiers, with
-      the same words, at `shape-call-R16b`: the file's lookup call lines must be refitted too.
+      changes nothing. `ledger`: with the call lines refitted (`tools/wider_model.py`), a
+      planning call at width 32,768 ends `no-wrap-ledger` in `cp_verify` and goes past it in
+      the port, which refuses later at `w-shape-mW`, a check `cp_verify` has too. Left: a file
+      that `ledger` alone separates, if one exists, and `guard-radix-clamp`.
 - [ ] **The Bend copy** (`AbdelStark/flashprove-bend-verifier`). Not run. It has a fuzz test of
       its own against `cp_verify` and takes only the four published configurations. Its native
       program `verify-bend` takes `cp_verify`'s command line (five files, then `-id`, `-policy`,

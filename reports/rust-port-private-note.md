@@ -76,7 +76,11 @@ Six of those nine are built from constants of the verifier alone (`linear`, `cla
 fail, so their absence changes nothing. Two besides `ledger-eps` depend on the file and could
 matter: `ledger` (`limbs * d * Ty^2 < 2^53`, which fails from a model width of 32,768 with four
 limbs, while the shape checks admit up to 2^20) and `guard-radix-clamp` (MoE layers with the
-clamp only). I have not made files that reach them.
+clamp only). For `ledger` there is now a run: a planning call on the small example widened to
+`d = 32,768`, with its `iota` lines refitted, ends `NO: no-wrap-ledger` in `cp_verify` and
+`NO: w-shape-mW` in `fp-host`. So `fp-host` does not stop at that guard, but on that file it
+refuses at a later check that `cp_verify` has too. I have not found a file that the guard alone
+separates.
 
 **What I do not know.** Whether a false claim can be proved once eps is that large. The
 condition is there because the reference's argument needs it. I have not tried to use its

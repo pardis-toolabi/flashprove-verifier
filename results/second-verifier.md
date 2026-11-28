@@ -244,6 +244,24 @@ same words, before the guards: `NO: shape-call-R16b` up to `d = 32,768` (a looku
 no longer fits the file's call lines) and `NO: forest-trees` at `d = 65,536`. Reaching `ledger`
 needs those lines refitted to the width as well.
 
+**Refitted, the guard is reached (plan step `wider-model-refitted`).** The file must state
+`iota_q = n_q - dT` for each lookup call (FORMAT.md, row `shape-call-<call>`).
+`tools/wider_model.py` sets `dh = 8192`, so `d = 32,768`, and refits the four `iota` lines that
+`cp_verify` names, one at a time (`iota_1` 0 to 6, `iota_2` 0 to 6, `iota_3` 1 to 5, `iota_4` 0
+to 6). These are planning calls; no proof is read. On the fitted file:
+
+| verifier | last line |
+|---|---|
+| `cp_verify` | `NO: no-wrap-ledger` |
+| the port | `NO: w-shape-mW` |
+
+So the port does not stop at `ledger`: that is now shown by a run, not only read in its source.
+It refuses the file a little later, at `w-shape-mW`, which is a check of `cp_verify`'s too
+(`vf_weights_layout.h:127`: the weight matrix has more rows than allowed). For this file, then,
+the missing guard changes the reason given, not the verdict. Whether some file of a width from
+26,215 up passes that rows bound and the checks after it, so that `ledger` alone would keep
+`cp_verify` from planning it, is not shown.
+
 **What it means, and what it does not.**
 
 - Nothing was accepted. No proof exists under such a file, and making one needs a prover.

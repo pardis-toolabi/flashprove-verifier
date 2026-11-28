@@ -87,3 +87,18 @@ done
 expect.exit_code = 0
 expect.some_line = ['^d 512, dh 128: cp_verify: PLAN ONLY: no proof was checked \| the port: PLAN ONLY: no proof was checked \| the same$']
 expect.last_line = '^d 65536, dh 16384: cp_verify: NO: .* \| the port: NO: .* \| the same$'
+
+# The same, with the call lines refitted (tools/wider_model.py): d = 4 x 8192 = 32,768, past the
+# width at which `ledger` fails with five stream limbs. cp_verify must stop at the guard. The
+# port has no such guard; its last line says where it stops instead.
+[[step]]
+id = "wider-model-refitted"
+title = "A model of width 32,768 with its call lines refitted, to both"
+command = """
+W=$(mktemp -d)
+python3 -B "$FPAUDIT_REPO/tools/wider_model.py" --config examples/accepted-proof/config --dh 8192 \\
+  --verifier bin/cp_verify --second ~/second/fp-host --work "$W/config"
+"""
+expect.exit_code = 0
+expect.lines = [{ from_end = 2, match = '^cp_verify: NO: no-wrap-ledger$' }]
+expect.last_line = '^the port: (?!NO: no-wrap-ledger$).*$'

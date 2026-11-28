@@ -9021,3 +9021,21 @@ cd FlashProve-suite && git checkout --quiet 9e2bdd8ff5bf9c62f18263d7dac189b0400b
 | wall time | 0.7 s |
 | full output | [results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-clone.txt](results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-clone.txt) |
  (run in `..`)
+
+### Phase 10 · A model of width 32,768 with its call lines refitted, to both — as expected
+
+```sh
+W=$(mktemp -d)
+python3 -B "$FPAUDIT_REPO/tools/wider_model.py" --config examples/accepted-proof/config --dh 8192 \
+  --verifier bin/cp_verify --second ~/second/fp-host --work "$W/config"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:40+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `the port: NO: w-shape-mW` |
+| wall time | 1.0 s |
+| full output | [results/transcripts/container-on-arm64/20261128T224340Z-phase10-wider-model-refitted.txt](results/transcripts/container-on-arm64/20261128T224340Z-phase10-wider-model-refitted.txt) |
+
