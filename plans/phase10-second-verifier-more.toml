@@ -7,7 +7,9 @@
 # number of every line, and asks both verifiers for a planning call on each file.
 #
 # The second step needs a machine with more than 8 GB: the port takes more memory than
-# cp_verify on the full-size proof. On a smaller machine the step differs, and says why.
+# cp_verify on the full-size proof. On a machine of 7.5 GB the port was killed there (the log
+# has that run). So below 16 GB the port is not asked: the step then differs, and says why,
+# and nothing is killed.
 #
 # Run plans/phase10-second-verifier.toml first: it puts the port at ~/second/fp-host.
 
@@ -32,8 +34,10 @@ id = "full-size"
 title = "The full-size stored proof, to each, with the memory it took"
 command = """
 E=examples/full-size
-echo "this machine: $(nproc) cores, $(free -m | sed -n 2p | tr -s ' ' | cut -d' ' -f2) MB of memory"
-for V in bin/cp_verify ~/second/fp-host; do
+memory=$(free -m | sed -n 2p | tr -s ' ' | cut -d' ' -f2)
+echo "this machine: $(nproc) cores, $memory MB of memory"
+verifiers="bin/cp_verify"; if [ "$memory" -ge 16000 ]; then verifiers="$verifiers $HOME/second/fp-host"; fi
+for V in $verifiers; do
 python3 - "$V" $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q <<'PY'
 import resource, subprocess, sys
 done = subprocess.run(sys.argv[1:], capture_output=True, text=True, check=False)
@@ -43,6 +47,7 @@ name = sys.argv[1].rsplit("/", 1)[-1]
 print(f"{name}: exit code {done.returncode}, peak memory {peak} MB, last line: {lines[-1] if lines else ''}")
 PY
 done
+if [ "$memory" -lt 16000 ]; then echo "fp-host: not asked: at full size it was killed at 7.5 GB, and this machine has $memory MB"; fi
 """
 commitment_id = "examples/full-size/ID.txt"
 expect.exit_code = 0
