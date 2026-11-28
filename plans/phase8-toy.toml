@@ -212,3 +212,31 @@ expect.some_line = [
 ]
 expect.last_line = '^0\.cheat-proof-on-another-matrix\.proof: other bytes than the stored false/proofs/0\.cheat-SEAM_OTHER_MATRIX\.proof$'
 stop_if_exit = [9]
+
+# FlashProve's second verifier for whole proofs, in Python (tests/new/second/proof_check.py).
+# Its mode --cheats takes forged proofs from a folder, and no script of FlashProve runs it. It
+# needs the honest batch's files, so FlashProve's own tool is built and run first, as in the
+# step before. Our three lies are laid out under the names that verifier knows (it tells a batch
+# in which every request lies by the stored name SEAM_OTHER_MATRIX); the list
+# cheating-prover/expected-proofs.tsv gives our name for each. For every lie it checks its own
+# words, check_proof()'s words, whether the first chain alone refuses, and that the honest
+# request 1 of the same batch is accepted.
+[[step]]
+id = "whole-proofs-second-verifier"
+title = "The Python verifier refuses the lying whole proofs too"
+command = """
+W=$(mktemp -d) && mkdir "$W/ours" "$W/theirs" "$W/theirs/on-the-first-table" "$W/theirs/on-the-copy" "$W/false" "$W/false/on-the-copy"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_proof.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_proof.bin" "$W/theirs" > "$W/theirs.log" 2>&1
+[ -s "$W/theirs/on-the-copy/2.proof" ] || { echo "FlashProve's tool wrote no proofs"; tail -3 "$W/theirs.log"; exit 1; }
+"$FPAUDIT_REPO/bin-cheating-prover/whole_proof" write "$W/ours" > /dev/null || exit $?
+for pair in "proof-false-target SEAM_FALSE_ROW" "proof-target-fitted SEAM_V_FITTED" "proof-on-another-matrix SEAM_OTHER_MATRIX"; do
+  set -- $pair
+  cp "$W/ours/0.cheat-$1.proof" "$W/false/on-the-copy/0.cheat-$2.proof" && cp "$W/ours/0.cheat-$1.txt" "$W/false/on-the-copy/0.cheat-$2.txt" || exit 1
+  if [ -f "$W/ours/1.honest-neighbour-of-$1.proof" ]; then cp "$W/ours/1.honest-neighbour-of-$1.proof" "$W/false/on-the-copy/1.honest-neighbour-of-$2.proof" || exit 1; fi
+done
+python3 -B tests/new/second/proof_check.py docs/format "$W/theirs" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-proofs.tsv"
+"""
+expect.exit_code = 0
+expect.last_line = '^3 false proofs, ALL REFUSED AS EXPECTED$'
+stop_if_exit = [9]

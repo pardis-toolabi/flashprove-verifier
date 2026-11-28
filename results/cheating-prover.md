@@ -408,6 +408,28 @@ bad results in the authors' register (`docs/limits-all-rows.tsv`, row RES-51) th
 that "a claim passed on another matrix than the committed one". This is a prover anyone can
 run that tries exactly that against the released checker, and it is refused.
 
+### The Python verifier for whole proofs
+
+FlashProve has a second verifier for whole proofs too (`tests/new/second/proof_check.py`), with
+a mode `--cheats` for forged proofs. The file says that no script of the repository runs that
+mode. The plan runs it on our three lies (28 November). For each lie it checks four things: its
+own words, `check_proof()`'s words, whether the first chain alone refuses, and that the honest
+request 1 of the same batch is accepted.
+
+| lie | the Python verifier | `check_proof()` | the first chain alone |
+|---|---|---|---|
+| `proof-false-target` | `BASE: the linear check fails [in the first chain, the links' last test]` | `BASE: the masked message in the proof does not satisfy the linear claim` | refuses |
+| `proof-target-fitted` | `BASE: the linear check fails [in the second chain, the test on the own rows' group]` | the same | passes |
+| `proof-on-another-matrix` | `an opening does not lead to its root` | `the opened columns of the table do not lead to its root` | passes |
+
+Its last line is `3 false proofs, ALL REFUSED AS EXPECTED`. The two verifiers agree on each
+lie, also on the point that matters for the fitted one: the first chain alone lets it pass, and
+it is the second chain that catches it. The honest neighbours are accepted by both.
+
+That verifier tells a batch in which every request lies by the stored name `SEAM_OTHER_MATRIX`,
+so the files are laid out under the stored names for it; `cheating-prover/expected-proofs.tsv`
+gives our name beside each.
+
 ## The twelve stored forgeries: where each stands
 
 FlashProve stores twelve forged files and says that the eleven made by lying builds "cannot be
@@ -455,8 +477,6 @@ Also open:
   programs in which a public input is left out of a chain's first query or is given twice, and
   none was written. So the register's own words still hold: no test here puts a cheating prover
   to the rules R0.4, R0.5, R13.5 and R14.9 as such.
-- **FlashProve's Python verifier for whole proofs** (`tests/new/second/proof_check.py`) was not
-  given our three whole-proof lies. Two of them are byte for byte stored files.
 
 ## What this does not show
 

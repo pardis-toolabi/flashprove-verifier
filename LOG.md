@@ -364,6 +364,19 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### container-on-arm64, from 2026-11-28T21:46:45+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 6.12.54-linuxkit, x86_64 |
+| CPU | VirtualApple @ 2.50GHz, 14 cores |
+| memory | 37.1 GiB |
+| `sha_ni` in /proc/cpuinfo | no |
+| translated | yes: x86-64 code is translated on another CPU, so this is a rehearsal machine |
+| account | tester (uid 501), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -7681,4 +7694,30 @@ python3 -B "$FPAUDIT_REPO/tools/newly_reached.py" \
 | wall time | 0.5 s |
 | full output | [results/transcripts/container-on-arm64-with-clang/20261128T214248Z-phase8-far-from-the-code-refusal-sites.txt](results/transcripts/container-on-arm64-with-clang/20261128T214248Z-phase8-far-from-the-code-refusal-sites.txt) |
 | set for the command | `FPAUDIT_CALLS=/home/tester/coverage-cheating/calls/20261128T214248Z-phase8-far-from-the-code-refusal-sites` |
+
+
+### Phase 8 · The Python verifier refuses the lying whole proofs too — as expected
+
+```sh
+W=$(mktemp -d) && mkdir "$W/ours" "$W/theirs" "$W/theirs/on-the-first-table" "$W/theirs/on-the-copy" "$W/false" "$W/false/on-the-copy"
+make -C blocks OUT="$W/build" SETTINGS=f2h1 "$W/build/f2h1/frame/handover_proof.bin" > "$W/make.log" 2>&1 || { tail -5 "$W/make.log"; exit 1; }
+"$W/build/f2h1/frame/handover_proof.bin" "$W/theirs" > "$W/theirs.log" 2>&1
+[ -s "$W/theirs/on-the-copy/2.proof" ] || { echo "FlashProve's tool wrote no proofs"; tail -3 "$W/theirs.log"; exit 1; }
+"$FPAUDIT_REPO/bin-cheating-prover/whole_proof" write "$W/ours" > /dev/null || exit $?
+for pair in "proof-false-target SEAM_FALSE_ROW" "proof-target-fitted SEAM_V_FITTED" "proof-on-another-matrix SEAM_OTHER_MATRIX"; do
+  set -- $pair
+  cp "$W/ours/0.cheat-$1.proof" "$W/false/on-the-copy/0.cheat-$2.proof" && cp "$W/ours/0.cheat-$1.txt" "$W/false/on-the-copy/0.cheat-$2.txt" || exit 1
+  if [ -f "$W/ours/1.honest-neighbour-of-$1.proof" ]; then cp "$W/ours/1.honest-neighbour-of-$1.proof" "$W/false/on-the-copy/1.honest-neighbour-of-$2.proof" || exit 1; fi
+done
+python3 -B tests/new/second/proof_check.py docs/format "$W/theirs" --cheats "$W/false" "$FPAUDIT_REPO/cheating-prover/expected-proofs.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T21:46:45+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `3 false proofs, ALL REFUSED AS EXPECTED` |
+| wall time | 35.8 s |
+| full output | [results/transcripts/container-on-arm64/20261128T214645Z-phase8-whole-proofs-second-verifier.txt](results/transcripts/container-on-arm64/20261128T214645Z-phase8-whole-proofs-second-verifier.txt) |
 
