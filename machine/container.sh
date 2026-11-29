@@ -22,21 +22,32 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 image=flashprove-audit-machine-a
 
-docker build --quiet --platform linux/amd64 --build-arg "UID=$(id -u)" \
-  --tag "$image" "$repo/machine" > /dev/null
+# Builds an image and prints nothing, unless the build fails: then the end of its log, which says
+# why (a package mirror that did not answer, say). A quiet build would hide that.
+build() {
+  local log
+  log=$(mktemp)
+  if ! docker build --progress=plain --platform linux/amd64 "$@" > "$log" 2>&1; then
+    echo "container.sh: the image was not built; the end of its log:" >&2
+    tail -n 30 "$log" >&2
+    rm -f "$log"
+    exit 1
+  fi
+  rm -f "$log"
+}
+
+build --build-arg "UID=$(id -u)" --tag "$image" "$repo/machine"
 
 label=${FPAUDIT_MACHINE:-container-on-$(uname -m)}
 if [ -n "${WITH_CLANG:-}" ] || [ -n "${WITH_EXTRAS:-}" ]; then
-  docker build --quiet --platform linux/amd64 --file "$repo/machine/Dockerfile.coverage" \
-    --tag "$image-with-clang" "$repo/machine" > /dev/null
+  build --file "$repo/machine/Dockerfile.coverage" --tag "$image-with-clang" "$repo/machine"
   image=$image-with-clang
   label=$label-with-clang
 fi
 # WITH_EXTRAS=1: Machine A plus clang plus the Python packages of machine/Dockerfile.extras, for
 # the suite rows that need them. The log names the machine "...-with-extras".
 if [ -n "${WITH_EXTRAS:-}" ]; then
-  docker build --quiet --platform linux/amd64 --file "$repo/machine/Dockerfile.extras" \
-    --tag "flashprove-audit-machine-a-with-extras" "$repo/machine" > /dev/null
+  build --file "$repo/machine/Dockerfile.extras" --tag "flashprove-audit-machine-a-with-extras" "$repo/machine"
   image=flashprove-audit-machine-a-with-extras
   label=${label%-with-clang}-with-extras
 fi
