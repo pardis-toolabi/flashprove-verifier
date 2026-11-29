@@ -1,0 +1,9 @@
+building the tool that writes the plans (a minute or two) ..
+key.bin: 3290496 bytes -> key.parsed.bin: 4251088 bytes, sha256 6bab6b52926640b347b9a3f0363e13291ef357bac1ad893e76a0b20e9bd37d1e; rounds 18851 | 68 | 30; 2048 stored answers; 21 roots sent; 21 trees opened at 1142 leaves; weight tables opened at 62 leaves; 24 openings
+leaf/0.bin: 2942944 bytes -> leaf-0.parsed.bin: 3105720 bytes, sha256 5a0fa04bb4df1fff00e82c0a1048b9b1e68737c8c4fae7e72b61904d4c84d73f; rounds 41; 2048 stored answers; 5 roots sent; 5 trees opened at 285 leaves; weight tables opened at 62 + 62 leaves; 7 openings
+the proof file: 18779540 bytes -> proof.parsed.bin: 25968064 bytes, sha256 b6c1f12e6b53313c5b3b0e644cce086d5a05d8511bc27219a869d7890f75db54; rounds 48293 | 68 | 30; 2048 stored answers; 98 roots sent; 98 trees opened at 17970 leaves; weight tables opened at 64 leaves; 101 openings
+PARSED: 3 files
+READ: FPKEYC01, 4251088 bytes; rounds 18851 | 68 | 30; 21 roots sent; 21 trees opened at 1142 leaves; weight tables opened at 62 leaves; seeds 1; 1204 whole paths lead to their roots; with its order file it gives the original again, 3290496 bytes
+READ: FPENTC01, 3105720 bytes; rounds 41; 5 roots sent; 5 trees opened at 285 leaves; weight tables opened at 62 | 62 leaves; seeds 1 | 1; 409 whole paths lead to their roots; with its order file it gives the original again, 2942944 bytes
+READ: FPPRFC01, 25968064 bytes; rounds 48293 | 68 | 30; 98 roots sent; 98 trees opened at 17970 leaves; weight tables opened at 64 leaves; seeds 1; 18034 whole paths lead to their roots; with its order file it gives the original again, 18779540 bytes
+PARSED AND READ BACK: /home/tester/two-readers/20261129T081127Z-phase6-parse-honest/parsed

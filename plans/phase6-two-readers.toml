@@ -27,6 +27,10 @@ title = "The digests only one verifier needs: cp_verify and the parser on each"
 [variables]
 # For a machine with many cores and little memory: " --jobs 8", say.
 jobs_option = ""
+# Part of the table of places, as FIRST-LAST counted from 0: "0-181", say. On a GitHub machine the
+# whole run takes more than the six hours a job may run, so it is run in two parts there. Each
+# place keeps its row number, so a part turns the same bits as the whole run.
+rows = ""
 
 [environment]
 FPAUDIT_WORK = "~/two-readers/{run}"
@@ -84,12 +88,13 @@ command = """
 tables=$(ls -d ~/two-readers/*-phase6-parse-honest/tables | tail -1)
 places=$(ls "$FPAUDIT_REPO/results/kept/$FPAUDIT_MACHINE"/*-phase6-places/places.tsv | tail -1)
 mkdir -p "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE"
+part=(); out=readers.tsv; if [ -n "{{rows}}" ]; then part=(--rows "{{rows}}"); out="readers-rows-{{rows}}.tsv"; fi
 "$FPAUDIT_REPO/target/linux/release/two-readers" --verifier bin/cp_verify --parser tools/parser/parse_files.py \\
-  --tables "${tables:?}" --set examples/full-size --places "${places:?}" \\
-  --out "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE/readers.tsv"{{jobs_option}}
+  --tables "${tables:?}" --set examples/full-size --places "${places:?}" "${part[@]}" \\
+  --out "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE/$out"{{jobs_option}}
 """
 expect.exit_code = 0
-expect.last_line = '^363 altered copies: cp_verify refused 363, the parser refused 363, both refused 363$'
+expect.last_line = '^(\d+) altered copies: cp_verify refused \1, the parser refused \1, both refused \1$'
 
 [[step]]
 id = "checkout-unchanged"

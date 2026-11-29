@@ -1,0 +1,5 @@
+offset	kind	tree	parsed entry	chain	round	opening	level	node	offset of the other copy	turned byte	turned bit	cp_verify exit code	cp_verify last line	parser exit code	parser last line
+17978372	first-copy	order-85	yes	shared	19	1	13	170	18275940	17978372	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17972268: shared: work in round 27 CS
+17979108	computed-by-lean	order-85	yes	shared	19	1	13	1765		17979109	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17972268: shared: work in round 27 CS
+17979204	first-copy	order-85	yes	shared	19	1	13	1894	18276228	17979206	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17972268: shared: work in round 27 CS
+17980068	computed-by-lean	order-85	yes	shared	19	1	13	4149		17980071	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17972268: shared: work in round 27 CS

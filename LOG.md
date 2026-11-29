@@ -10018,3 +10018,84 @@ if [ "$memory" -lt 16000 ]; then echo "fp-host: not asked: at full size it was k
 | commitment ID passed | `7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe` |
 | full output | [results/transcripts/github-hosted-runner/20261128T224912Z-phase10-full-size.txt](results/transcripts/github-hosted-runner/20261128T224912Z-phase10-full-size.txt) |
 
+
+### Phase 6 · FlashProve's parser on the honest full-size proof — as expected
+
+```sh
+E=examples/full-size
+mkdir -p ~/two-readers
+tools/parser/parse_files.sh $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK"
+```
+
+| | |
+|---|---|
+| when | 2026-11-29T08:11:27+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `PARSED AND READ BACK: /home/tester/two-readers/20261129T081127Z-phase6-parse-honest/parsed` |
+| wall time | 95.1 s |
+| full output | [results/transcripts/container-on-arm64/20261129T081127Z-phase6-parse-honest.txt](results/transcripts/container-on-arm64/20261129T081127Z-phase6-parse-honest.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261129T081127Z-phase6-parse-honest` |
+
+
+### Phase 6 · The parser's own list of every item of the proof — as expected
+
+```sh
+E=examples/full-size
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest/tables | tail -1)
+mkdir -m 700 -p "$FPAUDIT_WORK"
+python3 -B tools/parser/parse_files.py "${tables:?no tables: run the step parse-honest}" $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK" --lines
+```
+
+| | |
+|---|---|
+| when | 2026-11-29T08:13:02+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `PARSED: 3 files` |
+| wall time | 48.7 s |
+| full output | [results/transcripts/container-on-arm64/20261129T081302Z-phase6-parser-lines.txt](results/transcripts/container-on-arm64/20261129T081302Z-phase6-parser-lines.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261129T081302Z-phase6-parser-lines` |
+
+
+### Phase 6 · Find the digests of the trees that are opened twice — as expected
+
+```sh
+lines=$(ls ~/two-readers/*-phase6-parser-lines/proof.lines.jsonl | tail -1)
+python3 -B "$FPAUDIT_REPO/tools/twice_opened_digests.py" . "${lines:?no lines: run the step parser-lines}" examples/full-size/example.proof "$FPAUDIT_KEEP/places.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-29T08:13:51+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `FOUND: 276 digests (8832 bytes) that only cp_verify needs, in 2 of the 99 trees: 189 computed-by-lean, 87 second-copy; 16 of them leave no entry in the parsed form; with the 87 first copies, 363 rows` |
+| wall time | 4.7 s |
+| full output | [results/transcripts/container-on-arm64/20261129T081351Z-phase6-places.txt](results/transcripts/container-on-arm64/20261129T081351Z-phase6-places.txt) |
+| kept files | [results/kept/container-on-arm64/20261129T081351Z-phase6-places](results/kept/container-on-arm64/20261129T081351Z-phase6-places) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261129T081351Z-phase6-places` |
+
+
+### Phase 6 · One bit turned in each digest: cp_verify and the parser on every copy — as expected
+
+```sh
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest/tables | tail -1)
+places=$(ls "$FPAUDIT_REPO/results/kept/$FPAUDIT_MACHINE"/*-phase6-places/places.tsv | tail -1)
+mkdir -p "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE"
+part=(); out=readers.tsv; if [ -n "0-3" ]; then part=(--rows "0-3"); out="readers-rows-0-3.tsv"; fi
+"$FPAUDIT_REPO/target/linux/release/two-readers" --verifier bin/cp_verify --parser tools/parser/parse_files.py \
+  --tables "${tables:?}" --set examples/full-size --places "${places:?}" "${part[@]}" \
+  --out "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE/$out"
+```
+
+| | |
+|---|---|
+| when | 2026-11-29T08:13:56+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `4 altered copies: cp_verify refused 4, the parser refused 4, both refused 4` |
+| wall time | 113.9 s |
+| full output | [results/transcripts/container-on-arm64/20261129T081356Z-phase6-two-readers.txt](results/transcripts/container-on-arm64/20261129T081356Z-phase6-two-readers.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261129T081356Z-phase6-two-readers` |
+
