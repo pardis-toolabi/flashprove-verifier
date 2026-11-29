@@ -1,0 +1,10 @@
+run_suite.py: the rows run confined: files and signals; rows that build may also write in /tmp/tmp.DguAu2Myr5/work/build
+passed   integrations.unit                              139.9 s  status 0; 1961 passed, 3 skipped, 20 deselected in 139.45s (0:02:19)
+passed   verifier.hiding_coins                            0.2 s  status 0; hiding_coins.py: 0 of its own known answers do not hold
+passed   build.verifier                                  79.4 s  status 0; THE VERIFIER IS BUILT: /home/tester/FlashProve-suite/bin/cp_verify
+passed   tools.audit.coins                                0.3 s  status 0; draw                 as the known answer
+passed   build.verifier.target                           79.9 s  status 0; THE VERIFIER IS BUILT: /tmp/tmp.DguAu2Myr5/work/shared/bin-target-f2/cp_verify
+passed   weight_sums                                    132.2 s  status 0; run_tests: every step that ran passed; 0 skipped
+passed   integrations.cp_verify                         122.9 s  status 0; 65 passed in 122.61s (0:02:02)
+passed   verifier.clang_build                           130.1 s  status 0; clang_build_test.sh: field 2: 33 planning calls the same, 0 calls not; made-up files: 2 of 2 as fore
+run_suite.py: 8 rows passed, 0 passed in part (status 77: their last lines say what was not run), 0 failed, 0 not run, 0 left out under version word H821, 0 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 605 s; the screens are in /tmp/tmp.DguAu2Myr5/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.DguAu2Myr5/work/build; the call chose 8 of the table's 173 rows

@@ -134,10 +134,30 @@ This is the documented outcome. Our machine has exactly the packages of the inst
 `docs/quickstart.md`, and the suite says of such a machine that "a run of mode `cpu` ends at
 best with status 77, not 0" (`SUITE.md:29`).
 
-These five rows, and the 13 skipped steps of `weight_sums`, are still open. The authors' lines
-for the Python packages (`scales/README.md`, "Try it") ask for Python 3.13 and about 7 GB of
-packages. Ubuntu 24.04 ships Python 3.12, so this needs a second machine image and was left for
-later.
+**Run on 28 November, with the packages: all pass.** A second image,
+[`machine/Dockerfile.extras`](../machine/Dockerfile.extras), is Machine A plus `clang++` plus a
+virtual environment with the four packages these rows import, at the versions FlashProve's
+`requirements.txt` pins (numpy 2.3.5, gguf 0.19.0, pyyaml 6.0.3, tqdm 4.70.1), and pytest 8.4.2,
+which `integrations/README.md` installs by name. Not the whole requirements file: that is about
+7 GB with torch's CUDA build, and none of these rows imports torch. The Python is Ubuntu's 3.12,
+not the authors' 3.13.
+
+On a GitHub machine, `plans/phase2-suite-extras.toml` ran the six rows with the suite's own
+`--only`; the suite added the two build rows they need. Exit code 0:
+
+| Row | Last line |
+|---|---|
+| `tools.audit.coins` | `draw as the known answer` |
+| `verifier.hiding_coins` | `hiding_coins.py: 0 of its own known answers do not hold` |
+| `integrations.unit` | `1961 passed, 3 skipped, 20 deselected` |
+| `integrations.cp_verify` | `65 passed` |
+| `verifier.clang_build` | `clang_build_test.sh: field 2: 33 planning calls the same, 0 calls not; made-up files: 2 of 2 as ...` |
+| `weight_sums` | `run_tests: every step that ran passed; 0 skipped` |
+
+So with the packages present, every CPU row that does not need a GPU-made file passes: the
+"not run" and "in part" of the table above come from the bare machine, not from the code. The
+three skipped tests of `integrations.unit` are its own (marked by pytest), not missing
+packages.
 
 ### Left out (13)
 

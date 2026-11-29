@@ -429,6 +429,32 @@ so a command ran on the latest machine of its name recorded before it.
 | compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 
 
+### github-hosted-runner, from 2026-11-28T22:42:31+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1018-aws, x86_64 |
+| CPU | Intel(R) Xeon(R) 6975P-C, 2 cores |
+| memory | 7.6 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
+### github-hosted-runner-with-extras, from 2026-11-28T22:43:26+00:00
+
+| | |
+|---|---|
+| system | Ubuntu 24.04.5 LTS, Linux 7.0.0-1018-aws, x86_64 |
+| CPU | Intel(R) Xeon(R) 6975P-C, 2 cores |
+| memory | 7.6 GiB |
+| `sha_ni` in /proc/cpuinfo | yes |
+| translated | no |
+| account | tester (uid 1001), umask 0022 |
+| compiler | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+
+
 ## Commands
 
 ### Phase 0 · The CPU has the SHA extensions — DIFFERS FROM THE DOCS
@@ -9581,6 +9607,209 @@ cd FlashProve-suite && git checkout --quiet 9e2bdd8ff5bf9c62f18263d7dac189b0400b
 | full output | [results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-clone.txt](results/transcripts/container-on-arm64-with-extras/20261128T224205Z-phase2-extras-clone.txt) |
  (run in `..`)
 
+### Phase 0 · The CPU has the SHA extensions — as expected
+
+```sh
+grep -m1 -o -w sha_ni /proc/cpuinfo
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:31+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `sha_ni` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224231Z-phase0-sha-extensions.txt](results/transcripts/github-hosted-runner/20261128T224231Z-phase0-sha-extensions.txt) |
+ (run in `..`)
+
+### Phase 0 · Versions of the installed packages — as expected
+
+```sh
+dpkg-query --show g++ make python3 unzip git curl ca-certificates
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:31+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `unzip	6.0-28ubuntu4.1` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224231Z-phase0-packages.txt](results/transcripts/github-hosted-runner/20261128T224231Z-phase0-packages.txt) |
+ (run in `..`)
+
+### Phase 0 · g++ is version 13 or later — as expected
+
+```sh
+g++ --version
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:31+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.` |
+| wall time | 0.0 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224231Z-phase0-compiler.txt](results/transcripts/github-hosted-runner/20261128T224231Z-phase0-compiler.txt) |
+ (run in `..`)
+
+### Phase 0 · Clone FlashProve and check out the pinned commit — as expected
+
+```sh
+git clone https://github.com/anthropics/FlashProve.git && cd FlashProve
+git checkout 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c
+cat VERSION
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:31+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `0.16.0` |
+| wall time | 7.7 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224231Z-phase0-clone.txt](results/transcripts/github-hosted-runner/20261128T224231Z-phase0-clone.txt) |
+ (run in `..`)
+
+### Phase 0 · The checkout is at the pinned commit, with no local changes — as expected
+
+```sh
+git rev-parse HEAD && git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:39+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.1 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224239Z-phase0-commit.txt](results/transcripts/github-hosted-runner/20261128T224239Z-phase0-commit.txt) |
+
+
+### Phase 1 · Build cp_verify — as expected
+
+```sh
+verifier/build.sh
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:42:39+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `THE VERIFIER IS BUILT: /home/tester/FlashProve/bin/cp_verify` |
+| wall time | 54.8 s |
+| printed | `build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595 dw=8` |
+| full output | [results/transcripts/github-hosted-runner/20261128T224239Z-phase1-build.txt](results/transcripts/github-hosted-runner/20261128T224239Z-phase1-build.txt) |
+
+
+### Phase 2 · What this machine has beyond Machine A — as expected
+
+```sh
+echo "python3: $(command -v python3), $(python3 --version)"
+clang++ --version | head -n 1
+cat /opt/extras/versions.txt
+python3 -c 'import numpy, gguf, pytest; print("numpy", numpy.__version__, "| pytest", pytest.__version__, "| gguf imports")'
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:26+00:00 |
+| machine | github-hosted-runner-with-extras |
+| exit code | 0 |
+| last line | `numpy 2.3.5 \| pytest 8.4.2 \| gguf imports` |
+| wall time | 0.2 s |
+| printed | `python3: /opt/extras/bin/python3, Python 3.12.3` |
+| printed | `Ubuntu clang version 18.1.3 (1ubuntu1)` |
+| printed | `gguf==0.19.0` |
+| printed | `numpy==2.3.5` |
+| full output | [results/transcripts/github-hosted-runner-with-extras/20261128T224326Z-phase2-extras-versions.txt](results/transcripts/github-hosted-runner-with-extras/20261128T224326Z-phase2-extras-versions.txt) |
+ (run in `..`)
+
+### Phase 2 · A second checkout at the pinned commit, for the suite alone — as expected
+
+```sh
+[ -d FlashProve-suite ] || git clone https://github.com/anthropics/FlashProve.git FlashProve-suite
+cd FlashProve-suite && git checkout --quiet 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c && git status --porcelain | wc -l && git rev-parse HEAD
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:26+00:00 |
+| machine | github-hosted-runner-with-extras |
+| exit code | 0 |
+| last line | `9e2bdd8ff5bf9c62f18263d7dac189b0400b260c` |
+| wall time | 6.4 s |
+| full output | [results/transcripts/github-hosted-runner-with-extras/20261128T224326Z-phase2-extras-clone.txt](results/transcripts/github-hosted-runner-with-extras/20261128T224326Z-phase2-extras-clone.txt) |
+ (run in `..`)
+
+### Phase 2 · The six rows, with the packages they need — as expected
+
+```sh
+D=$(mktemp -d)
+./run_suite.py cpu "$D/work" --only '^(weight_sums|tools\.audit\.coins|verifier\.hiding_coins|integrations\.unit|integrations\.cp_verify|verifier\.clang_build)$'; status=$?
+[ -d "$D/work/screens" ] && cp -r "$D/work/screens" "$FPAUDIT_KEEP/"
+exit $status
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:33+00:00 |
+| machine | github-hosted-runner-with-extras |
+| exit code | 0 |
+| last line | `run_suite.py: 8 rows passed, 0 passed in part (status 77: their last lines say what was not run), 0 failed, 0 not run, 0 left out under version word H821, 0 left out in mode cpu because they need nvcc or a GPU, 0 taken and not run (--taken) and 0 that only these need; 0 ended with status 3; 0 lines to look at; 605 s; the screens are in /tmp/tmp.DguAu2Myr5/work/screens; the rows ran confined: files and signals; rows that build may also write in /tmp/tmp.DguAu2Myr5/work/build; the call chose 8 of the table's 173 rows` |
+| wall time | 605.1 s |
+| full output | [results/transcripts/github-hosted-runner-with-extras/20261128T224333Z-phase2-extras-rows.txt](results/transcripts/github-hosted-runner-with-extras/20261128T224333Z-phase2-extras-rows.txt) |
+| kept files | [results/kept/github-hosted-runner-with-extras/20261128T224333Z-phase2-extras-rows](results/kept/github-hosted-runner-with-extras/20261128T224333Z-phase2-extras-rows) |
+
+
+### Phase 1 · Small stored proof (4 MB), exact match — as expected
+
+```sh
+E=examples/accepted-proof
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:33+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 1.6 s |
+| commitment ID passed | `79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183` |
+| printed | `covered: r=60 e=64 T=64 C=256 theta=256 cap=0 s=16 sh=8 positions=60..63 tokens=61..63 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=exact-match id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=60 e=64 T=64 tokens=61..63 y=yes policy=exact-match C=256 theta=256 cap=0 s=16 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/github-hosted-runner/20261128T224333Z-phase1-small-proof.txt](results/transcripts/github-hosted-runner/20261128T224333Z-phase1-small-proof.txt) |
+
+
+### Phase 1 · Full-size stored proof (19 MB), exact match — as expected
+
+```sh
+E=examples/full-size
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:35+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `YES` |
+| wall time | 21.0 s |
+| commitment ID passed | `7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe` |
+| printed | `covered: r=23 e=1024 T=1024 C=256 theta=256 cap=0 s=15 sh=8 positions=23..1023 tokens=24..1023 y=yes next-token=no policy=exact-match above-clip=0 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 86 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 71 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=exact-match id=7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe bits=128 work=32 work-rounds=71 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=86 record=1 r=23 e=1024 T=1024 tokens=24..1023 y=yes policy=exact-match C=256 theta=256 cap=0 s=15 sh=8 sT=4 F=24 above-clip=0 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/github-hosted-runner/20261128T224335Z-phase1-full-size-proof.txt](results/transcripts/github-hosted-runner/20261128T224335Z-phase1-full-size-proof.txt) |
+
+
 ### Phase 10 · A model of width 32,768 with its call lines refitted, to both — as expected
 
 ```sh
@@ -9597,6 +9826,106 @@ python3 -B "$FPAUDIT_REPO/tools/wider_model.py" --config examples/accepted-proof
 | last line | `the port: NO: w-shape-mW` |
 | wall time | 1.0 s |
 | full output | [results/transcripts/container-on-arm64/20261128T224340Z-phase10-wider-model-refitted.txt](results/transcripts/container-on-arm64/20261128T224340Z-phase10-wider-model-refitted.txt) |
+
+
+### Phase 1 · Small stored proof under the clipped-gap policy — as expected
+
+```sh
+E=examples/accepted-proof-clipped-gap
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \
+  -policy clipped-gap,9244130,323343,1,16,8 -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:56+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `WITHIN LIMITS: clipped-gap C=9244130 theta=323343 cap=1 s=16 sh=8` |
+| wall time | 1.6 s |
+| commitment ID passed | `8df714349b76202d6f302bb80b33d6d0798bd81d987b9e387038b7fd24c55ae6` |
+| printed | `covered: r=15 e=47 T=64 C=9244130 theta=323343 cap=1 s=16 sh=8 positions=15..46 tokens=16..47 y=no next-token=no policy=clipped-gap above-clip=1 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=policy id=8df714349b76202d6f302bb80b33d6d0798bd81d987b9e387038b7fd24c55ae6 bits=128 work=32 work-rounds=38 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=49 record=1 r=15 e=47 T=64 tokens=16..47 y=no policy=clipped-gap C=9244130 theta=323343 cap=1 s=16 sh=8 sT=4 F=24 above-clip=1 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/github-hosted-runner/20261128T224356Z-phase1-small-proof-clipped-gap.txt](results/transcripts/github-hosted-runner/20261128T224356Z-phase1-small-proof-clipped-gap.txt) |
+
+
+### Phase 1 · Full-size stored proof under the clipped-gap policy — as expected
+
+```sh
+E=examples/full-size-clipped-gap
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(cat $E/ID.txt)" \
+  -policy clipped-gap,25856,512,1,15,8 -q
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:43:58+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `WITHIN LIMITS: clipped-gap C=25856 theta=512 cap=1 s=15 sh=8` |
+| wall time | 20.9 s |
+| commitment ID passed | `d62a9c1f6542db1e8ca422d0f50b2b9b40bf505c6bbfa87ec003bcae69c49191` |
+| printed | `covered: r=23 e=1024 T=1024 C=25856 theta=512 cap=1 s=15 sh=8 positions=23..1023 tokens=24..1023 y=yes next-token=no policy=clipped-gap above-clip=1 (places in the request, counted from 0; y=yes: the answer is about y too; it is about nothing else; above-clip: so many of the tokens named by tokens= may cost more than C, and such a token may be any token. It is no limit on the tokens that may be any token: one that costs C or less may be any token too where the committed model's logits lie close together, and no verifier sees that. All costs, each counted as at most C, add up to at most theta times the number of these tokens)` |
+| printed | `commitment: 86 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given` |
+| printed | `proof of work: up to 32 bits counted in 71 rounds; with it the least round has 128.00 bits, without it 96.23 bits` |
+| printed | `result-v1 status=0 claim=policy id=d62a9c1f6542db1e8ca422d0f50b2b9b40bf505c6bbfa87ec003bcae69c49191 bits=128 work=32 work-rounds=71 least-round=128.00 least-round-without-work=96.23 commitment-assumed-rounds=86 record=1 r=23 e=1024 T=1024 tokens=24..1023 y=yes policy=clipped-gap C=25856 theta=512 cap=1 s=15 sh=8 sT=4 F=24 above-clip=1 leaf=0 stages=key,leaf,request dw=8 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595` |
+| full output | [results/transcripts/github-hosted-runner/20261128T224358Z-phase1-full-size-proof-clipped-gap.txt](results/transcripts/github-hosted-runner/20261128T224358Z-phase1-full-size-proof-clipped-gap.txt) |
+
+
+### Phase 1 · The small stored proof with a wrong commitment ID is refused — as expected
+
+```sh
+E=examples/accepted-proof
+bin/cp_verify $E/config $E/ivk $E/example.req $E/example.y $E/example.proof -id "$(printf '%064d' 0)"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:44:19+00:00 |
+| machine | github-hosted-runner |
+| exit code | 1 |
+| last line | `NO: model-statement` |
+| wall time | 0.7 s |
+| commitment ID passed | `0000000000000000000000000000000000000000000000000000000000000000` |
+| full output | [results/transcripts/github-hosted-runner/20261128T224419Z-phase1-wrong-id.txt](results/transcripts/github-hosted-runner/20261128T224419Z-phase1-wrong-id.txt) |
+
+
+### Phase 1 · SHA-256 of the built cp_verify — as expected
+
+```sh
+sha256sum bin/cp_verify
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:44:19+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `7f9efc1e86a848a3715c6cc870e465ac2a1c5e8fd1eac09e4809023de7604394  bin/cp_verify` |
+| wall time | 0.0 s |
+| printed | `7f9efc1e86a848a3715c6cc870e465ac2a1c5e8fd1eac09e4809023de7604394  bin/cp_verify` |
+| full output | [results/transcripts/github-hosted-runner/20261128T224419Z-phase1-binary-digest.txt](results/transcripts/github-hosted-runner/20261128T224419Z-phase1-binary-digest.txt) |
+
+
+### Phase 6 · FlashProve's parser on the honest full-size proof — as expected
+
+```sh
+E=examples/full-size
+mkdir -p ~/two-readers
+tools/parser/parse_files.sh $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:44:19+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `PARSED AND READ BACK: /home/tester/two-readers/20261128T224419Z-phase6-parse-honest/parsed` |
+| wall time | 129.7 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224419Z-phase6-parse-honest.txt](results/transcripts/github-hosted-runner/20261128T224419Z-phase6-parse-honest.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261128T224419Z-phase6-parse-honest` |
 
 
 ### Phase 10 · Every number of the parameter file altered, planning calls, to both — DIFFERS FROM THE DOCS
@@ -9617,6 +9946,45 @@ python3 "$FPAUDIT_REPO/tools/parameter_file_sweep.py" --verifier bin/cp_verify -
 | wall time | 222.5 s |
 | expected | exit code 0; last line matching `^\d+ parameter files: the first verifier plans \d+; the two differ on 0; on 0 one plans and the other does not$` |
 | full output | [results/transcripts/github-hosted-runner/20261128T224529Z-phase10-parameter-files.txt](results/transcripts/github-hosted-runner/20261128T224529Z-phase10-parameter-files.txt) |
+
+
+### Phase 6 · The parser's own list of every item of the proof — as expected
+
+```sh
+E=examples/full-size
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest/tables | tail -1)
+mkdir -m 700 -p "$FPAUDIT_WORK"
+python3 -B tools/parser/parse_files.py "${tables:?no tables: run the step parse-honest}" $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK" --lines
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:46:29+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `PARSED: 3 files` |
+| wall time | 78.5 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224629Z-phase6-parser-lines.txt](results/transcripts/github-hosted-runner/20261128T224629Z-phase6-parser-lines.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261128T224629Z-phase6-parser-lines` |
+
+
+### Phase 6 · Find the digests of the trees that are opened twice — as expected
+
+```sh
+lines=$(ls ~/two-readers/*-phase6-parser-lines/proof.lines.jsonl | tail -1)
+python3 -B "$FPAUDIT_REPO/tools/twice_opened_digests.py" . "${lines:?no lines: run the step parser-lines}" examples/full-size/example.proof "$FPAUDIT_KEEP/places.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-28T22:47:47+00:00 |
+| machine | github-hosted-runner |
+| exit code | 0 |
+| last line | `FOUND: 276 digests (8832 bytes) that only cp_verify needs, in 2 of the 99 trees: 189 computed-by-lean, 87 second-copy; 16 of them leave no entry in the parsed form; with the 87 first copies, 363 rows` |
+| wall time | 3.9 s |
+| full output | [results/transcripts/github-hosted-runner/20261128T224747Z-phase6-places.txt](results/transcripts/github-hosted-runner/20261128T224747Z-phase6-places.txt) |
+| kept files | [results/kept/github-hosted-runner/20261128T224747Z-phase6-places](results/kept/github-hosted-runner/20261128T224747Z-phase6-places) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261128T224747Z-phase6-places` |
 
 
 ### Phase 10 · The full-size stored proof, to each, with the memory it took — DIFFERS FROM THE DOCS

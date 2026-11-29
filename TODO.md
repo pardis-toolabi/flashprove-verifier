@@ -118,8 +118,8 @@ No rented machine is needed for these.
 
 ## Smaller open items
 
-- [ ] **Five suite rows and 13 skipped steps** need Python 3.13, `numpy`, `gguf-py 0.19.0`,
-      `pytest` and `clang++`. That means a second machine image.
+- [x] **Five suite rows and 13 skipped steps.** With `machine/Dockerfile.extras` (numpy, gguf,
+      pyyaml, tqdm at FlashProve's pins, pytest, clang++), all six rows pass on a GitHub machine.
 - [ ] **`blocks.tests` on real hardware.** It needs 8 cores; GitHub's machines have 2. So far it
       has passed only by hand on the Mac container.
 - [ ] **The two-readers run on real hardware.** About three hours on a GitHub machine.
