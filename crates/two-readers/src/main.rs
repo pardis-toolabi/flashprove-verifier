@@ -31,8 +31,8 @@ use std::os::unix::fs::DirBuilderExt as _;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
 
-const USAGE: &str =
-    "usage: two-readers --verifier FILE --parser FILE --tables DIR --set DIR --places FILE --out FILE [--jobs N]";
+const USAGE: &str = "usage: two-readers --verifier FILE --parser FILE --tables DIR --set DIR --places FILE --out FILE \
+                     [--jobs N] [--rows FIRST-LAST]";
 
 /// The places are Merkle digests: 32 bytes each.
 const DIGEST_BYTES: usize = 32;
@@ -45,10 +45,15 @@ struct Arguments {
     places: PathBuf,
     out: PathBuf,
     jobs: usize,
+    /// The rows of --places to try, counted from 0, both ends included. All of them if not given.
+    rows: Option<(usize, usize)>,
 }
 
-/// One row of the table of places: where it is, and the row as it was written.
+/// One row of the table of places: its number in the whole table, where it is, and the row as it
+/// was written. The number decides which bit is turned, so a run of part of the table turns the
+/// same bits as a run of the whole.
 struct Place {
+    index: usize,
     offset: usize,
     row: String,
 }
@@ -109,6 +114,7 @@ fn main() -> ExitCode {
 fn parse_arguments(mut words: impl Iterator<Item = String>) -> Option<Arguments> {
     let (mut verifier, mut parser, mut tables, mut set, mut places, mut out) = (None, None, None, None, None, None);
     let mut jobs = workers::available();
+    let mut rows = None;
     while let Some(word) = words.next() {
         let mut path = || words.next().map(PathBuf::from);
         match word.as_str() {
@@ -119,6 +125,7 @@ fn parse_arguments(mut words: impl Iterator<Item = String>) -> Option<Arguments>
             "--places" => places = path(),
             "--out" => out = path(),
             "--jobs" => jobs = words.next()?.parse().ok().filter(|&jobs| jobs > 0)?,
+            "--rows" => rows = Some(parse_rows(&words.next()?)?),
             _ => return None,
         }
     }
@@ -130,14 +137,28 @@ fn parse_arguments(mut words: impl Iterator<Item = String>) -> Option<Arguments>
         places: places?,
         out: out?,
         jobs,
+        rows,
     })
+}
+
+/// "FIRST-LAST", both counted from 0 and included, FIRST at most LAST.
+fn parse_rows(text: &str) -> Option<(usize, usize)> {
+    let (first, last) = text.split_once('-')?;
+    let (first, last) = (first.parse().ok()?, last.parse().ok()?);
+    (first <= last).then_some((first, last))
 }
 
 /// Returns whether both readers took the honest proof and refused every copy.
 fn run(arguments: &Arguments) -> io::Result<bool> {
     let set = &arguments.set;
     let honest = fs::read(set.join("example.proof"))?;
-    let (heading, places) = read_places(&fs::read_to_string(&arguments.places)?, honest.len())?;
+    let (heading, mut places) = read_places(&fs::read_to_string(&arguments.places)?, honest.len())?;
+    if let Some((first, last)) = arguments.rows {
+        if last >= places.len() {
+            return Err(io::Error::other(format!("--rows: the table has {} rows", places.len())));
+        }
+        places.retain(|place| (first..=last).contains(&place.index));
+    }
     let work = std::env::temp_dir().join(format!("two-readers-{}", std::process::id()));
     fs::create_dir(&work)?;
 
@@ -151,10 +172,10 @@ fn run(arguments: &Arguments) -> io::Result<bool> {
         )));
     }
 
-    let answers: Vec<(Answer, Answer)> = workers::in_parallel(&places, arguments.jobs, |index, place| {
-        in_scratch(&work.join(index.to_string()), |scratch| {
+    let answers: Vec<(Answer, Answer)> = workers::in_parallel(&places, arguments.jobs, |_, place| {
+        in_scratch(&work.join(place.index.to_string()), |scratch| {
             let proof = scratch.join("example.proof");
-            fs::write(&proof, altered(&honest, place.offset, index))?;
+            fs::write(&proof, altered(&honest, place.offset, place.index))?;
             ask(&proof, scratch)
         })
     })
@@ -181,7 +202,7 @@ fn read_places(text: &str, proof_bytes: usize) -> io::Result<(String, Vec<Place>
         .next()
         .ok_or_else(|| io::Error::other("the table of places is empty"))?;
     let mut places = Vec::new();
-    for line in lines.filter(|line| !line.is_empty()) {
+    for (index, line) in lines.filter(|line| !line.is_empty()).enumerate() {
         let first = line.split('\t').next().unwrap_or_default();
         let offset: usize = first
             .parse()
@@ -192,6 +213,7 @@ fn read_places(text: &str, proof_bytes: usize) -> io::Result<(String, Vec<Place>
             )));
         }
         places.push(Place {
+            index,
             offset,
             row: line.to_owned(),
         });
@@ -268,8 +290,8 @@ fn table(heading: &str, places: &[Place], answers: &[(Answer, Answer)]) -> Strin
     let mut text = format!(
         "{heading}\tturned byte\tturned bit\tcp_verify exit code\tcp_verify last line\tparser exit code\tparser last line\n"
     );
-    for (index, (place, (verifier, parser))) in places.iter().zip(answers).enumerate() {
-        let (byte, bit) = turned(place.offset, index);
+    for (place, (verifier, parser)) in places.iter().zip(answers) {
+        let (byte, bit) = turned(place.offset, place.index);
         let _ = writeln!(
             text,
             "{}\t{byte}\t{bit}\t{}\t{}\t{}\t{}",
@@ -325,6 +347,7 @@ mod tests {
 
     fn place(offset: usize) -> Place {
         Place {
+            index: 0,
             offset,
             row: format!("{offset}\tsecond-copy"),
         }
@@ -343,6 +366,21 @@ mod tests {
         assert!(read_places("offset\n990\n", 1000).is_err());
         assert!(read_places("offset\n968\n", 1000).is_ok());
         assert!(read_places("offset\nhere\n", 1000).is_err());
+    }
+
+    #[test]
+    fn rows_are_read_as_first_and_last_both_included() {
+        assert_eq!(parse_rows("0-181"), Some((0, 181)));
+        assert_eq!(parse_rows("182-362"), Some((182, 362)));
+        assert_eq!(parse_rows("5-5"), Some((5, 5)));
+        assert_eq!(parse_rows("9-3"), None);
+        assert_eq!(parse_rows("12"), None);
+    }
+
+    #[test]
+    fn each_place_keeps_its_number_in_the_whole_table() {
+        let (_, places) = read_places("offset\n100\n200\n300\n", 1000).unwrap();
+        assert_eq!(places.iter().map(|p| p.index).collect::<Vec<_>>(), [0, 1, 2]);
     }
 
     #[test]
