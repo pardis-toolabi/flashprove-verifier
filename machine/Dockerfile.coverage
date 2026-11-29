@@ -12,7 +12,7 @@ FROM flashprove-audit-machine-a
 # program ends; without it a coverage build does not link.
 
 USER root
-RUN apt-get update \
+RUN apt-get -o APT::Update::Error-Mode=any update \
  && apt-get install -y --no-install-recommends clang llvm libclang-rt-18-dev \
  && rm -rf /var/lib/apt/lists/*
 USER tester

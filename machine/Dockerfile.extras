@@ -16,7 +16,7 @@
 FROM flashprove-audit-machine-a-with-clang
 
 USER root
-RUN apt-get update \
+RUN apt-get -o APT::Update::Error-Mode=any update \
  && apt-get install -y --no-install-recommends python3-venv \
  && rm -rf /var/lib/apt/lists/* \
  && python3 -m venv /opt/extras \

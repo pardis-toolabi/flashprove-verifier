@@ -5,7 +5,7 @@
 # "tester", because FlashProve's README says never to run its commands as root.
 FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
 
-RUN apt-get update \
+RUN apt-get -o APT::Update::Error-Mode=any update \
  && apt-get install -y --no-install-recommends g++ make python3 unzip git curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
