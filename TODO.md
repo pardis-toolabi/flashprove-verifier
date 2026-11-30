@@ -122,7 +122,9 @@ No rented machine is needed for these.
       pyyaml, tqdm at FlashProve's pins, pytest, clang++), all six rows pass on a GitHub machine.
 - [ ] **`blocks.tests` on real hardware.** It needs 8 cores; GitHub's machines have 2. So far it
       has passed only by hand on the Mac container.
-- [ ] **The two-readers run on real hardware.** About three hours on a GitHub machine.
+- [x] **The two-readers run on real hardware.** On two GitHub machines (29 November), in two
+      halves with `rows`, as one machine would pass the six-hour limit: the joined table is the
+      same bytes as the Mac's.
 - [ ] **Two ordinary bug reports to FlashProve's authors.** Neither is a security matter. Each
       report must say how it happened and give the exact steps to see it again. Both are
       drafted in `reports/` and explained in `BUGS.md`; sending them is yours.

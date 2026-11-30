@@ -121,8 +121,11 @@ a note on the message. It is not a fault in the verdict.
   the Lean machine of Phase 5.
 - **Altered copies, not forgeries.** A prover who builds a whole proof could try to make the two
   openings of a tree disagree in a way a single turned bit cannot.
-- **One machine, and a translated one.** Both programs are deterministic and their verdicts do
-  not depend on the processor, but the run has only been made once, on the Mac's container.
+- **Two kinds of machine, one proof.** The run was made on the Mac's translated container
+  (25 November, again for rows 0 to 3 on 29 November) and on two GitHub machines (x86-64 with
+  the SHA extensions, 29 November), which ran rows 0 to 181 and 182 to 362. The two GitHub
+  halves, joined, are the same bytes as the Mac's table: the same bytes turned, the same bits,
+  the same last lines from both readers.
 
 ## Repeat it
 
@@ -134,3 +137,6 @@ machine/container.sh python3 -m fpaudit run plans/phase6-two-readers.toml
 
 About an hour on a 14-core machine: each copy is a full-size check by `cp_verify` and a full
 parse.
+On a GitHub machine (two cores) the whole table takes about eight hours, past a job's limit of
+six; the plan variable `rows` runs part of it, for example `--set rows=0-181`. The tables of the
+two GitHub halves are in [`two-readers/github-hosted-runner/`](two-readers/github-hosted-runner/).
