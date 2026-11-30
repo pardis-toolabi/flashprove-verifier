@@ -1,0 +1,2 @@
+the honest proof (18779540 bytes): cp_verify: YES; the parser: PARSED: 3 files
+182 altered copies: cp_verify refused 182, the parser refused 182, both refused 182

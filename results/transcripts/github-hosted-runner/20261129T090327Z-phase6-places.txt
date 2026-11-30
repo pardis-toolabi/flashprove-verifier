@@ -1,0 +1,1 @@
+FOUND: 276 digests (8832 bytes) that only cp_verify needs, in 2 of the 99 trees: 189 computed-by-lean, 87 second-copy; 16 of them leave no entry in the parsed form; with the 87 first copies, 363 rows
