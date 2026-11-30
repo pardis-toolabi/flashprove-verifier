@@ -19,6 +19,11 @@
 //! `--tables` is the folder of public tables that `tools/parser/parse_files.sh`
 //! makes for the set's configuration.
 //!
+//! `--policy` is given to `cp_verify` as its `-policy`, for a set whose parameter
+//! file sets another policy than exact match (`examples/full-size-clipped-gap`):
+//! without it `cp_verify` refuses every file at once, before reading the proof.
+//! There its yes is `WITHIN LIMITS: ...` instead of `YES`. The parser takes no policy.
+//!
 //! It writes the rows of `--places` to `--out`, each followed by what the two
 //! readers said, and ends with one line of totals. Exit code 0: both readers
 //! took the honest proof and refused every copy. 1: some copy was not refused
@@ -32,7 +37,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
 
 const USAGE: &str = "usage: two-readers --verifier FILE --parser FILE --tables DIR --set DIR --places FILE --out FILE \
-                     [--jobs N] [--rows FIRST-LAST]";
+                     [--jobs N] [--rows FIRST-LAST] [--policy VALUE]";
 
 /// The places are Merkle digests: 32 bytes each.
 const DIGEST_BYTES: usize = 32;
@@ -47,6 +52,8 @@ struct Arguments {
     jobs: usize,
     /// The rows of --places to try, counted from 0, both ends included. All of them if not given.
     rows: Option<(usize, usize)>,
+    /// Given to `cp_verify` as `-policy`.
+    policy: Option<String>,
 }
 
 /// One row of the table of places: its number in the whole table, where it is, and the row as it
@@ -82,7 +89,10 @@ enum Reader {
 impl Reader {
     fn took(self, answer: &Answer) -> bool {
         match self {
-            Reader::Verifier => answer.exit_code == Some(0) && answer.last_line == "YES",
+            Reader::Verifier => {
+                answer.exit_code == Some(0)
+                    && (answer.last_line == "YES" || answer.last_line.starts_with("WITHIN LIMITS: "))
+            }
             Reader::Parser => answer.exit_code == Some(0) && answer.last_line.starts_with("PARSED: "),
         }
     }
@@ -115,6 +125,7 @@ fn parse_arguments(mut words: impl Iterator<Item = String>) -> Option<Arguments>
     let (mut verifier, mut parser, mut tables, mut set, mut places, mut out) = (None, None, None, None, None, None);
     let mut jobs = workers::available();
     let mut rows = None;
+    let mut policy = None;
     while let Some(word) = words.next() {
         let mut path = || words.next().map(PathBuf::from);
         match word.as_str() {
@@ -126,6 +137,7 @@ fn parse_arguments(mut words: impl Iterator<Item = String>) -> Option<Arguments>
             "--out" => out = path(),
             "--jobs" => jobs = words.next()?.parse().ok().filter(|&jobs| jobs > 0)?,
             "--rows" => rows = Some(parse_rows(&words.next()?)?),
+            "--policy" => policy = Some(words.next()?),
             _ => return None,
         }
     }
@@ -138,6 +150,7 @@ fn parse_arguments(mut words: impl Iterator<Item = String>) -> Option<Arguments>
         out: out?,
         jobs,
         rows,
+        policy,
     })
 }
 
@@ -253,6 +266,9 @@ fn ask_both(arguments: &Arguments, proof: &Path, scratch: &Path) -> io::Result<(
         .arg(set.join("example.y"))
         .arg(proof)
         .args(["-id", id.trim(), "-q"]);
+    if let Some(policy) = &arguments.policy {
+        verifier.args(["-policy", policy]);
+    }
 
     let parsed = scratch.join("parsed");
     fs::DirBuilder::new().mode(0o700).create(&parsed)?;
@@ -402,6 +418,11 @@ mod tests {
     #[test]
     fn each_reader_has_its_own_yes_and_no() {
         assert!(Reader::Verifier.took(&answer(0, "YES")));
+        assert!(Reader::Verifier.took(&answer(
+            0,
+            "WITHIN LIMITS: clipped-gap C=25856 theta=512 cap=1 s=15 sh=8"
+        )));
+        assert!(!Reader::Verifier.took(&answer(1, "NO: policy")));
         assert!(Reader::Verifier.refused(&answer(1, "NO: proof-refused")));
         assert!(!Reader::Verifier.refused(&answer(5, "NOT CHECKED: internal-stage")));
         assert!(Reader::Parser.took(&answer(0, "PARSED: 3 files")));
