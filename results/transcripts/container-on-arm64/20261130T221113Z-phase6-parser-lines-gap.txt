@@ -1,0 +1,4 @@
+key.bin: 3293720 bytes -> key.parsed.bin: 4249512 bytes, sha256 b0c424b1604ad91a9b26ed84604b9f5f0f6aa54f7a63e733d333f87e32c69103; rounds 18851 | 68 | 30; 2048 stored answers; 21 roots sent; 21 trees opened at 1140 leaves; weight tables opened at 62 leaves; 24 openings
+leaf/0.bin: 2943992 bytes -> leaf-0.parsed.bin: 3104656 bytes, sha256 3216d84e1d5e9345c8e3df09dab85ea33e9cfafc9228b28004c7feedd59f7a97; rounds 41; 2048 stored answers; 5 roots sent; 5 trees opened at 284 leaves; weight tables opened at 62 + 62 leaves; 7 openings
+the proof file: 18762484 bytes -> proof.parsed.bin: 25969024 bytes, sha256 11f657060a5f63450386d6221ea361e4d7b8404a49ebe6e4c7d783b023af1910; rounds 48293 | 68 | 30; 2048 stored answers; 98 roots sent; 98 trees opened at 17973 leaves; weight tables opened at 64 leaves; 101 openings
+PARSED: 3 files

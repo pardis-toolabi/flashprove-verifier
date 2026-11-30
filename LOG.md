@@ -10756,3 +10756,103 @@ git status --porcelain | wc -l
 | full output | [results/transcripts/github-hosted-runner/20261129T133358Z-phase6-checkout-unchanged.txt](results/transcripts/github-hosted-runner/20261129T133358Z-phase6-checkout-unchanged.txt) |
 | set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261129T133358Z-phase6-checkout-unchanged` |
 
+
+### Phase 6 · FlashProve's parser on the honest proof of the second set — as expected
+
+```sh
+E=examples/full-size-clipped-gap
+mkdir -p ~/two-readers
+tools/parser/parse_files.sh $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK"
+```
+
+| | |
+|---|---|
+| when | 2026-11-30T22:09:45+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `PARSED AND READ BACK: /home/tester/two-readers/20261130T220945Z-phase6-parse-honest-gap/parsed` |
+| wall time | 88.7 s |
+| full output | [results/transcripts/container-on-arm64/20261130T220945Z-phase6-parse-honest-gap.txt](results/transcripts/container-on-arm64/20261130T220945Z-phase6-parse-honest-gap.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T220945Z-phase6-parse-honest-gap` |
+
+
+### Phase 6 · The parser's own list of every item of the second set's proof — as expected
+
+```sh
+E=examples/full-size-clipped-gap
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest-gap/tables | tail -1)
+mkdir -m 700 -p "$FPAUDIT_WORK"
+python3 -B tools/parser/parse_files.py "${tables:?no tables: run the step parse-honest-gap}" $E/config $E/ivk $E/example.req $E/example.proof "$FPAUDIT_WORK" --lines
+```
+
+| | |
+|---|---|
+| when | 2026-11-30T22:11:13+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `PARSED: 3 files` |
+| wall time | 48.1 s |
+| full output | [results/transcripts/container-on-arm64/20261130T221113Z-phase6-parser-lines-gap.txt](results/transcripts/container-on-arm64/20261130T221113Z-phase6-parser-lines-gap.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T221113Z-phase6-parser-lines-gap` |
+
+
+### Phase 6 · Find the digests of the trees that are opened twice, at the second set — as expected
+
+```sh
+lines=$(ls ~/two-readers/*-phase6-parser-lines-gap/proof.lines.jsonl | tail -1)
+python3 -B "$FPAUDIT_REPO/tools/twice_opened_digests.py" . "${lines:?no lines: run the step parser-lines-gap}" examples/full-size-clipped-gap/example.proof "$FPAUDIT_KEEP/places.tsv"
+```
+
+| | |
+|---|---|
+| when | 2026-11-30T22:12:01+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `FOUND: 250 digests (8000 bytes) that only cp_verify needs, in 2 of the 99 trees: 188 computed-by-lean, 62 second-copy; 0 of them leave no entry in the parsed form; with the 62 first copies, 312 rows` |
+| wall time | 4.8 s |
+| full output | [results/transcripts/container-on-arm64/20261130T221201Z-phase6-places-gap.txt](results/transcripts/container-on-arm64/20261130T221201Z-phase6-places-gap.txt) |
+| kept files | [results/kept/container-on-arm64/20261130T221201Z-phase6-places-gap](results/kept/container-on-arm64/20261130T221201Z-phase6-places-gap) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T221201Z-phase6-places-gap` |
+
+
+### Phase 6 · One bit turned in each digest of the second set: cp_verify and the parser on every copy — DIFFERS FROM THE DOCS
+
+```sh
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest-gap/tables | tail -1)
+places=$(ls "$FPAUDIT_REPO/results/kept/$FPAUDIT_MACHINE"/*-phase6-places-gap/places.tsv | tail -1)
+mkdir -p "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE"
+part=(); out=readers-gap.tsv; if [ -n "" ]; then part=(--rows ""); out="readers-gap-rows-.tsv"; fi
+"$FPAUDIT_REPO/target/linux/release/two-readers" --verifier bin/cp_verify --parser tools/parser/parse_files.py \
+  --tables "${tables:?}" --set examples/full-size-clipped-gap --policy clipped-gap,25856,512,1,15,8 \
+  --places "${places:?}" "${part[@]}" \
+  --out "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE/$out"
+```
+
+| | |
+|---|---|
+| when | 2026-11-30T22:12:06+00:00 |
+| machine | container-on-arm64 |
+| exit code | 1 |
+| last line | `312 altered copies: cp_verify refused 310, the parser refused 312, both refused 310` |
+| wall time | 2568.3 s |
+| expected | exit code 0; last line matching `^(\d+) altered copies: cp_verify refused \1, the parser refused \1, both refused \1$` |
+| full output | [results/transcripts/container-on-arm64/20261130T221206Z-phase6-two-readers-gap.txt](results/transcripts/container-on-arm64/20261130T221206Z-phase6-two-readers-gap.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T221206Z-phase6-two-readers-gap` |
+
+
+### Phase 6 · Nothing in the checkout was changed — as expected
+
+```sh
+git status --porcelain | wc -l
+```
+
+| | |
+|---|---|
+| when | 2026-11-30T22:54:54+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `0` |
+| wall time | 0.3 s |
+| full output | [results/transcripts/container-on-arm64/20261130T225454Z-phase6-checkout-unchanged.txt](results/transcripts/container-on-arm64/20261130T225454Z-phase6-checkout-unchanged.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T225454Z-phase6-checkout-unchanged` |
+

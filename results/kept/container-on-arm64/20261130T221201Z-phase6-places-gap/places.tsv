@@ -1,0 +1,313 @@
+offset	kind	tree	parsed entry	chain	round	opening	level	node	offset of the other copy
+17962620	computed-by-lean	order-85	yes	shared	19	1	13	6183	
+17964060	computed-by-lean	order-85	yes	shared	19	1	12	711	
+17965660	first-copy	order-85	yes	shared	19	1	12	3090	18260124
+17967100	first-copy	order-85	yes	shared	19	1	11	354	18260796
+17968284	computed-by-lean	order-85	yes	shared	19	1	11	1152	
+17968668	computed-by-lean	order-85	yes	shared	19	1	11	1522	
+17968764	first-copy	order-85	yes	shared	19	1	11	1544	18261692
+17969084	computed-by-lean	order-85	yes	shared	19	1	11	1776	
+17969852	computed-by-lean	order-85	yes	shared	19	1	10	72	
+17970140	first-copy	order-85	yes	shared	19	1	10	176	18262396
+17970716	computed-by-lean	order-85	yes	shared	19	1	10	356	
+17971068	computed-by-lean	order-85	yes	shared	19	1	10	490	
+17971164	computed-by-lean	order-85	yes	shared	19	1	10	538	
+17971260	first-copy	order-85	yes	shared	19	1	10	577	18263004
+17971580	first-copy	order-85	yes	shared	19	1	10	760	18263260
+17971676	first-copy	order-85	yes	shared	19	1	10	773	18263292
+17972348	computed-by-lean	order-85	yes	shared	19	1	9	2	
+17972508	computed-by-lean	order-85	yes	shared	19	1	9	30	
+17972572	first-copy	order-85	yes	shared	19	1	9	37	18263740
+17972636	computed-by-lean	order-85	yes	shared	19	1	9	42	
+17973372	first-copy	order-85	yes	shared	19	1	9	179	18264156
+17973404	computed-by-lean	order-85	yes	shared	19	1	9	191	
+17973660	computed-by-lean	order-85	yes	shared	19	1	9	244	
+17973692	first-copy	order-85	yes	shared	19	1	9	268	18264316
+17973788	first-copy	order-85	yes	shared	19	1	9	289	18264412
+17973916	computed-by-lean	order-85	yes	shared	19	1	9	334	
+17974076	first-copy	order-85	yes	shared	19	1	9	381	18264668
+17974108	first-copy	order-85	yes	shared	19	1	9	387	18264700
+17974396	first-copy	order-85	yes	shared	19	1	9	445	18264924
+17974524	computed-by-lean	order-85	yes	shared	19	1	9	460	
+17974556	computed-by-lean	order-85	yes	shared	19	1	9	462	
+17974844	computed-by-lean	order-85	yes	shared	19	1	8	4	
+17974876	computed-by-lean	order-85	yes	shared	19	1	8	6	
+17974940	first-copy	order-85	yes	shared	19	1	8	14	18265116
+17974972	first-copy	order-85	yes	shared	19	1	8	19	18265148
+17975004	computed-by-lean	order-85	yes	shared	19	1	8	22	
+17975068	computed-by-lean	order-85	yes	shared	19	1	8	26	
+17975164	first-copy	order-85	yes	shared	19	1	8	45	18265340
+17975484	computed-by-lean	order-85	yes	shared	19	1	8	90	
+17975516	first-copy	order-85	yes	shared	19	1	8	94	18265500
+17975708	computed-by-lean	order-85	yes	shared	19	1	8	123	
+17975772	first-copy	order-85	yes	shared	19	1	8	135	18265628
+17975964	first-copy	order-85	yes	shared	19	1	8	166	18265852
+17976028	computed-by-lean	order-85	yes	shared	19	1	8	176	
+17976124	first-copy	order-85	yes	shared	19	1	8	191	18265980
+17976252	computed-by-lean	order-85	yes	shared	19	1	8	210	
+17976348	first-copy	order-85	yes	shared	19	1	8	223	18266108
+17976668	first-copy	order-85	yes	shared	19	1	7	6	18266172
+17976700	computed-by-lean	order-85	yes	shared	19	1	7	14	
+17976732	computed-by-lean	order-85	yes	shared	19	1	7	16	
+17976764	computed-by-lean	order-85	yes	shared	19	1	7	20	
+17976828	computed-by-lean	order-85	yes	shared	19	1	7	30	
+17976860	computed-by-lean	order-85	yes	shared	19	1	7	34	
+17976892	computed-by-lean	order-85	yes	shared	19	1	7	38	
+17976956	first-copy	order-85	yes	shared	19	1	7	46	18266492
+17977052	first-copy	order-85	yes	shared	19	1	7	66	18266652
+17977084	first-copy	order-85	yes	shared	19	1	7	73	18266684
+17977148	computed-by-lean	order-85	yes	shared	19	1	7	80	
+17977180	computed-by-lean	order-85	yes	shared	19	1	7	85	
+17977212	computed-by-lean	order-85	yes	shared	19	1	7	89	
+17977244	first-copy	order-85	yes	shared	19	1	7	94	18266812
+17977308	computed-by-lean	order-85	yes	shared	19	1	7	104	
+17977340	first-copy	order-85	yes	shared	19	1	7	110	18266940
+17977500	first-copy	order-85	yes	shared	19	1	6	9	18267036
+17977564	first-copy	order-85	yes	shared	19	1	6	14	18267068
+17977596	computed-by-lean	order-85	yes	shared	19	1	6	26	
+17977628	computed-by-lean	order-85	yes	shared	19	1	6	31	
+17977660	computed-by-lean	order-85	yes	shared	19	1	6	34	
+17977692	first-copy	order-85	yes	shared	19	1	6	43	18267356
+17977724	first-copy	order-85	yes	shared	19	1	6	45	18267388
+17977756	computed-by-lean	order-85	yes	shared	19	1	6	50	
+17977788	computed-by-lean	order-85	yes	shared	19	1	6	53	
+17977852	computed-by-lean	order-85	yes	shared	19	1	5	12	
+17977884	computed-by-lean	order-85	yes	shared	19	1	5	19	
+18245820	computed-by-lean	order-84	yes	shared	51	0	12	1993	
+18247388	first-copy	order-84	yes	shared	51	0	11	997	18551756
+18248092	computed-by-lean	order-84	yes	shared	51	0	10	49	
+18248700	computed-by-lean	order-84	yes	shared	51	0	10	429	
+18248764	computed-by-lean	order-84	yes	shared	51	0	10	455	
+18248860	first-copy	order-84	yes	shared	51	0	10	499	18553452
+18249596	first-copy	order-84	yes	shared	51	0	9	25	18554348
+18249628	computed-by-lean	order-84	yes	shared	51	0	9	37	
+18249660	computed-by-lean	order-84	yes	shared	51	0	9	40	
+18249948	computed-by-lean	order-84	yes	shared	51	0	9	117	
+18250012	computed-by-lean	order-84	yes	shared	51	0	9	149	
+18250204	first-copy	order-84	yes	shared	51	0	9	215	18554956
+18250268	first-copy	order-84	yes	shared	51	0	9	226	18555020
+18250300	computed-by-lean	order-84	yes	shared	51	0	9	232	
+18250876	computed-by-lean	order-84	yes	shared	51	0	9	481	
+18251004	first-copy	order-84	yes	shared	51	0	8	13	18555916
+18251036	first-copy	order-84	yes	shared	51	0	8	19	18555980
+18251068	first-copy	order-84	yes	shared	51	0	8	21	18556012
+18251100	computed-by-lean	order-84	yes	shared	51	0	8	22	
+18251228	computed-by-lean	order-84	yes	shared	51	0	8	36	
+18251292	first-copy	order-84	yes	shared	51	0	8	59	18556268
+18251356	first-copy	order-84	yes	shared	51	0	8	75	18556364
+18251420	computed-by-lean	order-84	yes	shared	51	0	8	85	
+18251548	first-copy	order-84	yes	shared	51	0	8	106	18556524
+18251580	computed-by-lean	order-84	yes	shared	51	0	8	108	
+18251612	first-copy	order-84	yes	shared	51	0	8	112	18556588
+18251644	first-copy	order-84	yes	shared	51	0	8	117	18556620
+18251676	computed-by-lean	order-84	yes	shared	51	0	8	123	
+18251708	first-copy	order-84	yes	shared	51	0	8	125	18556684
+18251804	computed-by-lean	order-84	yes	shared	51	0	8	140	
+18251836	computed-by-lean	order-84	yes	shared	51	0	8	153	
+18251996	computed-by-lean	order-84	yes	shared	51	0	8	198	
+18252092	computed-by-lean	order-84	yes	shared	51	0	8	222	
+18252188	first-copy	order-84	yes	shared	51	0	8	241	18557260
+18252284	first-copy	order-84	yes	shared	51	0	7	7	18557420
+18252316	computed-by-lean	order-84	yes	shared	51	0	7	8	
+18252412	computed-by-lean	order-84	yes	shared	51	0	7	28	
+18252476	computed-by-lean	order-84	yes	shared	51	0	7	36	
+18252540	computed-by-lean	order-84	yes	shared	51	0	7	43	
+18252572	computed-by-lean	order-84	yes	shared	51	0	7	45	
+18252636	computed-by-lean	order-84	yes	shared	51	0	7	48	
+18252668	first-copy	order-84	yes	shared	51	0	7	52	18557644
+18252700	first-copy	order-84	yes	shared	51	0	7	55	18557676
+18252732	first-copy	order-84	yes	shared	51	0	7	57	18557708
+18252764	first-copy	order-84	yes	shared	51	0	7	59	18557740
+18252796	first-copy	order-84	yes	shared	51	0	7	60	18557772
+18252860	first-copy	order-84	yes	shared	51	0	7	71	18557900
+18252892	first-copy	order-84	yes	shared	51	0	7	77	18557996
+18252956	computed-by-lean	order-84	yes	shared	51	0	7	85	
+18253052	computed-by-lean	order-84	yes	shared	51	0	7	98	
+18253148	computed-by-lean	order-84	yes	shared	51	0	7	104	
+18253180	first-copy	order-84	yes	shared	51	0	7	110	18558188
+18253212	first-copy	order-84	yes	shared	51	0	7	121	18558252
+18253244	computed-by-lean	order-84	yes	shared	51	0	7	127	
+18253276	computed-by-lean	order-84	yes	shared	51	0	6	0	
+18253308	computed-by-lean	order-84	yes	shared	51	0	6	8	
+18253340	computed-by-lean	order-84	yes	shared	51	0	6	10	
+18253372	first-copy	order-84	yes	shared	51	0	6	19	18558572
+18253404	first-copy	order-84	yes	shared	51	0	6	25	18558668
+18253436	first-copy	order-84	yes	shared	51	0	6	39	18558732
+18253468	computed-by-lean	order-84	yes	shared	51	0	6	41	
+18253500	computed-by-lean	order-84	yes	shared	51	0	6	43	
+18253532	computed-by-lean	order-84	yes	shared	51	0	6	48	
+18253564	first-copy	order-84	yes	shared	51	0	6	53	18558828
+18253596	first-copy	order-84	yes	shared	51	0	6	54	18558860
+18253628	computed-by-lean	order-84	yes	shared	51	0	6	59	
+18253660	computed-by-lean	order-84	yes	shared	51	0	6	61	
+18253692	computed-by-lean	order-84	yes	shared	51	0	6	62	
+18253724	computed-by-lean	order-84	yes	shared	51	0	5	6	
+18253756	computed-by-lean	order-84	yes	shared	51	0	5	8	
+18253788	computed-by-lean	order-84	yes	shared	51	0	5	16	
+18253820	computed-by-lean	order-84	yes	shared	51	0	5	18	
+18253852	computed-by-lean	order-84	yes	shared	51	0	5	22	
+18253884	computed-by-lean	order-84	yes	shared	51	0	5	28	
+18258492	computed-by-lean	order-85	yes	shared	51	1	13	6182	
+18259228	computed-by-lean	order-85	yes	shared	51	1	12	710	
+18260124	second-copy	order-85	yes	shared	51	1	12	3090	17965660
+18260796	second-copy	order-85	yes	shared	51	1	11	354	17967100
+18261404	computed-by-lean	order-85	yes	shared	51	1	11	1153	
+18261660	computed-by-lean	order-85	yes	shared	51	1	11	1523	
+18261692	second-copy	order-85	yes	shared	51	1	11	1544	17968764
+18261916	computed-by-lean	order-85	yes	shared	51	1	11	1777	
+18262140	computed-by-lean	order-85	yes	shared	51	1	10	73	
+18262396	second-copy	order-85	yes	shared	51	1	10	176	17970140
+18262556	computed-by-lean	order-85	yes	shared	51	1	10	357	
+18262780	computed-by-lean	order-85	yes	shared	51	1	10	491	
+18262908	computed-by-lean	order-85	yes	shared	51	1	10	539	
+18263004	second-copy	order-85	yes	shared	51	1	10	577	17971260
+18263260	second-copy	order-85	yes	shared	51	1	10	760	17971580
+18263292	second-copy	order-85	yes	shared	51	1	10	773	17971676
+18263516	computed-by-lean	order-85	yes	shared	51	1	10	889	
+18263612	computed-by-lean	order-85	yes	shared	51	1	9	3	
+18263708	computed-by-lean	order-85	yes	shared	51	1	9	31	
+18263740	second-copy	order-85	yes	shared	51	1	9	37	17972572
+18263772	computed-by-lean	order-85	yes	shared	51	1	9	43	
+18263996	computed-by-lean	order-85	yes	shared	51	1	9	89	
+18264156	second-copy	order-85	yes	shared	51	1	9	179	17973372
+18264220	computed-by-lean	order-85	yes	shared	51	1	9	190	
+18264316	second-copy	order-85	yes	shared	51	1	9	268	17973692
+18264412	second-copy	order-85	yes	shared	51	1	9	289	17973788
+18264540	computed-by-lean	order-85	yes	shared	51	1	9	335	
+18264668	second-copy	order-85	yes	shared	51	1	9	381	17974076
+18264700	second-copy	order-85	yes	shared	51	1	9	387	17974108
+18264924	second-copy	order-85	yes	shared	51	1	9	445	17974396
+18264956	computed-by-lean	order-85	yes	shared	51	1	9	461	
+18264988	computed-by-lean	order-85	yes	shared	51	1	9	463	
+18265020	computed-by-lean	order-85	yes	shared	51	1	8	0	
+18265052	computed-by-lean	order-85	yes	shared	51	1	8	5	
+18265084	computed-by-lean	order-85	yes	shared	51	1	8	7	
+18265116	second-copy	order-85	yes	shared	51	1	8	14	17974940
+18265148	second-copy	order-85	yes	shared	51	1	8	19	17974972
+18265180	computed-by-lean	order-85	yes	shared	51	1	8	20	
+18265212	computed-by-lean	order-85	yes	shared	51	1	8	23	
+18265244	computed-by-lean	order-85	yes	shared	51	1	8	27	
+18265340	second-copy	order-85	yes	shared	51	1	8	45	17975164
+18265436	computed-by-lean	order-85	yes	shared	51	1	8	88	
+18265468	computed-by-lean	order-85	yes	shared	51	1	8	91	
+18265500	second-copy	order-85	yes	shared	51	1	8	94	17975516
+18265628	second-copy	order-85	yes	shared	51	1	8	135	17975772
+18265724	computed-by-lean	order-85	yes	shared	51	1	8	145	
+18265852	second-copy	order-85	yes	shared	51	1	8	166	17975964
+18265916	computed-by-lean	order-85	yes	shared	51	1	8	177	
+18265980	second-copy	order-85	yes	shared	51	1	8	191	17976124
+18266012	computed-by-lean	order-85	yes	shared	51	1	8	192	
+18266044	computed-by-lean	order-85	yes	shared	51	1	8	211	
+18266108	second-copy	order-85	yes	shared	51	1	8	223	17976348
+18266140	computed-by-lean	order-85	yes	shared	51	1	7	1	
+18266172	second-copy	order-85	yes	shared	51	1	7	6	17976668
+18266204	computed-by-lean	order-85	yes	shared	51	1	7	8	
+18266236	computed-by-lean	order-85	yes	shared	51	1	7	12	
+18266268	computed-by-lean	order-85	yes	shared	51	1	7	15	
+18266300	computed-by-lean	order-85	yes	shared	51	1	7	17	
+18266332	computed-by-lean	order-85	yes	shared	51	1	7	21	
+18266364	computed-by-lean	order-85	yes	shared	51	1	7	23	
+18266396	computed-by-lean	order-85	yes	shared	51	1	7	31	
+18266428	computed-by-lean	order-85	yes	shared	51	1	7	35	
+18266460	computed-by-lean	order-85	yes	shared	51	1	7	39	
+18266492	second-copy	order-85	yes	shared	51	1	7	46	17976956
+18266588	computed-by-lean	order-85	yes	shared	51	1	7	60	
+18266652	second-copy	order-85	yes	shared	51	1	7	66	17977052
+18266684	second-copy	order-85	yes	shared	51	1	7	73	17977084
+18266716	computed-by-lean	order-85	yes	shared	51	1	7	81	
+18266748	computed-by-lean	order-85	yes	shared	51	1	7	82	
+18266780	computed-by-lean	order-85	yes	shared	51	1	7	84	
+18266812	second-copy	order-85	yes	shared	51	1	7	94	17977244
+18266844	computed-by-lean	order-85	yes	shared	51	1	7	97	
+18266940	second-copy	order-85	yes	shared	51	1	7	110	17977340
+18266972	computed-by-lean	order-85	yes	shared	51	1	7	114	
+18267004	computed-by-lean	order-85	yes	shared	51	1	6	2	
+18267036	second-copy	order-85	yes	shared	51	1	6	9	17977500
+18267068	second-copy	order-85	yes	shared	51	1	6	14	17977564
+18267100	computed-by-lean	order-85	yes	shared	51	1	6	16	
+18267132	computed-by-lean	order-85	yes	shared	51	1	6	18	
+18267196	computed-by-lean	order-85	yes	shared	51	1	6	27	
+18267228	computed-by-lean	order-85	yes	shared	51	1	6	32	
+18267260	computed-by-lean	order-85	yes	shared	51	1	6	35	
+18267292	computed-by-lean	order-85	yes	shared	51	1	6	37	
+18267356	second-copy	order-85	yes	shared	51	1	6	43	17977692
+18267388	second-copy	order-85	yes	shared	51	1	6	45	17977724
+18267420	computed-by-lean	order-85	yes	shared	51	1	6	46	
+18267452	computed-by-lean	order-85	yes	shared	51	1	6	49	
+18267484	computed-by-lean	order-85	yes	shared	51	1	6	51	
+18267516	computed-by-lean	order-85	yes	shared	51	1	6	54	
+18267548	computed-by-lean	order-85	yes	shared	51	1	6	56	
+18267580	computed-by-lean	order-85	yes	shared	51	1	5	6	
+18267612	computed-by-lean	order-85	yes	shared	51	1	5	10	
+18267644	computed-by-lean	order-85	yes	shared	51	1	5	14	
+18267676	computed-by-lean	order-85	yes	shared	51	1	5	29	
+18267708	computed-by-lean	order-85	yes	shared	51	1	4	15	
+18549996	computed-by-lean	order-84	yes	second	9	2	12	1992	
+18551756	second-copy	order-84	yes	second	9	2	11	997	18247388
+18552716	computed-by-lean	order-84	yes	second	9	2	10	48	
+18553292	computed-by-lean	order-84	yes	second	9	2	10	428	
+18553356	computed-by-lean	order-84	yes	second	9	2	10	454	
+18553452	second-copy	order-84	yes	second	9	2	10	499	18248860
+18554348	second-copy	order-84	yes	second	9	2	9	25	18249596
+18554412	computed-by-lean	order-84	yes	second	9	2	9	36	
+18554444	computed-by-lean	order-84	yes	second	9	2	9	41	
+18554700	computed-by-lean	order-84	yes	second	9	2	9	116	
+18554796	computed-by-lean	order-84	yes	second	9	2	9	148	
+18554956	second-copy	order-84	yes	second	9	2	9	215	18250204
+18555020	second-copy	order-84	yes	second	9	2	9	226	18250268
+18555052	computed-by-lean	order-84	yes	second	9	2	9	233	
+18555116	computed-by-lean	order-84	yes	second	9	2	9	248	
+18555756	computed-by-lean	order-84	yes	second	9	2	9	480	
+18555916	second-copy	order-84	yes	second	9	2	8	13	18251004
+18555980	second-copy	order-84	yes	second	9	2	8	19	18251036
+18556012	second-copy	order-84	yes	second	9	2	8	21	18251068
+18556044	computed-by-lean	order-84	yes	second	9	2	8	23	
+18556140	computed-by-lean	order-84	yes	second	9	2	8	37	
+18556268	second-copy	order-84	yes	second	9	2	8	59	18251292
+18556364	second-copy	order-84	yes	second	9	2	8	75	18251356
+18556396	computed-by-lean	order-84	yes	second	9	2	8	84	
+18556524	second-copy	order-84	yes	second	9	2	8	106	18251548
+18556556	computed-by-lean	order-84	yes	second	9	2	8	109	
+18556588	second-copy	order-84	yes	second	9	2	8	112	18251612
+18556620	second-copy	order-84	yes	second	9	2	8	117	18251644
+18556652	computed-by-lean	order-84	yes	second	9	2	8	122	
+18556684	second-copy	order-84	yes	second	9	2	8	125	18251708
+18556780	computed-by-lean	order-84	yes	second	9	2	8	141	
+18556876	computed-by-lean	order-84	yes	second	9	2	8	152	
+18557132	computed-by-lean	order-84	yes	second	9	2	8	199	
+18557164	computed-by-lean	order-84	yes	second	9	2	8	223	
+18557260	second-copy	order-84	yes	second	9	2	8	241	18252188
+18557420	second-copy	order-84	yes	second	9	2	7	7	18252284
+18557452	computed-by-lean	order-84	yes	second	9	2	7	19	
+18557580	computed-by-lean	order-84	yes	second	9	2	7	44	
+18557612	computed-by-lean	order-84	yes	second	9	2	7	49	
+18557644	second-copy	order-84	yes	second	9	2	7	52	18252668
+18557676	second-copy	order-84	yes	second	9	2	7	55	18252700
+18557708	second-copy	order-84	yes	second	9	2	7	57	18252732
+18557740	second-copy	order-84	yes	second	9	2	7	59	18252764
+18557772	second-copy	order-84	yes	second	9	2	7	60	18252796
+18557804	computed-by-lean	order-84	yes	second	9	2	7	63	
+18557900	second-copy	order-84	yes	second	9	2	7	71	18252860
+18557996	second-copy	order-84	yes	second	9	2	7	77	18252892
+18558060	computed-by-lean	order-84	yes	second	9	2	7	84	
+18558156	computed-by-lean	order-84	yes	second	9	2	7	105	
+18558188	second-copy	order-84	yes	second	9	2	7	110	18253180
+18558252	second-copy	order-84	yes	second	9	2	7	121	18253212
+18558348	computed-by-lean	order-84	yes	second	9	2	7	126	
+18558380	computed-by-lean	order-84	yes	second	9	2	6	1	
+18558412	computed-by-lean	order-84	yes	second	9	2	6	2	
+18558444	computed-by-lean	order-84	yes	second	9	2	6	11	
+18558508	computed-by-lean	order-84	yes	second	9	2	6	15	
+18558572	second-copy	order-84	yes	second	9	2	6	19	18253372
+18558604	computed-by-lean	order-84	yes	second	9	2	6	20	
+18558636	computed-by-lean	order-84	yes	second	9	2	6	23	
+18558668	second-copy	order-84	yes	second	9	2	6	25	18253404
+18558700	computed-by-lean	order-84	yes	second	9	2	6	34	
+18558732	second-copy	order-84	yes	second	9	2	6	39	18253436
+18558764	computed-by-lean	order-84	yes	second	9	2	6	40	
+18558828	second-copy	order-84	yes	second	9	2	6	53	18253564
+18558860	second-copy	order-84	yes	second	9	2	6	54	18253596
+18558924	computed-by-lean	order-84	yes	second	9	2	6	58	
+18558956	computed-by-lean	order-84	yes	second	9	2	5	3	
+18558988	computed-by-lean	order-84	yes	second	9	2	5	23	
+18559020	computed-by-lean	order-84	yes	second	9	2	5	25	

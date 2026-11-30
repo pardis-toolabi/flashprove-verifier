@@ -1,0 +1,313 @@
+offset	kind	tree	parsed entry	chain	round	opening	level	node	offset of the other copy	turned byte	turned bit	cp_verify exit code	cp_verify last line	parser exit code	parser last line
+17962620	computed-by-lean	order-85	yes	shared	19	1	13	6183		17962620	0	5	NOT CHECKED: internal-stage	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17964060	computed-by-lean	order-85	yes	shared	19	1	12	711		17964061	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17965660	first-copy	order-85	yes	shared	19	1	12	3090	18260124	17965662	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17967100	first-copy	order-85	yes	shared	19	1	11	354	18260796	17967103	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17968284	computed-by-lean	order-85	yes	shared	19	1	11	1152		17968288	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17968668	computed-by-lean	order-85	yes	shared	19	1	11	1522		17968673	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17968764	first-copy	order-85	yes	shared	19	1	11	1544	18261692	17968770	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17969084	computed-by-lean	order-85	yes	shared	19	1	11	1776		17969091	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17969852	computed-by-lean	order-85	yes	shared	19	1	10	72		17969860	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17970140	first-copy	order-85	yes	shared	19	1	10	176	18262396	17970149	1	5	NOT CHECKED: internal-stage	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17970716	computed-by-lean	order-85	yes	shared	19	1	10	356		17970726	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971068	computed-by-lean	order-85	yes	shared	19	1	10	490		17971079	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971164	computed-by-lean	order-85	yes	shared	19	1	10	538		17971176	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971260	first-copy	order-85	yes	shared	19	1	10	577	18263004	17971273	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971580	first-copy	order-85	yes	shared	19	1	10	760	18263260	17971594	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971676	first-copy	order-85	yes	shared	19	1	10	773	18263292	17971691	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17972348	computed-by-lean	order-85	yes	shared	19	1	9	2		17972364	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17972508	computed-by-lean	order-85	yes	shared	19	1	9	30		17972525	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17972572	first-copy	order-85	yes	shared	19	1	9	37	18263740	17972590	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17972636	computed-by-lean	order-85	yes	shared	19	1	9	42		17972655	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17973372	first-copy	order-85	yes	shared	19	1	9	179	18264156	17973392	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17973404	computed-by-lean	order-85	yes	shared	19	1	9	191		17973425	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17973660	computed-by-lean	order-85	yes	shared	19	1	9	244		17973682	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17973692	first-copy	order-85	yes	shared	19	1	9	268	18264316	17973715	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17973788	first-copy	order-85	yes	shared	19	1	9	289	18264412	17973812	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17973916	computed-by-lean	order-85	yes	shared	19	1	9	334		17973941	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974076	first-copy	order-85	yes	shared	19	1	9	381	18264668	17974102	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974108	first-copy	order-85	yes	shared	19	1	9	387	18264700	17974135	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974396	first-copy	order-85	yes	shared	19	1	9	445	18264924	17974424	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974524	computed-by-lean	order-85	yes	shared	19	1	9	460		17974553	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974556	computed-by-lean	order-85	yes	shared	19	1	9	462		17974586	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974844	computed-by-lean	order-85	yes	shared	19	1	8	4		17974875	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974876	computed-by-lean	order-85	yes	shared	19	1	8	6		17974876	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974940	first-copy	order-85	yes	shared	19	1	8	14	18265116	17974941	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17974972	first-copy	order-85	yes	shared	19	1	8	19	18265148	17974974	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975004	computed-by-lean	order-85	yes	shared	19	1	8	22		17975007	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975068	computed-by-lean	order-85	yes	shared	19	1	8	26		17975072	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975164	first-copy	order-85	yes	shared	19	1	8	45	18265340	17975169	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975484	computed-by-lean	order-85	yes	shared	19	1	8	90		17975490	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975516	first-copy	order-85	yes	shared	19	1	8	94	18265500	17975523	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975708	computed-by-lean	order-85	yes	shared	19	1	8	123		17975716	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975772	first-copy	order-85	yes	shared	19	1	8	135	18265628	17975781	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17975964	first-copy	order-85	yes	shared	19	1	8	166	18265852	17975974	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976028	computed-by-lean	order-85	yes	shared	19	1	8	176		17976039	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976124	first-copy	order-85	yes	shared	19	1	8	191	18265980	17976136	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976252	computed-by-lean	order-85	yes	shared	19	1	8	210		17976265	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976348	first-copy	order-85	yes	shared	19	1	8	223	18266108	17976362	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976668	first-copy	order-85	yes	shared	19	1	7	6	18266172	17976683	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976700	computed-by-lean	order-85	yes	shared	19	1	7	14		17976716	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976732	computed-by-lean	order-85	yes	shared	19	1	7	16		17976749	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976764	computed-by-lean	order-85	yes	shared	19	1	7	20		17976782	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976828	computed-by-lean	order-85	yes	shared	19	1	7	30		17976847	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976860	computed-by-lean	order-85	yes	shared	19	1	7	34		17976880	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976892	computed-by-lean	order-85	yes	shared	19	1	7	38		17976913	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17976956	first-copy	order-85	yes	shared	19	1	7	46	18266492	17976978	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977052	first-copy	order-85	yes	shared	19	1	7	66	18266652	17977075	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977084	first-copy	order-85	yes	shared	19	1	7	73	18266684	17977108	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977148	computed-by-lean	order-85	yes	shared	19	1	7	80		17977173	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977180	computed-by-lean	order-85	yes	shared	19	1	7	85		17977206	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977212	computed-by-lean	order-85	yes	shared	19	1	7	89		17977239	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977244	first-copy	order-85	yes	shared	19	1	7	94	18266812	17977272	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977308	computed-by-lean	order-85	yes	shared	19	1	7	104		17977337	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977340	first-copy	order-85	yes	shared	19	1	7	110	18266940	17977370	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977500	first-copy	order-85	yes	shared	19	1	6	9	18267036	17977531	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977564	first-copy	order-85	yes	shared	19	1	6	14	18267068	17977564	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977596	computed-by-lean	order-85	yes	shared	19	1	6	26		17977597	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977628	computed-by-lean	order-85	yes	shared	19	1	6	31		17977630	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977660	computed-by-lean	order-85	yes	shared	19	1	6	34		17977663	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977692	first-copy	order-85	yes	shared	19	1	6	43	18267356	17977696	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977724	first-copy	order-85	yes	shared	19	1	6	45	18267388	17977729	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977756	computed-by-lean	order-85	yes	shared	19	1	6	50		17977762	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977788	computed-by-lean	order-85	yes	shared	19	1	6	53		17977795	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977852	computed-by-lean	order-85	yes	shared	19	1	5	12		17977860	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17977884	computed-by-lean	order-85	yes	shared	19	1	5	19		17977893	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+18245820	computed-by-lean	order-84	yes	shared	51	0	12	1993		18245830	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18247388	first-copy	order-84	yes	shared	51	0	11	997	18551756	18247399	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18248092	computed-by-lean	order-84	yes	shared	51	0	10	49		18248104	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18248700	computed-by-lean	order-84	yes	shared	51	0	10	429		18248713	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18248764	computed-by-lean	order-84	yes	shared	51	0	10	455		18248778	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18248860	first-copy	order-84	yes	shared	51	0	10	499	18553452	18248875	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18249596	first-copy	order-84	yes	shared	51	0	9	25	18554348	18249612	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18249628	computed-by-lean	order-84	yes	shared	51	0	9	37		18249645	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18249660	computed-by-lean	order-84	yes	shared	51	0	9	40		18249678	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18249948	computed-by-lean	order-84	yes	shared	51	0	9	117		18249967	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18250012	computed-by-lean	order-84	yes	shared	51	0	9	149		18250032	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18250204	first-copy	order-84	yes	shared	51	0	9	215	18554956	18250225	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18250268	first-copy	order-84	yes	shared	51	0	9	226	18555020	18250290	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18250300	computed-by-lean	order-84	yes	shared	51	0	9	232		18250323	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18250876	computed-by-lean	order-84	yes	shared	51	0	9	481		18250900	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251004	first-copy	order-84	yes	shared	51	0	8	13	18555916	18251029	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251036	first-copy	order-84	yes	shared	51	0	8	19	18555980	18251062	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251068	first-copy	order-84	yes	shared	51	0	8	21	18556012	18251095	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251100	computed-by-lean	order-84	yes	shared	51	0	8	22		18251128	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251228	computed-by-lean	order-84	yes	shared	51	0	8	36		18251257	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251292	first-copy	order-84	yes	shared	51	0	8	59	18556268	18251322	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251356	first-copy	order-84	yes	shared	51	0	8	75	18556364	18251387	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251420	computed-by-lean	order-84	yes	shared	51	0	8	85		18251420	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251548	first-copy	order-84	yes	shared	51	0	8	106	18556524	18251549	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251580	computed-by-lean	order-84	yes	shared	51	0	8	108		18251582	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251612	first-copy	order-84	yes	shared	51	0	8	112	18556588	18251615	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251644	first-copy	order-84	yes	shared	51	0	8	117	18556620	18251648	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251676	computed-by-lean	order-84	yes	shared	51	0	8	123		18251681	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251708	first-copy	order-84	yes	shared	51	0	8	125	18556684	18251714	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251804	computed-by-lean	order-84	yes	shared	51	0	8	140		18251811	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251836	computed-by-lean	order-84	yes	shared	51	0	8	153		18251844	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18251996	computed-by-lean	order-84	yes	shared	51	0	8	198		18252005	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252092	computed-by-lean	order-84	yes	shared	51	0	8	222		18252102	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252188	first-copy	order-84	yes	shared	51	0	8	241	18557260	18252199	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252284	first-copy	order-84	yes	shared	51	0	7	7	18557420	18252296	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252316	computed-by-lean	order-84	yes	shared	51	0	7	8		18252329	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252412	computed-by-lean	order-84	yes	shared	51	0	7	28		18252426	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252476	computed-by-lean	order-84	yes	shared	51	0	7	36		18252491	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252540	computed-by-lean	order-84	yes	shared	51	0	7	43		18252556	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252572	computed-by-lean	order-84	yes	shared	51	0	7	45		18252589	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252636	computed-by-lean	order-84	yes	shared	51	0	7	48		18252654	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252668	first-copy	order-84	yes	shared	51	0	7	52	18557644	18252687	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252700	first-copy	order-84	yes	shared	51	0	7	55	18557676	18252720	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252732	first-copy	order-84	yes	shared	51	0	7	57	18557708	18252753	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252764	first-copy	order-84	yes	shared	51	0	7	59	18557740	18252786	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252796	first-copy	order-84	yes	shared	51	0	7	60	18557772	18252819	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252860	first-copy	order-84	yes	shared	51	0	7	71	18557900	18252884	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252892	first-copy	order-84	yes	shared	51	0	7	77	18557996	18252917	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18252956	computed-by-lean	order-84	yes	shared	51	0	7	85		18252982	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253052	computed-by-lean	order-84	yes	shared	51	0	7	98		18253079	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253148	computed-by-lean	order-84	yes	shared	51	0	7	104		18253176	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253180	first-copy	order-84	yes	shared	51	0	7	110	18558188	18253209	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253212	first-copy	order-84	yes	shared	51	0	7	121	18558252	18253242	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253244	computed-by-lean	order-84	yes	shared	51	0	7	127		18253275	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253276	computed-by-lean	order-84	yes	shared	51	0	6	0		18253276	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253308	computed-by-lean	order-84	yes	shared	51	0	6	8		18253309	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253340	computed-by-lean	order-84	yes	shared	51	0	6	10		18253342	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253372	first-copy	order-84	yes	shared	51	0	6	19	18558572	18253375	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253404	first-copy	order-84	yes	shared	51	0	6	25	18558668	18253408	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253436	first-copy	order-84	yes	shared	51	0	6	39	18558732	18253441	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253468	computed-by-lean	order-84	yes	shared	51	0	6	41		18253474	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253500	computed-by-lean	order-84	yes	shared	51	0	6	43		18253507	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253532	computed-by-lean	order-84	yes	shared	51	0	6	48		18253540	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253564	first-copy	order-84	yes	shared	51	0	6	53	18558828	18253573	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253596	first-copy	order-84	yes	shared	51	0	6	54	18558860	18253606	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253628	computed-by-lean	order-84	yes	shared	51	0	6	59		18253639	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253660	computed-by-lean	order-84	yes	shared	51	0	6	61		18253672	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253692	computed-by-lean	order-84	yes	shared	51	0	6	62		18253705	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253724	computed-by-lean	order-84	yes	shared	51	0	5	6		18253738	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253756	computed-by-lean	order-84	yes	shared	51	0	5	8		18253771	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253788	computed-by-lean	order-84	yes	shared	51	0	5	16		18253804	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253820	computed-by-lean	order-84	yes	shared	51	0	5	18		18253837	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253852	computed-by-lean	order-84	yes	shared	51	0	5	22		18253870	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18253884	computed-by-lean	order-84	yes	shared	51	0	5	28		18253903	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18211780: round 51 CS: nothing was opened
+18258492	computed-by-lean	order-85	yes	shared	51	1	13	6182		18258512	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18259228	computed-by-lean	order-85	yes	shared	51	1	12	710		18259249	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18260124	second-copy	order-85	yes	shared	51	1	12	3090	17965660	18260146	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18260796	second-copy	order-85	yes	shared	51	1	11	354	17967100	18260819	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18261404	computed-by-lean	order-85	yes	shared	51	1	11	1153		18261428	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18261660	computed-by-lean	order-85	yes	shared	51	1	11	1523		18261685	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18261692	second-copy	order-85	yes	shared	51	1	11	1544	17968764	18261718	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18261916	computed-by-lean	order-85	yes	shared	51	1	11	1777		18261943	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18262140	computed-by-lean	order-85	yes	shared	51	1	10	73		18262168	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18262396	second-copy	order-85	yes	shared	51	1	10	176	17970140	18262425	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18262556	computed-by-lean	order-85	yes	shared	51	1	10	357		18262586	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18262780	computed-by-lean	order-85	yes	shared	51	1	10	491		18262811	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18262908	computed-by-lean	order-85	yes	shared	51	1	10	539		18262908	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263004	second-copy	order-85	yes	shared	51	1	10	577	17971260	18263005	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263260	second-copy	order-85	yes	shared	51	1	10	760	17971580	18263262	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263292	second-copy	order-85	yes	shared	51	1	10	773	17971676	18263295	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263516	computed-by-lean	order-85	yes	shared	51	1	10	889		18263520	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263612	computed-by-lean	order-85	yes	shared	51	1	9	3		18263617	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263708	computed-by-lean	order-85	yes	shared	51	1	9	31		18263714	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263740	second-copy	order-85	yes	shared	51	1	9	37	17972572	18263747	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263772	computed-by-lean	order-85	yes	shared	51	1	9	43		18263780	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18263996	computed-by-lean	order-85	yes	shared	51	1	9	89		18264005	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264156	second-copy	order-85	yes	shared	51	1	9	179	17973372	18264166	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264220	computed-by-lean	order-85	yes	shared	51	1	9	190		18264231	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264316	second-copy	order-85	yes	shared	51	1	9	268	17973692	18264328	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264412	second-copy	order-85	yes	shared	51	1	9	289	17973788	18264425	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264540	computed-by-lean	order-85	yes	shared	51	1	9	335		18264554	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264668	second-copy	order-85	yes	shared	51	1	9	381	17974076	18264683	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264700	second-copy	order-85	yes	shared	51	1	9	387	17974108	18264716	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264924	second-copy	order-85	yes	shared	51	1	9	445	17974396	18264941	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264956	computed-by-lean	order-85	yes	shared	51	1	9	461		18264974	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18264988	computed-by-lean	order-85	yes	shared	51	1	9	463		18265007	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265020	computed-by-lean	order-85	yes	shared	51	1	8	0		18265040	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265052	computed-by-lean	order-85	yes	shared	51	1	8	5		18265073	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265084	computed-by-lean	order-85	yes	shared	51	1	8	7		18265106	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265116	second-copy	order-85	yes	shared	51	1	8	14	17974940	18265139	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265148	second-copy	order-85	yes	shared	51	1	8	19	17974972	18265172	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265180	computed-by-lean	order-85	yes	shared	51	1	8	20		18265205	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265212	computed-by-lean	order-85	yes	shared	51	1	8	23		18265238	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265244	computed-by-lean	order-85	yes	shared	51	1	8	27		18265271	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265340	second-copy	order-85	yes	shared	51	1	8	45	17975164	18265368	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265436	computed-by-lean	order-85	yes	shared	51	1	8	88		18265465	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265468	computed-by-lean	order-85	yes	shared	51	1	8	91		18265498	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265500	second-copy	order-85	yes	shared	51	1	8	94	17975516	18265531	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265628	second-copy	order-85	yes	shared	51	1	8	135	17975772	18265628	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265724	computed-by-lean	order-85	yes	shared	51	1	8	145		18265725	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265852	second-copy	order-85	yes	shared	51	1	8	166	17975964	18265854	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265916	computed-by-lean	order-85	yes	shared	51	1	8	177		18265919	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18265980	second-copy	order-85	yes	shared	51	1	8	191	17976124	18265984	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266012	computed-by-lean	order-85	yes	shared	51	1	8	192		18266017	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266044	computed-by-lean	order-85	yes	shared	51	1	8	211		18266050	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266108	second-copy	order-85	yes	shared	51	1	8	223	17976348	18266115	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266140	computed-by-lean	order-85	yes	shared	51	1	7	1		18266148	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266172	second-copy	order-85	yes	shared	51	1	7	6	17976668	18266181	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266204	computed-by-lean	order-85	yes	shared	51	1	7	8		18266214	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266236	computed-by-lean	order-85	yes	shared	51	1	7	12		18266247	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266268	computed-by-lean	order-85	yes	shared	51	1	7	15		18266280	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266300	computed-by-lean	order-85	yes	shared	51	1	7	17		18266313	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266332	computed-by-lean	order-85	yes	shared	51	1	7	21		18266346	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266364	computed-by-lean	order-85	yes	shared	51	1	7	23		18266379	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266396	computed-by-lean	order-85	yes	shared	51	1	7	31		18266412	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266428	computed-by-lean	order-85	yes	shared	51	1	7	35		18266445	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266460	computed-by-lean	order-85	yes	shared	51	1	7	39		18266478	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266492	second-copy	order-85	yes	shared	51	1	7	46	17976956	18266511	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266588	computed-by-lean	order-85	yes	shared	51	1	7	60		18266608	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266652	second-copy	order-85	yes	shared	51	1	7	66	17977052	18266673	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266684	second-copy	order-85	yes	shared	51	1	7	73	17977084	18266706	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266716	computed-by-lean	order-85	yes	shared	51	1	7	81		18266739	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266748	computed-by-lean	order-85	yes	shared	51	1	7	82		18266772	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266780	computed-by-lean	order-85	yes	shared	51	1	7	84		18266805	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266812	second-copy	order-85	yes	shared	51	1	7	94	17977244	18266838	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266844	computed-by-lean	order-85	yes	shared	51	1	7	97		18266871	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266940	second-copy	order-85	yes	shared	51	1	7	110	17977340	18266968	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18266972	computed-by-lean	order-85	yes	shared	51	1	7	114		18267001	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267004	computed-by-lean	order-85	yes	shared	51	1	6	2		18267034	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267036	second-copy	order-85	yes	shared	51	1	6	9	17977500	18267067	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267068	second-copy	order-85	yes	shared	51	1	6	14	17977564	18267068	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267100	computed-by-lean	order-85	yes	shared	51	1	6	16		18267101	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267132	computed-by-lean	order-85	yes	shared	51	1	6	18		18267134	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267196	computed-by-lean	order-85	yes	shared	51	1	6	27		18267199	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267228	computed-by-lean	order-85	yes	shared	51	1	6	32		18267232	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267260	computed-by-lean	order-85	yes	shared	51	1	6	35		18267265	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267292	computed-by-lean	order-85	yes	shared	51	1	6	37		18267298	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267356	second-copy	order-85	yes	shared	51	1	6	43	17977692	18267363	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267388	second-copy	order-85	yes	shared	51	1	6	45	17977724	18267396	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267420	computed-by-lean	order-85	yes	shared	51	1	6	46		18267429	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267452	computed-by-lean	order-85	yes	shared	51	1	6	49		18267462	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267484	computed-by-lean	order-85	yes	shared	51	1	6	51		18267495	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267516	computed-by-lean	order-85	yes	shared	51	1	6	54		18267528	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267548	computed-by-lean	order-85	yes	shared	51	1	6	56		18267561	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267580	computed-by-lean	order-85	yes	shared	51	1	5	6		18267594	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267612	computed-by-lean	order-85	yes	shared	51	1	5	10		18267627	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267644	computed-by-lean	order-85	yes	shared	51	1	5	14		18267660	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267676	computed-by-lean	order-85	yes	shared	51	1	5	29		18267693	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18267708	computed-by-lean	order-85	yes	shared	51	1	4	15		18267726	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18254196: shared: work in round 58 CS
+18549996	computed-by-lean	order-84	yes	second	9	2	12	1992		18550015	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18551756	second-copy	order-84	yes	second	9	2	11	997	18247388	18551776	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18552716	computed-by-lean	order-84	yes	second	9	2	10	48		18552737	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18553292	computed-by-lean	order-84	yes	second	9	2	10	428		18553314	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18553356	computed-by-lean	order-84	yes	second	9	2	10	454		18553379	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18553452	second-copy	order-84	yes	second	9	2	10	499	18248860	18553476	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18554348	second-copy	order-84	yes	second	9	2	9	25	18249596	18554373	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18554412	computed-by-lean	order-84	yes	second	9	2	9	36		18554438	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18554444	computed-by-lean	order-84	yes	second	9	2	9	41		18554471	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18554700	computed-by-lean	order-84	yes	second	9	2	9	116		18554728	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18554796	computed-by-lean	order-84	yes	second	9	2	9	148		18554825	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18554956	second-copy	order-84	yes	second	9	2	9	215	18250204	18554986	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18555020	second-copy	order-84	yes	second	9	2	9	226	18250268	18555051	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18555052	computed-by-lean	order-84	yes	second	9	2	9	233		18555052	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18555116	computed-by-lean	order-84	yes	second	9	2	9	248		18555117	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18555756	computed-by-lean	order-84	yes	second	9	2	9	480		18555758	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18555916	second-copy	order-84	yes	second	9	2	8	13	18251004	18555919	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18555980	second-copy	order-84	yes	second	9	2	8	19	18251036	18555984	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556012	second-copy	order-84	yes	second	9	2	8	21	18251068	18556017	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556044	computed-by-lean	order-84	yes	second	9	2	8	23		18556050	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556140	computed-by-lean	order-84	yes	second	9	2	8	37		18556147	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556268	second-copy	order-84	yes	second	9	2	8	59	18251292	18556276	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556364	second-copy	order-84	yes	second	9	2	8	75	18251356	18556373	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556396	computed-by-lean	order-84	yes	second	9	2	8	84		18556406	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556524	second-copy	order-84	yes	second	9	2	8	106	18251548	18556535	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556556	computed-by-lean	order-84	yes	second	9	2	8	109		18556568	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556588	second-copy	order-84	yes	second	9	2	8	112	18251612	18556601	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556620	second-copy	order-84	yes	second	9	2	8	117	18251644	18556634	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556652	computed-by-lean	order-84	yes	second	9	2	8	122		18556667	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556684	second-copy	order-84	yes	second	9	2	8	125	18251708	18556700	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556780	computed-by-lean	order-84	yes	second	9	2	8	141		18556797	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18556876	computed-by-lean	order-84	yes	second	9	2	8	152		18556894	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557132	computed-by-lean	order-84	yes	second	9	2	8	199		18557151	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557164	computed-by-lean	order-84	yes	second	9	2	8	223		18557184	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557260	second-copy	order-84	yes	second	9	2	8	241	18252188	18557281	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557420	second-copy	order-84	yes	second	9	2	7	7	18252284	18557442	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557452	computed-by-lean	order-84	yes	second	9	2	7	19		18557475	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557580	computed-by-lean	order-84	yes	second	9	2	7	44		18557604	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557612	computed-by-lean	order-84	yes	second	9	2	7	49		18557637	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557644	second-copy	order-84	yes	second	9	2	7	52	18252668	18557670	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557676	second-copy	order-84	yes	second	9	2	7	55	18252700	18557703	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557708	second-copy	order-84	yes	second	9	2	7	57	18252732	18557736	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557740	second-copy	order-84	yes	second	9	2	7	59	18252764	18557769	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557772	second-copy	order-84	yes	second	9	2	7	60	18252796	18557802	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557804	computed-by-lean	order-84	yes	second	9	2	7	63		18557835	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557900	second-copy	order-84	yes	second	9	2	7	71	18252860	18557900	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18557996	second-copy	order-84	yes	second	9	2	7	77	18252892	18557997	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558060	computed-by-lean	order-84	yes	second	9	2	7	84		18558062	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558156	computed-by-lean	order-84	yes	second	9	2	7	105		18558159	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558188	second-copy	order-84	yes	second	9	2	7	110	18253180	18558192	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558252	second-copy	order-84	yes	second	9	2	7	121	18253212	18558257	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558348	computed-by-lean	order-84	yes	second	9	2	7	126		18558354	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558380	computed-by-lean	order-84	yes	second	9	2	6	1		18558387	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558412	computed-by-lean	order-84	yes	second	9	2	6	2		18558420	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558444	computed-by-lean	order-84	yes	second	9	2	6	11		18558453	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558508	computed-by-lean	order-84	yes	second	9	2	6	15		18558518	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558572	second-copy	order-84	yes	second	9	2	6	19	18253372	18558583	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558604	computed-by-lean	order-84	yes	second	9	2	6	20		18558616	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558636	computed-by-lean	order-84	yes	second	9	2	6	23		18558649	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558668	second-copy	order-84	yes	second	9	2	6	25	18253404	18558682	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558700	computed-by-lean	order-84	yes	second	9	2	6	34		18558715	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558732	second-copy	order-84	yes	second	9	2	6	39	18253436	18558748	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558764	computed-by-lean	order-84	yes	second	9	2	6	40		18558781	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558828	second-copy	order-84	yes	second	9	2	6	53	18253564	18558846	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558860	second-copy	order-84	yes	second	9	2	6	54	18253596	18558879	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558924	computed-by-lean	order-84	yes	second	9	2	6	58		18558944	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558956	computed-by-lean	order-84	yes	second	9	2	5	3		18558977	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18558988	computed-by-lean	order-84	yes	second	9	2	5	23		18559010	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
+18559020	computed-by-lean	order-84	yes	second	9	2	5	25		18559043	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 18513804: second: work in round 16 CS
