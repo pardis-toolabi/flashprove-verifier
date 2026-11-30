@@ -16,7 +16,9 @@ phase = "6"
 title = "The digests only one verifier needs, at the second stored set: cp_verify and the parser on each"
 
 [variables]
-# For a machine with many cores and little memory: " --jobs 8", say.
+# For a machine with many cores and little memory: " --jobs 8", say. Each worker holds about
+# 4 GB at its peak here. With 14 workers in a container of 37 GB the memory ran out, and cp_verify
+# answered "NOT CHECKED: internal-stage" on some copies (no verdict, not a yes); with 4 it did not.
 jobs_option = ""
 # Part of the table of places, as FIRST-LAST counted from 0: "0-159", say. As in the first plan.
 rows = ""

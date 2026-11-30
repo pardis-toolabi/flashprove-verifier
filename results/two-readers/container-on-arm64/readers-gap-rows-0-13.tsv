@@ -1,0 +1,15 @@
+offset	kind	tree	parsed entry	chain	round	opening	level	node	offset of the other copy	turned byte	turned bit	cp_verify exit code	cp_verify last line	parser exit code	parser last line
+17962620	computed-by-lean	order-85	yes	shared	19	1	13	6183		17962620	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17964060	computed-by-lean	order-85	yes	shared	19	1	12	711		17964061	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17965660	first-copy	order-85	yes	shared	19	1	12	3090	18260124	17965662	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17967100	first-copy	order-85	yes	shared	19	1	11	354	18260796	17967103	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17968284	computed-by-lean	order-85	yes	shared	19	1	11	1152		17968288	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17968668	computed-by-lean	order-85	yes	shared	19	1	11	1522		17968673	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17968764	first-copy	order-85	yes	shared	19	1	11	1544	18261692	17968770	6	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17969084	computed-by-lean	order-85	yes	shared	19	1	11	1776		17969091	7	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17969852	computed-by-lean	order-85	yes	shared	19	1	10	72		17969860	0	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17970140	first-copy	order-85	yes	shared	19	1	10	176	18262396	17970149	1	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17970716	computed-by-lean	order-85	yes	shared	19	1	10	356		17970726	2	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971068	computed-by-lean	order-85	yes	shared	19	1	10	490		17971079	3	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971164	computed-by-lean	order-85	yes	shared	19	1	10	538		17971176	4	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS
+17971260	first-copy	order-85	yes	shared	19	1	10	577	18263004	17971273	5	1	NO: proof-refused	1	REFUSED: the proof file at byte 17954180: shared: work in round 27 CS

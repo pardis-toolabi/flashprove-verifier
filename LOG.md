@@ -10856,3 +10856,52 @@ git status --porcelain | wc -l
 | full output | [results/transcripts/container-on-arm64/20261130T225454Z-phase6-checkout-unchanged.txt](results/transcripts/container-on-arm64/20261130T225454Z-phase6-checkout-unchanged.txt) |
 | set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T225454Z-phase6-checkout-unchanged` |
 
+
+### Phase 6 · One bit turned in each digest of the second set: cp_verify and the parser on every copy — DIFFERS FROM THE DOCS
+
+```sh
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest-gap/tables | tail -1)
+places=$(ls "$FPAUDIT_REPO/results/kept/$FPAUDIT_MACHINE"/*-phase6-places-gap/places.tsv | tail -1)
+mkdir -p "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE"
+part=(); out=readers-gap.tsv; if [ -n "0-13" ]; then part=(--rows "0-13"); out="readers-gap-rows-0-13.tsv"; fi
+"$FPAUDIT_REPO/target/linux/release/two-readers" --verifier bin/cp_verify --parser tools/parser/parse_files.py \
+  --tables "${tables:?}" --set examples/full-size-clipped-gap --policy clipped-gap,25856,512,1,15,8 \
+  --places "${places:?}" "${part[@]}" \
+  --out "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE/$out"
+```
+
+| | |
+|---|---|
+| when | 2026-11-30T22:56:08+00:00 |
+| machine | container-on-arm64 |
+| exit code | 1 |
+| last line | `14 altered copies: cp_verify refused 12, the parser refused 14, both refused 12` |
+| wall time | 174.9 s |
+| expected | exit code 0; last line matching `^(\d+) altered copies: cp_verify refused \1, the parser refused \1, both refused \1$` |
+| full output | [results/transcripts/container-on-arm64/20261130T225608Z-phase6-two-readers-gap.txt](results/transcripts/container-on-arm64/20261130T225608Z-phase6-two-readers-gap.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T225608Z-phase6-two-readers-gap` |
+
+
+### Phase 6 · One bit turned in each digest of the second set: cp_verify and the parser on every copy — as expected
+
+```sh
+tables=$(ls -d ~/two-readers/*-phase6-parse-honest-gap/tables | tail -1)
+places=$(ls "$FPAUDIT_REPO/results/kept/$FPAUDIT_MACHINE"/*-phase6-places-gap/places.tsv | tail -1)
+mkdir -p "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE"
+part=(); out=readers-gap.tsv; if [ -n "0-13" ]; then part=(--rows "0-13"); out="readers-gap-rows-0-13.tsv"; fi
+"$FPAUDIT_REPO/target/linux/release/two-readers" --verifier bin/cp_verify --parser tools/parser/parse_files.py \
+  --tables "${tables:?}" --set examples/full-size-clipped-gap --policy clipped-gap,25856,512,1,15,8 \
+  --places "${places:?}" "${part[@]}" \
+  --out "$FPAUDIT_REPO/results/two-readers/$FPAUDIT_MACHINE/$out" --jobs 4
+```
+
+| | |
+|---|---|
+| when | 2026-11-30T22:59:10+00:00 |
+| machine | container-on-arm64 |
+| exit code | 0 |
+| last line | `14 altered copies: cp_verify refused 14, the parser refused 14, both refused 14` |
+| wall time | 286.7 s |
+| full output | [results/transcripts/container-on-arm64/20261130T225910Z-phase6-two-readers-gap.txt](results/transcripts/container-on-arm64/20261130T225910Z-phase6-two-readers-gap.txt) |
+| set for the command | `FPAUDIT_WORK=/home/tester/two-readers/20261130T225910Z-phase6-two-readers-gap` |
+
